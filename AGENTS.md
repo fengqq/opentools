@@ -27,6 +27,12 @@ asks to maintain this site or his personal website.
   window (rendered view by default, with a CAD-view switch), a Build it window
   (13 animated 3D steps), How it works, Parts and cut map, Cloth size,
   Step-by-step manual (the same 13 steps, each with a picture from `steps/`), Safety.
+- `playboard/`: the basketball play board, a copy of the public repo `fengqq/playboard`
+  (`https://fengqq.github.io/playboard/`, which stays up). One self-contained HTML file
+  plus `sw.js`. Differences from the original: the "All tools" button (`#home`), the
+  address tags in the head, the cache name and `cover.jpg`. Carry other changes to both.
+  Jersey numbers only, never children's names. Plays live in each browser's localStorage,
+  so the two addresses do not share saved plays.
 - One table drives the piece key and cut map (`PIECES`, `PIPES`); `STEPS` drives both
   the Build it window and the manual; `BUILD3D` and `BENCH` say what each step shows in 3D.
 - Plain static HTML, CSS and JavaScript. No build step, no frameworks, no outside CDNs.

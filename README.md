@@ -9,6 +9,7 @@ Open-source DIY tools by [Qiang Feng](https://qiangfeng.me). Each tool has a 3D 
 | Tool | What it is | Page |
 | --- | --- | --- |
 | Towel evaporative humidifier | A no-power, no-filter room humidifier from PVC pipe, two storage bins and three strips of cloth. About $56 in parts. | [opentools.qiangfeng.me/humidifier](https://opentools.qiangfeng.me/humidifier/) |
+| Basketball play board | Draw plays and watch them move, step by step. Classic plays built in. Chinese and English, works offline. | [opentools.qiangfeng.me/playboard](https://opentools.qiangfeng.me/playboard/) |
 
 ## Towel evaporative humidifier: step-by-step manual
 
@@ -53,6 +54,8 @@ index.html              portal: one card per tool
 humidifier/index.html   the tool page (3D model, animated build, parts, cut map, manual)
 humidifier/model.json   3D model meshes (millimetres, Z up)
 humidifier/steps/       step pictures used in the manual
+playboard/index.html    basketball play board (one self-contained file)
+playboard/sw.js         offline cache for the play board
 assets/site.css         shared styles
 assets/viewer.js        shared 3D viewer (views, animated steps, workbench tools)
 assets/vendor/          three.js (MIT), vendored so the site has no outside dependencies

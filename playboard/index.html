@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="免费开源的电子篮球战术板：拖动球员和球，画跑位、传球、运球、掩护，分步播放动画，内置挡拆、牛角、三角进攻等经典战术，方便教练和家长给孩子讲战术。Free, open-source basketball play board: drag players, draw cuts, passes, dribbles and screens, animate plays step by step, with built-in classics such as pick and roll, Horns and the Triangle. Built for coaching kids. No install, works offline.">
+<meta name="keywords" content="篮球战术板, 电子战术板, 篮球教练, 青少年篮球, 挡拆, 牛角战术, 三角进攻, basketball play board, basketball whiteboard, tactics board, playbook, coaching, youth basketball, pick and roll, horns, triangle offense">
+<link rel="canonical" href="https://opentools.qiangfeng.me/playboard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="篮球战术板 Basketball Play Board">
+<meta property="og:description" content="免费开源的电子篮球战术板：拖动球员和球，画跑位、传球、运球、掩护，分步播放动画，内置挡拆、牛角、三角进攻等经典战术，方便教练和家长给孩子讲战术。Free, open-source basketball play board: drag players, draw cuts, passes, dribbles and screens, animate plays step by step, with built-in classics such as pick and roll, Horns and the Triangle. Built for coaching kids. No install, works offline.">
+<meta property="og:url" content="https://opentools.qiangfeng.me/playboard/">
+<meta property="og:image" content="https://opentools.qiangfeng.me/playboard/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f3a6e">
+<title>篮球战术板 Basketball Play Board</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#f4f5f7;color:#1c1e21;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 添加到主屏幕后页面会伸到状态栏下面：用安全区留出位置，状态栏那一条显示深蓝色 */
+#app{display:flex;height:100vh;height:100dvh;background:#1f3a6e;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#side{width:216px;flex:none;background:#fff;border-right:1px solid #d9dce1;display:flex;flex-direction:column;overflow:hidden}
+#app.noside #side{display:none}
+#side h1{font-size:16px;margin:0;padding:12px 12px 8px}
+.sec{padding:6px 10px;border-top:1px solid #eceef1;min-height:0}
+.sec.grow{flex:1;overflow:auto}
+.sech{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#667;margin-bottom:6px;gap:4px}
+button,select{font:inherit;font-size:14px;border:1px solid #c9cdd4;background:#fff;border-radius:8px;padding:0 10px;min-height:36px;cursor:pointer;color:inherit;white-space:nowrap}
+button:active{background:#e8ebf0}
+button{line-height:1.15}
+#home{display:inline-flex;flex-direction:column;justify-content:center;text-align:center;font-size:14px;line-height:1.15;border:1px solid #c9cdd4;background:#fff;border-radius:8px;padding:0 10px;min-height:36px;color:inherit;text-decoration:none;white-space:nowrap}
+#home:active{background:#e8ebf0}
+.en{display:block;font-size:10px;font-weight:400;opacity:.72;line-height:1.15}
+#ttl .en{font-size:12px}
+button.on{background:#1f3a6e;color:#fff;border-color:#1f3a6e}
+button.primary{background:#c8102e;color:#fff;border-color:#c8102e}
+.sech button{min-height:28px;font-size:12px;padding:0 8px}
+.play{display:flex;align-items:center;border-radius:8px;padding:0 4px 0 8px;min-height:36px;cursor:pointer;font-size:14px}
+.play.on{background:#e9eefb;font-weight:600}
+.play span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.play button{border:none;background:none;min-height:30px;padding:0 5px;font-size:13px;color:#556}
+#roster{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chip{border:1px solid #c9cdd4;border-radius:8px;padding:5px 6px;font-size:12px;cursor:pointer;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip b{display:inline-block;min-width:20px}
+.chip.in{background:#c8102e;color:#fff;border-color:#c8102e}
+.chip.sel{outline:3px solid #f5b800;outline-offset:-1px}
+.foot{display:flex;gap:6px}
+.foot button{flex:1;font-size:12px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+#bar,#steps{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;flex-wrap:wrap}
+#bar{border-bottom:1px solid #d9dce1}
+#steps{border-top:1px solid #d9dce1}
+.grp{display:flex;gap:0}
+.grp button{border-radius:0;margin-left:-1px}
+.grp button:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.grp button:last-child{border-radius:0 8px 8px 0}
+.sp{flex:1}
+.chk{font-size:14px;display:flex;align-items:center;gap:4px;padding:0 4px}
+.chk input{width:18px;height:18px}
+#stage{flex:1;min-height:0;background:#dfe3e8;padding:6px}
+#svg{width:100%;height:100%;display:block;touch-action:none}
+#chips{display:flex;gap:4px;overflow-x:auto;max-width:50%}
+#chips button{min-width:36px;padding:0 6px}
+.floor{fill:#e9c793}.paint{fill:#dba96a}
+.cl{fill:none;stroke:#fff;stroke-width:.3}
+.bb{stroke:#333;stroke-width:.4}.rim{fill:none;stroke:#d9480f;stroke-width:.3}
+.ind{fill:#c8102e;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.pc{cursor:grab}
+.pc text{pointer-events:none;text-anchor:middle;dominant-baseline:central;font-weight:700}
+.ours circle{fill:#c8102e;stroke:#fff;stroke-width:.22}
+.opp circle{fill:#1f3a6e;stroke:#fff;stroke-width:.22}
+.pc .num{fill:#fff}
+.pc .nm{fill:#111;stroke:#fff;stroke-width:.4;paint-order:stroke;stroke-linejoin:round;font-weight:600}
+.pc.sel circle{stroke:#f5b800;stroke-width:.5}
+.ballc{fill:#f08a24;stroke:#5a2d06;stroke-width:.14}
+.balls{fill:none;stroke:#5a2d06;stroke-width:.1}
+.ln{pointer-events:none}
+.ln .body{fill:none;stroke:#1b1b1b;stroke-width:.34;stroke-linecap:round;stroke-linejoin:round}
+.ln .body.pass{stroke-dasharray:1.1 .9}
+.ln .body.pen{stroke:#7b2cbf;stroke-width:.42}
+.ln .body.pen.area{fill:rgba(123,44,191,.18)}
+.ln .head{fill:#1b1b1b}
+.ln .body.slide{stroke:#c8102e;stroke-width:.24}
+.ln .head.slide{fill:#c8102e}
+.ln .hit{fill:none;stroke:transparent;stroke-width:2.6}
+svg.erase .ln .hit{pointer-events:stroke}
+svg.erase .pc{pointer-events:none}
+svg.erase,svg.draw{cursor:crosshair}
+svg.draw .pc{cursor:crosshair}
+#note{display:none;padding:6px 12px;background:#fffbe8;border-top:1px solid #eadfb0;font-size:15px;line-height:1.35}
+#note .en{font-size:13px;opacity:.8}
+#libList{display:grid;gap:6px;margin:10px 0;max-height:60vh;overflow:auto}
+#libList button{text-align:left;padding:6px 10px}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+#toast.show{opacity:.92}
+dialog{border:1px solid #c9cdd4;border-radius:12px;padding:16px;width:min(360px,90vw)}
+dialog textarea{width:100%;height:240px;font:14px/1.5 Menlo,monospace;margin:8px 0;-webkit-user-select:text;user-select:text}
+dialog .row{display:flex;gap:8px;justify-content:flex-end}
+body.playing #bar,body.playing #side{opacity:.5;pointer-events:none}
+body.playing #home{pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1 id="ttl"></h1>
+    <div class="sec grow">
+      <div class="sech"><span id="hPlays"></span><button id="newPlay"></button></div>
+      <div id="plays"></div>
+      <button id="libBtn" style="width:100%;margin-top:8px"></button>
+    </div>
+    <div class="sec">
+      <div class="sech"><span id="hRoster"></span><button id="editRoster"></button></div>
+      <div id="roster"></div>
+    </div>
+    <div class="sec foot">
+      <button id="exp"></button><button id="imp"></button>
+      <input type="file" id="impf" hidden accept=".json,application/json">
+    </div>
+  </aside>
+  <main>
+    <div id="bar">
+      <a id="home" href="../" title="Qiang's DIY Open Tools"></a>
+      <button id="toggleSide">☰</button>
+      <div class="grp" id="tools">
+        <button data-tool="move" title="V"></button>
+        <button data-tool="cut" title="1"></button>
+        <button data-tool="pass" title="2"></button>
+        <button data-tool="dribble" title="3"></button>
+        <button data-tool="screen" title="4"></button>
+        <button data-tool="pen" title="5"></button>
+        <button data-tool="erase" title="E"></button>
+      </div>
+      <div class="grp">
+        <button id="undo" title="Cmd/Ctrl + Z"></button>
+        <button id="clearLines"></button>
+        <button id="reset"></button>
+      </div>
+      <div class="grp" id="modes">
+        <button data-mode="half"></button>
+        <button data-mode="full"></button>
+      </div>
+      <button id="rot"></button>
+      <div class="grp" id="atk">
+        <button data-atk="left"></button>
+        <button data-atk="right"></button>
+      </div>
+      <div class="grp" id="od">
+        <button data-od="1"></button>
+        <button data-od="0"></button>
+      </div>
+      <select id="nSel" title="人数 Players"><option value="5">5 v 5</option><option value="4">4 v 4</option><option value="3">3 v 3</option><option value="2">2 v 2</option><option value="1">1 v 1</option></select>
+      <label class="chk"><input type="checkbox" id="showDef"><span id="defLbl"></span></label>
+      <span class="sp"></span>
+      <div class="grp" id="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button><button data-lang="both">中英 Both</button></div>
+      <button id="fs"></button>
+    </div>
+    <div id="stage">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <g id="gV"><g id="gC"></g><g id="gL"></g><g id="gT"></g><g id="gP"></g></g>
+        <g id="gI"></g>
+      </svg>
+    </div>
+    <div id="note"></div>
+    <div id="steps">
+      <button id="prev" title="←">◀</button>
+      <div id="chips"></div>
+      <button id="next" title="→">▶</button>
+      <button id="addStep"></button>
+      <button id="delStep"></button>
+      <button id="noteBtn"></button>
+      <span class="sp"></span>
+      <select id="speed">
+        <option value="0.5"></option><option value="1" selected></option><option value="1.8"></option>
+      </select>
+      <button id="playBtn" class="primary" title="Space"></button>
+    </div>
+  </main>
+</div>
+<div id="toast"></div>
+<dialog id="rosterDlg">
+  <b id="rT"></b>
+  <div id="teamL" style="font-size:12px;color:#667;margin-top:8px"></div>
+  <input id="teamInp" maxlength="24" autocomplete="off" style="width:100%;font-size:14px;padding:6px 8px;margin-top:4px;border:1px solid #c9cdd4;border-radius:8px;-webkit-user-select:text;user-select:text">
+  <div id="rH" style="font-size:12px;color:#667;margin-top:10px"></div>
+  <textarea id="rosterTxt" spellcheck="false"></textarea>
+  <div class="row"><button id="rosterCancel"></button><button id="rosterOk" class="primary"></button></div>
+</dialog>
+<dialog id="libDlg">
+  <b id="libT"></b>
+  <div id="libH" style="font-size:12px;color:#667;margin-top:4px"></div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px"><span id="libI"></span><select id="libInit" style="flex:1"></select></div>
+  <div id="libList"></div>
+  <div class="row"><button id="libClose"></button></div>
+</dialog>
+<script>
+'use strict';
+const KEY='bball-board-v1';
+const DEF_TEAM='';
+const DEF_ROSTER=['7','9','77','16','23','66','18','19','67','95'].map(n=>({n,name:''}));
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const svg=$('#svg'),gV=$('#gV'),gC=$('#gC'),gL=$('#gL'),gT=$('#gT'),gP=$('#gP'),gI=$('#gI');
+
+/* ---------- 中英文 / i18n ---------- */
+const TX={
+zh:{title:'篮球战术板',home:'← 全部工具',us:'我方',teamL:'队名（可不填）',plays:'战术',newP:'＋ 新建',rosterH:'名单（先后点两人换人）',edit:'编辑',exp:'导出备份',imp:'导入',
+ move:'移动',cut:'跑位 →',pass:'传球 ⇢',dribble:'运球 ∿',screen:'掩护 ⊣',pen:'画笔 ✎',erase:'擦线',undo:'撤销',clear:'清线',reset:'复位',
+ half:'半场',full:'全场',rot:'旋转 ⟳',atkL:'← 攻左篮',atkR:'攻右篮 →',off:'进攻',def:'防守',opp:'对方',fs:'全屏',lang:'EN',
+ addStep:'＋ 加一步',delStep:'删除此步',slow:'慢',normal:'正常',fast:'快',playB:'▶ 播放',stopB:'■ 停止',
+ rT:'队名和名单',rH:'每行一人：号码 空格 名字',cancel:'取消',saveB:'保存',
+ indOff:'进攻',indDef:'防守',playN:'战术',copy:' 副本',rename:'改名',dup:'复制',del:'删除',
+ pName:'战术名称',lib:'经典战术库',libI:'发起人（持球人）',libT:'经典战术',libH:'点一个，加入「我的战术」后按播放。都是简化的教学版。',note:'说明',pNote:'这一步的说明文字（留空则删除）',close:'关闭',pOpp:'对方这名球员的球衣号码',pNew:'新战术的名称',cDel:n=>'删除「'+n+'」？',noUndo:'没有可撤销的操作',oneStep:'只剩一步，不能删除',
+ needSteps:'先画线，或点「加一步」，再播放',noFs:'这个浏览器不支持全屏',roster5:'名单至少要 5 个人，号码不能重复',
+ cImp:'导入会替换现在的全部战术和名单，确定？',imported:n=>'已导入 '+n+' 个战术',badFile:'这个文件不是战术板备份',bak:'战术板备份_'},
+en:{title:'Basketball Play Board',home:'← All tools',us:'Our team',teamL:'Team name (optional)',plays:'Plays',newP:'＋ New',rosterH:'Roster (tap two to swap)',edit:'Edit',exp:'Export',imp:'Import',
+ move:'Move',cut:'Cut →',pass:'Pass ⇢',dribble:'Dribble ∿',screen:'Screen ⊣',pen:'Pen ✎',erase:'Erase',undo:'Undo',clear:'Clear lines',reset:'Reset',
+ half:'Half',full:'Full',rot:'Rotate ⟳',atkL:'← Attack left',atkR:'Attack right →',off:'Offense',def:'Defense',opp:'Opponents',fs:'Fullscreen',lang:'中文',
+ addStep:'＋ Add step',delStep:'Delete step',slow:'Slow',normal:'Normal',fast:'Fast',playB:'▶ Play',stopB:'■ Stop',
+ rT:'Team and roster',rH:'One player per line: number, space, name',cancel:'Cancel',saveB:'Save',
+ indOff:'on offense',indDef:'on defense',playN:'Play',copy:' copy',rename:'Rename',dup:'Duplicate',del:'Delete',
+ pName:'Play name',lib:'Classic plays',libI:'Initiator (ball handler)',libT:'Classic plays',libH:'Tap one to add it to your plays, then press Play. These are simplified teaching versions.',note:'Note',pNote:'Note for this step (leave empty to remove)',close:'Close',pOpp:'Jersey number for this opponent',pNew:'Name of the new play',cDel:n=>'Delete "'+n+'"?',noUndo:'Nothing to undo',oneStep:'Only one step left',
+ needSteps:'Draw a line or tap "Add step" first, then play.',noFs:'This browser does not support fullscreen',roster5:'The roster needs at least 5 players with unique numbers',
+ cImp:'Importing replaces all current plays and the roster. Continue?',imported:n=>'Imported '+n+' plays',badFile:'This file is not a play board backup',bak:'playboard_backup_'}
+};
+const strip=x=>x.replace(/[→⇢∿⊣⟳←＋▶■✎]/g,'').trim();
+function t(k){ // 文字提示用；both 模式下中英文并列
+  if(S.lang!=='both')return TX[S.lang][k];
+  const a=TX.zh[k],b=TX.en[k];
+  if(k==='playN'||k==='copy')return a;
+  return typeof a==='function'?n=>a(n)+'\n'+b(n):a+' / '+b;
+}
+function setTxt(e,k){ // 界面元素用；both 模式下中文在上、英文小字在下
+  if(S.lang!=='both'){e.textContent=TX[S.lang][k];return;}
+  if(e.tagName==='OPTION'){e.textContent=TX.zh[k]+' '+TX.en[k];return;}
+  e.textContent=TX.zh[k];const m=document.createElement('small');m.className='en';m.textContent=strip(TX.en[k]);e.appendChild(m);
+}
+const UI={'#ttl':'title','#home':'home','#hPlays':'plays','#newPlay':'newP','#hRoster':'rosterH','#editRoster':'edit','#exp':'exp','#imp':'imp',
+ '[data-tool=move]':'move','[data-tool=cut]':'cut','[data-tool=pass]':'pass','[data-tool=dribble]':'dribble','[data-tool=screen]':'screen','[data-tool=pen]':'pen','[data-tool=erase]':'erase',
+ '#undo':'undo','#clearLines':'clear','#reset':'reset','[data-mode=half]':'half','[data-mode=full]':'full','#rot':'rot','[data-atk=left]':'atkL','[data-atk=right]':'atkR',
+ '[data-od="1"]':'off','[data-od="0"]':'def','#defLbl':'opp','#fs':'fs','#addStep':'addStep','#delStep':'delStep',
+ '#speed option:nth-child(1)':'slow','#speed option:nth-child(2)':'normal','#speed option:nth-child(3)':'fast','#libBtn':'lib','#libT':'libT','#libI':'libI','#libH':'libH','#libClose':'close','#noteBtn':'note','#rT':'rT','#teamL':'teamL','#rH':'rH','#rosterCancel':'cancel','#rosterOk':'saveB'};
+function applyLang(){for(const s in UI)setTxt($(s),UI[s]);document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));document.documentElement.lang=S.lang==='en'?'en':'zh-CN';const tm=S.team?S.team+' ':'';if(tm)$('#ttl').insertBefore(document.createTextNode(tm),$('#ttl').firstChild);document.title=tm+(S.lang==='both'?'篮球战术板 Basketball Play Board':TX[S.lang].title);}
+
+/* ---------- 数据 ---------- */
+const Rof=mode=>mode==='half'?1.6:2.0;
+const Kof=mode=>mode==='half'?1:1.25;
+const other=s=>s==='left'?'right':'left';
+const actSide=p=>p.off?p.atk:other(p.atk); // 全场时球在哪一侧半场
+function attachBall(f,mode){if(f.holder&&f.pos[f.holder]){const o=Rof(mode)*0.8,h=f.pos[f.holder];f.pos.ball=[h[0]+o,h[1]+o];}}
+function convPt(p,to,side){
+  if(to==='full')return side==='left'?[p[1],50-p[0]]:[84-p[1],p[0]];
+  return side==='left'?[50-p[1],Math.min(p[0],44)]:[p[1],Math.min(84-p[0],44)];
+}
+function convFrame(f,to,side){const g={pos:{},holder:f.holder,lines:f.lines.map(l=>({t:l.t,pts:l.pts.map(p=>convPt(p,to,side))}))};for(const id in f.pos)g.pos[id]=convPt(f.pos[id],to,side);if(f.note)g.note=f.note;if(f.ph)g.ph=f.ph;attachBall(g,to);return g;}
+function mirrorFrame(f,mode){const g=clone(f);for(const id in g.pos)g.pos[id][0]=84-g.pos[id][0];g.lines.forEach(l=>l.pts.forEach(q=>{q[0]=84-q[0];}));attachBall(g,mode);return g;}
+function swapFrame(f,p){const g=clone(f);for(let i=0;i<5;i++){const a=g.pos['o'+i];g.pos['o'+i]=g.pos['d'+i];g.pos['d'+i]=a;}
+  if(g.holder)g.holder=(g.holder[0]==='o'?'d':'o')+g.holder[1];
+  if(!p.showDef&&g.holder&&g.holder[0]==='d')g.holder=null;
+  attachBall(g,p.mode);return g;}
+const FORM={5:[[25,30],[8,21],[42,21],[5,6],[45,6]],4:[[17,29],[33,29],[7,10],[43,10]],3:[[25,30],[8,18],[42,18]],2:[[25,30],[40,18]],1:[[25,30]]};
+function defaultFrame(p){
+  const O=FORM[5].map((q,i)=>(FORM[p.n]&&FORM[p.n][i])||q),B=[25,5.25],pos={},A=p.off?'o':'d',D=p.off?'d':'o';
+  O.forEach((q,i)=>{pos[A+i]=q.slice();const d=dist(q,B);pos[D+i]=[q[0]+(B[0]-q[0])/d*4.5,q[1]+(B[1]-q[1])/d*4.5];});
+  pos.ball=[26.3,31.3];
+  let f={pos,holder:(p.off||p.showDef)?A+'0':null,lines:[]};
+  if(p.mode==='full')f=convFrame(f,'full',actSide(p));else attachBall(f,'half');
+  return f;
+}
+function newPlayObj(name,roster,base){
+  const p={id:uid(),name,mode:'half',n:5,rot:0,atk:'left',off:true,showDef:true,oppNums:['1','2','3','4','5'],lineup:roster.slice(0,5).map(r=>r.n)};
+  if(base){p.n=base.n;p.mode=base.mode;p.rot=base.rot;p.atk=base.atk;p.off=base.off;p.showDef=base.showDef;p.oppNums=base.oppNums.slice();p.lineup=base.lineup.slice();}
+  p.frames=[defaultFrame(p)];return p;
+}
+function norm(s){
+  if(typeof s.team!=='string')s.team=DEF_TEAM;
+  if(s.v!==2||!['both','zh','en'].includes(s.lang)){s.lang='both';s.v=2;}
+  s.plays.forEach(p=>{if(![0,90,180,270].includes(p.rot))p.rot=0;if(p.atk!=='right')p.atk='left';if(p.off!==false)p.off=true;if(p.mode!=='full')p.mode='half';if(![1,2,3,4,5].includes(p.n))p.n=5;if(!Array.isArray(p.oppNums)||p.oppNums.length!==5)p.oppNums=['1','2','3','4','5'];});
+  return s;
+}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.plays&&s.plays.length&&s.roster)return norm(s);}catch(e){}
+  const roster=clone(DEF_ROSTER),p=newPlayObj('战术 1',roster);
+  return {v:2,lang:'both',team:DEF_TEAM,roster,plays:[p],cur:p.id};
+}
+let S=load(),fi=0,tool='move',sel=null,passSel=null,undoStack=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function play(){return S.plays.find(p=>p.id===S.cur)||S.plays[0];}
+function frame(){const p=play();if(fi>=p.frames.length)fi=p.frames.length-1;return p.frames[fi];}
+function pushUndo(){undoStack.push(JSON.stringify({p:play(),fi}));if(undoStack.length>80)undoStack.shift();}
+function undo(){if(anim)return;const s=undoStack.pop();if(!s){toast(t('noUndo'));return;}const o=JSON.parse(s),i=S.plays.findIndex(p=>p.id===o.p.id);if(i<0)return;S.plays[i]=o.p;fi=o.fi;save();renderAll();}
+function nameOf(n){const r=S.roster.find(r=>r.n===n);return r?r.name:'';}
+let toastT;function toast(m){const b=$('#toast');b.textContent=m;b.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>b.classList.remove('show'),2400);}
+
+/* ---------- 球场 ---------- */
+function halfCourt(g){
+  el('rect',{x:0,y:0,width:50,height:42,class:'floor'},g);
+  el('rect',{x:19,y:0,width:12,height:19,class:'paint'},g);
+  el('rect',{x:19,y:0,width:12,height:19,class:'cl'},g);
+  [7,11,14,17].forEach(y=>{el('line',{x1:18.2,y1:y,x2:19,y2:y,class:'cl'},g);el('line',{x1:31,y1:y,x2:31.8,y2:y,class:'cl'},g);});
+  el('path',{d:'M5.25 0V5.25A19.75 19.75 0 0 0 44.75 5.25V0',class:'cl'},g);
+  el('circle',{cx:25,cy:19,r:6,class:'cl'},g);
+  el('path',{d:'M19 42A6 6 0 0 1 31 42',class:'cl'},g);
+  el('line',{x1:22,y1:4,x2:28,y2:4,class:'bb'},g);
+  el('circle',{cx:25,cy:5.25,r:.75,class:'rim'},g);
+  el('rect',{x:0,y:0,width:50,height:42,class:'cl'},g);
+}
+const ROT={0:'',90:'matrix(0 1 -1 0 42 0)',180:'matrix(-1 0 0 -1 50 42)',270:'matrix(0 -1 1 0 0 50)'};
+const viewRot=()=>{const p=play();return p.mode==='half'?p.rot:0;};
+let IND={x:25,y:-2,fs:1.9};
+function renderInd(){
+  gI.textContent='';
+  const p=play(),f=frame(),off=f.ph?f.ph==='o':p.off,ik=off?'indOff':'indDef';
+  let label=(S.team||TX[S.lang==='en'?'en':'zh'].us)+' '+(S.lang==='both'?TX.zh[ik]+' · '+TX.en[off?'off':'def']:TX[S.lang][ik]);
+  if(p.mode==='full')label=(off?p.atk:other(p.atk))==='left'?'← '+label:label+' →';
+  el('text',{class:'ind',x:IND.x,y:IND.y,'font-size':IND.fs},gI).textContent=label;
+}
+function renderCourt(){
+  gC.textContent='';
+  const p=play();let W,H,top,fs;
+  if(p.mode==='half'){
+    const r=p.rot;W=r%180?42:50;H=r%180?50:42;top=4.4;fs=1.9;
+    if(ROT[r])gV.setAttribute('transform',ROT[r]);else gV.removeAttribute('transform');
+    halfCourt(gC);
+  }else{
+    W=84;H=50;top=5.6;fs=2.6;gV.removeAttribute('transform');
+    halfCourt(el('g',{transform:'matrix(0 -1 1 0 0 50)'},gC));halfCourt(el('g',{transform:'matrix(0 1 -1 0 84 0)'},gC));
+  }
+  svg.setAttribute('viewBox','-3 '+(-top)+' '+(W+6)+' '+(H+top+3));
+  IND={x:W/2,y:-top/2-0.1,fs};renderInd();
+}
+
+/* ---------- 棋子 ---------- */
+let nodes={};
+function setPos(id,p){const n=nodes[id];if(n)n.setAttribute('transform','translate('+p[0].toFixed(3)+' '+p[1].toFixed(3)+')');}
+function renderPieces(){
+  gP.textContent='';nodes={};
+  const p=play(),f=frame(),r=Rof(p.mode),k=Kof(p.mode),vr=viewRot();
+  const add=(id,cls,label,name)=>{
+    const g=el('g',{'data-id':id,class:'pc '+cls},gP);
+    el('circle',{r:r},g);
+    const u=el('g',vr?{transform:'rotate('+(-vr)+')'}:{},g); // 文字始终保持正向
+    el('text',{class:'num','font-size':(label.length>1?r*1.05:r*1.25)},u).textContent=label;
+    if(name)el('text',{class:'nm',y:r+0.95*k,'font-size':1.25*k},u).textContent=name;
+    nodes[id]=g;setPos(id,f.pos[id]);
+  };
+  if(p.showDef)for(let i=0;i<p.n;i++)add('d'+i,'opp'+(passSel==='d'+i?' sel':''),p.oppNums[i],'');
+  for(let i=0;i<p.n;i++){const n=p.lineup[i];add('o'+i,'ours'+((sel!==null&&sel===n)||passSel==='o'+i?' sel':''),n,nameOf(n));}
+  const b=el('g',{'data-id':'ball',class:'pc'},gP),br=0.95*k;
+  el('circle',{r:br,class:'ballc'},b);
+  el('path',{d:'M'+(-br)+' 0H'+br+'M0 '+(-br)+'V'+br,class:'balls'},b);
+  nodes.ball=b;setPos('ball',f.pos.ball);
+}
+
+/* ---------- 线 ---------- */
+function chaikin(pts,it){let p=pts;for(let c=0;c<it;c++){if(p.length<3)break;const q=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);}q.push(p[p.length-1]);p=q;}return p;}
+function resample(pts,step){
+  const out=[pts[0]];let acc=0;
+  for(let i=1;i<pts.length;i++){let a=pts[i-1];const b=pts[i];let d=dist(a,b);if(d===0)continue;
+    while(acc+d>=step){const u=(step-acc)/d;a=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];out.push(a);d=dist(a,b);acc=0;}
+    acc+=d;}
+  const last=pts[pts.length-1];if(dist(out[out.length-1],last)>1e-6)out.push(last);
+  return out;
+}
+const STEP=0.25;
+const dense=ln=>resample(chaikin(ln.pts,2),STEP);
+const toD=a=>'M'+a.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L');
+function rdp(pts,eps){
+  if(pts.length<3)return pts;
+  const a=pts[0],b=pts[pts.length-1],L=dist(a,b);let md=0,mi=0;
+  for(let i=1;i<pts.length-1;i++){const p=pts[i],d=L<1e-6?dist(p,a):Math.abs((b[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(b[1]-a[1]))/L;if(d>md){md=d;mi=i;}} // 首尾重合（画圈）时按到起点的距离算
+  if(md<=eps)return [a,b];
+  return rdp(pts.slice(0,mi+1),eps).slice(0,-1).concat(rdp(pts.slice(mi),eps));
+}
+function lineShape(ln,k){
+  const dn=dense(ln),n=dn.length,end=dn[n-1],back=dn[Math.max(0,n-7)];
+  let ux=end[0]-back[0],uy=end[1]-back[1];const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;
+  const nx=-uy,ny=ux;let body=dn;
+  if(ln.t==='pen'){ // 自由画笔：不带箭头；首尾接近时自动闭合成一块半透明区域
+    const closed=n>24&&dist(dn[0],end)<3,d=toD(dn)+(closed?'Z':'');return {hit:d,d,head:null,cls:closed?' area':''};}
+  if(ln.t==='dribble'){
+    const L=(n-1)*STEP;
+    body=dn.map((p,i)=>{const s=i*STEP;let amp=0.55*k*Math.sin(s*2*Math.PI/(2.2*k));
+      amp*=Math.min(1,s/0.8)*Math.min(1,Math.max(0,L-s-1.7*k)/0.8);
+      const a=dn[Math.max(0,i-1)],b=dn[Math.min(n-1,i+1)],tx=b[0]-a[0],ty=b[1]-a[1],tl=Math.hypot(tx,ty)||1;
+      return [p[0]-ty/tl*amp,p[1]+tx/tl*amp];});
+  }
+  if(ln.t==='screen'){const h=1.5*k;return {hit:toD(dn),d:toD(body)+'M'+(end[0]+nx*h).toFixed(2)+' '+(end[1]+ny*h).toFixed(2)+'L'+(end[0]-nx*h).toFixed(2)+' '+(end[1]-ny*h).toFixed(2),head:null};}
+  const hs=ln.t==='slide'?.7:1,hl=1.7*k*hs,hw=0.75*k*hs,cut=Math.round(hl*0.8/STEP);
+  if(body.length>cut+2)body=body.slice(0,body.length-cut);
+  const bx=end[0]-ux*hl,by=end[1]-uy*hl;
+  return {hit:toD(dn),d:toD(body),head:[end,[bx+nx*hw,by+ny*hw],[bx-nx*hw,by-ny*hw]].map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')};
+}
+function drawLine(ln,parent,i){
+  const sh=lineShape(ln,Kof(play().mode)),g=el('g',{class:'ln','data-i':i},parent);
+  el('path',{class:'hit',d:sh.hit},g);
+  el('path',{class:'body '+ln.t+(sh.cls||''),d:sh.d},g);
+  if(sh.head)el('polygon',{class:'head '+ln.t,points:sh.head},g);
+}
+function renderLines(){gL.textContent='';frame().lines.forEach((ln,i)=>drawLine(ln,gL,i));}
+
+/* ---------- 侧栏和步骤 ---------- */
+function renderPlays(){
+  const box=$('#plays');box.textContent='';
+  S.plays.forEach(p=>{
+    const d=document.createElement('div');d.className='play'+(p.id===S.cur?' on':'');
+    const s=document.createElement('span');s.textContent=p.name;d.appendChild(s);
+    d.onclick=()=>{if(p.id!==S.cur){S.cur=p.id;fi=0;sel=null;undoStack=[];save();renderAll();}};
+    if(p.id===S.cur){
+      const mk=(txt,title,fn)=>{const b=document.createElement('button');b.textContent=txt;b.title=title;b.onclick=e=>{e.stopPropagation();fn();};d.appendChild(b);};
+      mk('✎',t('rename'),()=>{const n=prompt(t('pName'),p.name);if(n&&n.trim()){p.name=n.trim();save();renderPlays();}});
+      mk('⧉',t('dup'),()=>{const c=clone(p);c.id=uid();c.name=p.name+t('copy');S.plays.splice(S.plays.indexOf(p)+1,0,c);S.cur=c.id;fi=0;undoStack=[];save();renderAll();});
+      mk('✕',t('del'),()=>{if(!confirm(t('cDel')(p.name)))return;S.plays=S.plays.filter(x=>x!==p);if(!S.plays.length)S.plays.push(newPlayObj(t('playN')+' 1',S.roster));S.cur=S.plays[0].id;fi=0;undoStack=[];save();renderAll();});
+    }
+    box.appendChild(d);
+  });
+}
+function renderRoster(){
+  const box=$('#roster'),p=play();box.textContent='';
+  S.roster.forEach(r=>{
+    const d=document.createElement('div');d.className='chip'+(p.lineup.slice(0,p.n).includes(r.n)?' in':'')+(sel===r.n?' sel':'');
+    const b=document.createElement('b');b.textContent=r.n;d.appendChild(b);d.appendChild(document.createTextNode(' '+r.name));
+    d.onclick=()=>chipClick(r.n);box.appendChild(d);
+  });
+}
+function chipClick(n){
+  const p=play();
+  if(sel===null||sel===n){sel=sel===n?null:n;}
+  else{const a=p.lineup.indexOf(sel),b=p.lineup.indexOf(n);
+    if((a<0||a>=p.n)&&(b<0||b>=p.n))sel=n;
+    else{pushUndo();if(a>=0&&b>=0){p.lineup[a]=n;p.lineup[b]=sel;}else if(a>=0)p.lineup[a]=n;else p.lineup[b]=sel;sel=null;save();}}
+  renderRoster();renderPieces();
+}
+function renderSteps(){
+  const box=$('#chips'),p=play();box.textContent='';
+  p.frames.forEach((f,i)=>{const b=document.createElement('button');b.textContent=i+1;if(i===fi)b.className='on';b.onclick=()=>gotoStep(i);box.appendChild(b);});
+  const on=box.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
+  renderNote();renderInd();
+  setTxt($('#playBtn'),anim?'stopB':'playB');
+}
+function renderBar(){
+  const p=play(),half=p.mode==='half';
+  document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===p.mode));
+  document.querySelectorAll('#atk button').forEach(b=>b.classList.toggle('on',b.dataset.atk===p.atk));
+  document.querySelectorAll('#od button').forEach(b=>b.classList.toggle('on',(b.dataset.od==='1')===p.off));
+  $('#rot').style.display=half?'':'none';
+  $('#atk').style.display=half?'none':'';
+  $('#showDef').checked=p.showDef;$('#nSel').value=p.n;
+  svg.classList.toggle('erase',tool==='erase');
+  svg.classList.toggle('draw',tool!=='move'&&tool!=='erase');
+}
+function renderAll(){applyLang();renderCourt();renderLines();renderPieces();renderPlays();renderRoster();renderSteps();renderBar();}
+function gotoStep(i){if(anim)stopAnim();passSel=null;const n=play().frames.length;fi=Math.max(0,Math.min(n-1,i));renderLines();renderPieces();renderSteps();}
+
+/* ---------- 步骤操作 ---------- */
+function visibleIds(){const p=play(),ids=[];for(let i=0;i<p.n;i++)ids.push('o'+i);if(p.showDef)for(let i=0;i<p.n;i++)ids.push('d'+i);return ids;}
+function nearest(ids,pos,pt,max){let best=null,bd=max;for(const id of ids){const d=dist(pos[id],pt);if(d<bd){bd=d;best=id;}}return best;}
+function nextFrom(cur){ // 按这一步画的线，算出人和球的下一个位置
+  const p=play(),nf={pos:clone(cur.pos),holder:cur.holder,lines:clone(cur.lines.filter(l=>l.t==='pen'))},ids=visibleIds(),used={};
+  for(const ln of cur.lines){if(ln.t==='pass'||ln.t==='pen')continue;
+    const id=nearest(ids.filter(i=>!used[i]),cur.pos,ln.pts[0],2.8);
+    if(id){used[id]=1;nf.pos[id]=ln.pts[ln.pts.length-1].slice();}}
+  attachBall(nf,p.mode);
+  const ps=cur.lines.filter(l=>l.t==='pass'),ln=ps.find(l=>dist(cur.pos.ball,l.pts[0])<3.8)||ps[0];
+  if(ln){const e=ln.pts[ln.pts.length-1],to=nearest(ids,nf.pos,e,3.2);nf.holder=to;if(to)attachBall(nf,p.mode);else nf.pos.ball=e.slice();}
+  return nf;
+}
+function addStep(){
+  if(anim)stopAnim();
+  const p=play(),nf=nextFrom(frame());
+  pushUndo();p.frames.splice(fi+1,0,nf);fi++;save();renderLines();renderPieces();renderSteps();
+}
+function fmtNote(note,p){
+  if(!note)return [];
+  const sub=x=>x.replace(/\{(\d)\}/g,(m,d)=>'#'+p.lineup[d-1]);
+  if(typeof note==='string')return [sub(note)];
+  return S.lang==='both'?[sub(note.zh),sub(note.en)]:[sub(note[S.lang])];
+}
+function renderNote(){
+  const box=$('#note'),ls=fmtNote(frame().note,play());box.textContent='';box.style.display=ls.length?'block':'none';
+  ls.forEach((x,i)=>{const d=document.createElement('div');d.textContent=x;if(i)d.className='en';box.appendChild(d);});
+}
+function delStep(){
+  if(anim)stopAnim();const p=play();
+  if(p.frames.length<2){toast(t('oneStep'));return;}
+  pushUndo();p.frames.splice(fi,1);if(fi>=p.frames.length)fi=p.frames.length-1;save();renderLines();renderPieces();renderSteps();
+}
+
+/* ---------- 动画 ---------- */
+let anim=null;const HOLD=650,MOVE=1300;
+function pathFn(ln,p0,p1){
+  const dn=dense(ln),n=dn.length,s=dn[0],e=dn[n-1];
+  return u=>{const x=u*(n-1),i=Math.min(n-2,Math.floor(x)),v=x-i,a=dn[i],b=dn[i+1];
+    return [a[0]+(b[0]-a[0])*v+(1-u)*(p0[0]-s[0])+u*(p1[0]-e[0]),a[1]+(b[1]-a[1])*v+(1-u)*(p0[1]-s[1])+u*(p1[1]-e[1])];};
+}
+const lerpFn=(p0,p1)=>u=>[p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u];
+function movers(a,b){
+  const fns={};
+  for(const id in a.pos){if(id==='ball')continue;const p0=a.pos[id],p1=b.pos[id];let best=null,bd=1e9;
+    if(dist(p0,p1)>0.3)for(const ln of a.lines){if(ln.t==='pass'||ln.t==='pen'||ln.pts.length<2)continue;const d0=dist(ln.pts[0],p0),d1=dist(ln.pts[ln.pts.length-1],p1);if(d0<2.8&&d1<2.8&&d0+d1<bd){bd=d0+d1;best=ln;}}
+    fns[id]=best?pathFn(best,p0,p1):lerpFn(p0,p1);}
+  const b0=a.pos.ball,b1=b.pos.ball;
+  if(a.holder&&a.holder===b.holder){const h=fns[a.holder],o=[b0[0]-a.pos[a.holder][0],b0[1]-a.pos[a.holder][1]];fns.ball=u=>{const q=h(u);return [q[0]+o[0],q[1]+o[1]];};}
+  else fns.ball=lerpFn(b0,b1);
+  return fns;
+}
+function startAnim(){
+  const p=play(),seq=p.frames.slice(),last=seq[seq.length-1];
+  const virt=last.lines.length>0;if(virt)seq.push(nextFrom(last)); // 最后一步还有线：临时演示一下，不保存
+  if(seq.length<2){toast(t('needSteps'));return;}
+  if(fi>=seq.length-1)fi=0;
+  sel=null;passSel=null;renderLines();renderPieces();
+  anim={phase:'hold',t0:performance.now(),raf:0,seq,i:fi};
+  document.body.classList.add('playing');renderSteps();
+  anim.raf=requestAnimationFrame(tick);
+}
+function stopAnim(){
+  if(!anim)return;cancelAnimationFrame(anim.raf);anim=null;
+  document.body.classList.remove('playing');gL.style.opacity=1;
+  renderLines();renderPieces();renderSteps();
+}
+function tick(now){
+  const A=anim;if(!A)return;const p=play(),sp=parseFloat($('#speed').value)||1,n=p.frames.length;
+  if(A.phase==='hold'){
+    const hold=(A.i<n&&p.frames[A.i].note?2200:(A.i>=n?1100:650))/sp;
+    if(now-A.t0>=hold){
+      if(A.i>=A.seq.length-1){stopAnim();return;}
+      A.phase='move';A.t0=now;A.fns=movers(A.seq[A.i],A.seq[A.i+1]);gL.style.opacity=.35;
+      A.dur=JSON.stringify(A.seq[A.i].pos)===JSON.stringify(A.seq[A.i+1].pos)?1:MOVE/sp; // 站位没变的步骤（纯说明）不等动画
+    }
+  }else{
+    const u=(now-A.t0)/A.dur;
+    if(u>=1){A.i++;fi=Math.min(A.i,n-1);A.phase='hold';A.t0=now;gL.style.opacity=1;const f=A.seq[A.i];for(const id in nodes)setPos(id,f.pos[id]);
+      if(A.i<n)renderLines();else gL.textContent='';renderSteps();}
+    else{const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;for(const id in nodes)setPos(id,A.fns[id](e));}
+  }
+  A.raf=requestAnimationFrame(tick);
+}
+
+/* ---------- 鼠标和触屏 ---------- */
+function passPts(A,B,r){const d=dist(A,B);if(d<2*r+2)return [A.slice(),B.slice()];const ux=(B[0]-A[0])/d,uy=(B[1]-A[1])/d;return [[A[0]+ux*(r+.2),A[1]+uy*(r+.2)],[B[0]-ux*(r+.6),B[1]-uy*(r+.6)]];}
+function svgPt(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(gV.getScreenCTM().inverse());return [q.x,q.y];}
+function bounds(){return play().mode==='half'?[50,42]:[84,50];}
+function clampPt(p){const b=bounds();return [Math.max(-2,Math.min(b[0]+2,p[0])),Math.max(-2,Math.min(b[1]+2,p[1]))];}
+let drag=null;
+function eraseAt(e){
+  const g0=document.elementFromPoint(e.clientX,e.clientY),g=g0&&g0.closest?g0.closest('.ln'):null;
+  if(!g||g.parentNode!==gL)return;
+  if(!drag.undone){pushUndo();drag.undone=true;}
+  frame().lines.splice(+g.dataset.i,1);save();renderLines();
+}
+svg.addEventListener('pointerdown',e=>{
+  if(anim){stopAnim();return;}
+  if(e.button!==undefined&&e.button>0)return;
+  e.preventDefault();
+  const pt=svgPt(e);
+  if(tool==='erase'){drag={kind:'erase',undone:false};eraseAt(e);return;}
+  if(tool==='move'){
+    const g=e.target.closest?e.target.closest('[data-id]'):null;if(!g)return;
+    const id=g.dataset.id,f=frame(),p0=f.pos[id];
+    drag={kind:'move',id,dx:pt[0]-p0[0],dy:pt[1]-p0[1],moved:false,sx:e.clientX,sy:e.clientY,carry:id!=='ball'&&f.holder===id};
+    if(drag.carry)drag.boff=[f.pos.ball[0]-p0[0],f.pos.ball[1]-p0[1]];
+    gP.appendChild(g);if(drag.carry||id==='ball')gP.appendChild(nodes.ball);
+    try{svg.setPointerCapture(e.pointerId);}catch(_){}
+    return;
+  }
+  drag={kind:'draw',ln:{t:tool,pts:[pt]}};
+  try{svg.setPointerCapture(e.pointerId);}catch(_){}
+});
+svg.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(drag.kind==='erase'){eraseAt(e);return;}
+  const pt=svgPt(e);
+  if(drag.kind==='move'){
+    if(!drag.moved){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;drag.moved=true;pushUndo();}
+    const f=frame(),p=clampPt([pt[0]-drag.dx,pt[1]-drag.dy]);
+    f.pos[drag.id]=p;setPos(drag.id,p);
+    if(drag.carry){f.pos.ball=[p[0]+drag.boff[0],p[1]+drag.boff[1]];setPos('ball',f.pos.ball);}
+    return;
+  }
+  const pts=drag.ln.pts;
+  if(dist(pts[pts.length-1],pt)<0.5)return;
+  pts.push(pt);gT.textContent='';drawLine(drag.ln,gT,-1);
+});
+function endDrag(e){
+  if(!drag)return;const d=drag;drag=null;
+  try{svg.releasePointerCapture(e.pointerId);}catch(_){}
+  if(d.kind==='erase')return;
+  const p=play(),f=frame();
+  if(d.kind==='move'){
+    if(!d.moved){if(d.id[0]==='d'){const i=+d.id[1],n=prompt(t('pOpp'),p.oppNums[i]);if(n!==null&&n.trim()){pushUndo();p.oppNums[i]=n.trim().slice(0,3);save();renderPieces();}}
+      else if(d.id[0]==='o'){const n=p.lineup[+d.id[1]];sel=sel===n?null:n;renderRoster();renderPieces();}return;}
+    if(d.id==='ball'){const to=nearest(visibleIds(),f.pos,f.pos.ball,Rof(p.mode)+1.2);f.holder=to;if(to){attachBall(f,p.mode);setPos('ball',f.pos.ball);}}
+    save();return;
+  }
+  gT.textContent='';
+  let pts=d.ln.pts,len=0;for(let i=1;i<pts.length;i++)len+=dist(pts[i-1],pts[i]);
+  if(d.ln.t==='pass'){ // 传球：从一个人拖到另一个人，或先点传球人再点接球人，线会自动对准两人
+    const ids=visibleIds(),r=Rof(p.mode),a=nearest(ids,f.pos,pts[0],r+1.2),b=nearest(ids,f.pos,pts[pts.length-1],r+1.2);
+    if(len<1.5){
+      if(!a){passSel=null;renderPieces();return;}
+      if(passSel&&passSel!==a&&ids.includes(passSel)){pts=passPts(f.pos[passSel],f.pos[a],r);passSel=null;renderPieces();}
+      else{passSel=passSel===a?null:a;renderPieces();return;}
+    }else if(a&&b&&a!==b)pts=passPts(f.pos[a],f.pos[b],r);
+  }else if(len<1.5)return;
+  pushUndo();f.lines.push({t:d.ln.t,pts:rdp(pts,0.3).map(q=>[+q[0].toFixed(2),+q[1].toFixed(2)])});save();renderLines();
+}
+svg.addEventListener('pointerup',endDrag);
+svg.addEventListener('pointercancel',endDrag);
+document.addEventListener('gesturestart',e=>e.preventDefault());
+
+/* ---------- 按钮 ---------- */
+function setTool(x){tool=x;if(passSel){passSel=null;renderPieces();}renderBar();}
+document.querySelectorAll('#tools button').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{
+  const p=play(),m=b.dataset.mode;if(p.mode===m)return;
+  pushUndo();p.frames=p.frames.map(f=>convFrame(f,m,actSide(p)));p.mode=m;save();renderAll();
+});
+$('#rot').onclick=()=>{const p=play();pushUndo();p.rot=(p.rot+90)%360;save();renderCourt();renderPieces();};
+document.querySelectorAll('#atk button').forEach(b=>b.onclick=()=>{
+  const p=play();if(p.atk===b.dataset.atk)return;
+  pushUndo();p.atk=b.dataset.atk;p.frames=p.frames.map(f=>mirrorFrame(f,p.mode));save();renderAll();
+});
+document.querySelectorAll('#od button').forEach(b=>b.onclick=()=>{
+  const p=play(),off=b.dataset.od==='1';if(p.off===off)return;
+  pushUndo();p.off=off;
+  // 攻防互换：双方交换站位；全场时球转到另一侧篮筐
+  p.frames=p.frames.map(f=>{let g=swapFrame(f,p);if(p.mode==='full')g=mirrorFrame(g,p.mode);return g;});
+  save();renderAll();
+});
+$('#showDef').onchange=e=>{const p=play();pushUndo();p.showDef=e.target.checked;p.frames.forEach(f=>{if(!p.showDef&&f.holder&&f.holder[0]==='d')f.holder=null;});save();renderPieces();};
+$('#nSel').onchange=e=>{const p=play();pushUndo();p.n=+e.target.value;p.frames.forEach(f=>{if(f.holder&&+f.holder[1]>=p.n)f.holder=null;});sel=null;passSel=null;save();renderAll();};
+$('#noteBtn').onclick=()=>{const f=frame(),cur=fmtNote(f.note,play()).join(' / '),x=prompt(t('pNote'),cur);if(x===null)return;pushUndo();if(x.trim())f.note=x.trim();else delete f.note;save();renderNote();};
+/* ---------- 经典战术库（简化的教学版；坐标单位英尺，篮筐在上方 (25,5.25)；{1}-{5} 会替换成场上 5 人的号码） ---------- */
+const LIB=[
+{zh:'挡拆顺下',en:'Pick and Roll',start:[[25,31],[7,21],[46,5],[4,5],[31,17]],ball:1,steps:[
+ {a:[['screen',5,[[28.3,28]]]],zh:'{5} 上提到 {1} 的右侧站稳做掩护（双脚不动，双手护在胸前）',en:'{5} comes up and sets a screen on the right side of {1} (feet still, arms in)'},
+ {a:[['dribble',1,[[30.5,29.5],[34.5,24],[33.5,18]]],['cut',5,[[28.5,21],[26.5,10]]]],zh:'{1} 贴着掩护人的肩膀运球突破；等 {1} 过去后，{5} 转身顺下，切向篮下',en:'{1} dribbles tight off the screen. Once {1} is past, {5} rolls to the basket'},
+ {a:[['pass',1,5]],zh:'{1} 把球传给顺下的 {5}',en:'{1} passes to {5} on the roll'}],
+ endZh:'{5} 接球上篮。如果防守收缩，{1} 可以自己投篮，或传给底角的 {3}',endEn:'{5} finishes at the rim. If the defense collapses, {1} can shoot or kick out to {3} in the corner'},
+{zh:'挡拆外弹',en:'Pick and Pop',start:[[25,31],[43,21],[4,5],[19,19],[33,7]],ball:1,steps:[
+ {a:[['screen',4,[[21.7,28]]]],zh:'{4} 上提到 {1} 的左侧做掩护',en:'{4} comes up and sets a screen on the left side of {1}'},
+ {a:[['dribble',1,[[19.5,29.5],[15.5,24],[16.5,18]]],['cut',4,[[23,30],[26,31]]]],zh:'{1} 向左运球突破，吸引防守；{4} 掩护后不顺下，向外弹到弧顶',en:'{1} drives left and draws the defense. Instead of rolling, {4} pops out to the top'},
+ {a:[['pass',1,4]],zh:'{1} 回传给弧顶的 {4}',en:'{1} passes back to {4} at the top'}],
+ endZh:'{4} 接球后有空位投篮的机会',endEn:'{4} catches the ball with room for an open shot'},
+{zh:'传切配合',en:'Give and Go',start:[[25,31],[43,21],[7,21],[4,5],[46,5]],ball:1,steps:[
+ {a:[['pass',1,2]],zh:'{1} 把球传给侧翼的 {2}',en:'{1} passes to {2} on the wing'},
+ {a:[['cut',1,[[22.5,27.5],[24.5,18],[26.5,9]]]],zh:'{1} 传完球先向反方向迈一步骗过防守，再快速切向篮下，伸手要球',en:'{1} takes one step away to fake, then cuts hard to the basket with a hand up'},
+ {a:[['cut',3,[[14,29],[25,31]]],['pass',2,1]],zh:'{2} 把球回传给切入的 {1}；{3} 补到弧顶',en:'{2} passes back to {1} on the cut. {3} fills the top'}],
+ endZh:'{1} 接球上篮。口诀：传球之后不要站着看，马上切',endEn:'{1} lays it in. Rule: after you pass, do not stand and watch. Cut'},
+{zh:'反跑（后门切）',en:'Backdoor Cut',start:[[25,31],[42,22],[7,21],[4,5],[19,19]],ball:1,steps:[
+ {a:[['dribble',1,[[30,30.5],[34,29]]],['cut',2,[[44,26]]]],zh:'{1} 向侧翼运球；{2} 向外迎一步假装要球，把防守人引出来',en:'{1} dribbles toward the wing. {2} steps out as if asking for the ball, pulling the defender out'},
+ {a:[['cut',2,[[41,18],[31,8.5]]]],zh:'防守人上抢时，{2} 突然转身从他背后切向篮下（反跑）',en:'When the defender overplays, {2} suddenly cuts behind him to the basket (backdoor)'},
+ {a:[['pass',1,2]],zh:'{1} 用击地球传给 {2}',en:'{1} hits {2} with a bounce pass'}],
+ endZh:'{2} 接球上篮',endEn:'{2} catches and lays it in'},
+{zh:'牛角战术',en:'Horns',start:[[25,32],[4,5],[46,5],[18,20],[32,20]],ball:1,steps:[
+ {a:[['screen',5,[[28.5,29]]],['screen',4,[[21.5,29]]]],zh:'牛角站位：{4}{5} 在两侧肘区，{2}{3} 在两个底角。{4}{5} 同时上提，在 {1} 两侧做掩护',en:'Horns set: {4} and {5} at the elbows, {2} and {3} in the corners. {4} and {5} come up together to screen on both sides of {1}'},
+ {a:[['dribble',1,[[30.8,30.5],[35,25],[34,18.5]]],['cut',5,[[28.5,21],[26.5,10]]],['cut',4,[[23.5,31],[25,32]]]],zh:'{1} 选一侧突破（这里走右侧）；{5} 顺下切向篮下，{4} 外弹到弧顶',en:'{1} picks a side (here the right). {5} rolls to the basket and {4} pops to the top'},
+ {a:[['pass',1,5]],zh:'{1} 传给顺下的 {5}',en:'{1} passes to {5} on the roll'}],
+ endZh:'{5} 上篮。{1} 的其他选择：回传给弧顶的 {4}，或分给底角的 {2}、{3}',endEn:'{5} finishes. Other options for {1}: back to {4} at the top, or out to {2} or {3} in the corners'},
+{zh:'三角进攻（基础）',en:'Triangle Offense (basic)',start:[[30,32],[43,21],[18,31],[19,19],[35,10.5]],ball:1,steps:[
+ {a:[['pass',1,2]],zh:'{1} 把球传给侧翼的 {2}',en:'{1} passes to {2} on the wing'},
+ {a:[['cut',1,[[37,27],[44,15],[46,5.5]]],['cut',3,[[25,31.5]]]],zh:'{1} 切到强侧底角。{2}（侧翼）、{1}（底角）、{5}（低位）组成三角；{3} 在弧顶，{4} 在弱侧',en:'{1} cuts to the strong-side corner. {2} (wing), {1} (corner) and {5} (post) form the triangle. {3} is at the top and {4} on the weak side'},
+ {a:[['pass',2,5]],zh:'{2} 把球吊给低位的 {5}',en:'{2} feeds {5} in the post'},
+ {a:[['cut',2,[[39,16],[33,14.5],[27.5,8]]],['cut',1,[[46,13],[43,21]]]],zh:'{2} 传球后从 {5} 身前切向篮下，{1} 上提到侧翼接应',en:'After the pass, {2} cuts past {5} to the basket and {1} lifts to the wing'},
+ {a:[['pass',5,2]],zh:'{5} 把球传给切入的 {2}',en:'{5} passes to {2} on the cut'}],
+ endZh:'{2} 上篮。{5} 的其他选择：传给上提的 {1}，或自己在低位进攻',endEn:'{2} finishes. Other options for {5}: pass to {1} on the wing, or score in the post'},
+{zh:'手递手',en:'Dribble Handoff',start:[[25,31],[43,21],[7,21],[4,5],[46,5]],ball:1,steps:[
+ {a:[['dribble',1,[[31,30],[37,26.5]]],['cut',2,[[44,25],[40.5,27.5]]]],zh:'{1} 向 {2} 运球靠近；{2} 迎着球跑过来',en:'{1} dribbles toward {2}. {2} runs toward the ball'},
+ {a:[['pass',1,2]],zh:'{1} 停球，把球递给擦肩而过的 {2}（手递手），同时用身体挡住 {2} 的防守人',en:'{1} stops and hands the ball to {2} going by (handoff), using the body to screen the defender of {2}'},
+ {a:[['dribble',2,[[36,29.5],[30,27],[27,19]]],['cut',1,[[38,18],[32,9]]]],zh:'{2} 拿球向中路突破；{1} 递完球转身顺下',en:'{2} drives to the middle. {1} rolls to the basket after the handoff'}],
+ endZh:'{2} 可以自己上篮或投篮，也可以传给顺下的 {1}',endEn:'{2} can finish or shoot, or pass to {1} on the roll'},
+{zh:'传球后给弱侧掩护',en:'Pass and Screen Away',start:[[25,31],[43,21],[7,21],[4,5],[46,5]],ball:1,steps:[
+ {a:[['pass',1,2]],zh:'{1} 把球传给右侧的 {2}',en:'{1} passes to {2} on the right'},
+ {a:[['screen',1,[[17,28],[10.5,23.5]]]],zh:'{1} 传完球向另一侧跑，给 {3} 做掩护',en:'{1} runs away from the ball and sets a screen for {3}'},
+ {a:[['cut',3,[[11,26],[18,25],[24,15],[25.5,9]]],['cut',1,[[17,28],[25,31]]]],zh:'{3} 绕过掩护切向篮下；{1} 掩护后回到弧顶',en:'{3} cuts off the screen to the basket. {1} returns to the top after the screen'},
+ {a:[['pass',2,3]],zh:'{2} 把球传给切入的 {3}',en:'{2} passes to {3} on the cut'}],
+ endZh:'{3} 接球上篮',endEn:'{3} catches and lays it in'},
+{zh:'UCLA 切',en:'UCLA Cut',start:[[25,31],[43,21],[7,21],[5,6],[31,19.5]],ball:1,steps:[
+ {a:[['pass',1,2]],zh:'{1} 把球传给侧翼的 {2}；{5} 站在肘区准备做背掩护',en:'{1} passes to {2} on the wing. {5} stands at the elbow as a back screen'},
+ {a:[['cut',1,[[31,25],[34,19],[30,9]]]],zh:'{1} 贴着 {5} 的身体切向篮下，把防守人蹭在掩护上',en:'{1} cuts tight off {5} to the basket, rubbing the defender off on the screen'},
+ {a:[['pass',2,1]],zh:'{2} 把球传给切入的 {1}',en:'{2} passes to {1} on the cut'}],
+ endZh:'{1} 上篮。如果没有机会，{5} 上提到弧顶接球，重新组织',endEn:'{1} finishes. If nothing is open, {5} steps out to the top for the ball and the offense resets'}
+];
+/* 联防模板：我方是防守（红色，{1}-{5}），对方进攻（蓝色）。off/def 是起始站位；每步 a 是进攻动作，d 是防守人的新位置 */
+const ZI={off:[[25,31],[43,21],[7,21],[46,5],[4,5]],offHP:[[25,31],[43,21],[7,21],[46,5],[25,19.5]],
+ d23:[[19.5,25],[30.5,25],[13,10],[37,10],[25,9]],d32:[[25,25.5],[12,20],[38,20],[18,8],[32,8]]};
+LIB.push(
+{zone:1,zh:'2-3 联防：外线轮转',en:'2-3 Zone: perimeter rotation',off:ZI.off,def:ZI.d23,ball:1,steps:[
+ {a:[],d:{},zh:'2-3 联防站位：{1}{2} 在上线，{3}{4} 在两侧低位，{5} 守篮下。人人举手，眼睛看球',en:'2-3 zone set: {1} and {2} up top, {3} and {4} low on each side, {5} in front of the basket. Hands up, eyes on the ball'},
+ {a:[['pass',1,2]],d:{2:[39.5,22],1:[25,20],4:[38,9],5:[29.5,8.5],3:[20,8]},zh:'球传到侧翼：{2} 上去防球；{1} 退到罚球线堵中路；{4} 往底角方向靠，{5} 移到球侧低位，{3} 收进禁区护篮',en:'Ball to the wing: {2} closes out on the ball. {1} drops to the free throw line. {4} leans toward the corner, {5} slides to the ball-side block, {3} sinks into the paint'},
+ {a:[['pass',2,4]],d:{4:[43,6.5],2:[38,17],5:[33,7],3:[25,8],1:[27,19]},zh:'球传到底角：{4} 出去防球；{5} 补到球侧低位，{3} 补到篮下中间；{2} 回收一步，{1} 守住罚球线',en:'Ball to the corner: {4} closes out. {5} takes the ball-side block and {3} fills the middle. {2} sags one step and {1} holds the free throw line'},
+ {a:[['pass',4,2]],d:{2:[39.5,22],1:[25,20],4:[38,9],5:[29.5,8.5],3:[20,8]},zh:'球回传侧翼：大家回到上一步的位置，{2} 再上去防球',en:'Ball back to the wing: everyone returns to the previous spots and {2} closes out again'},
+ {a:[['pass',2,1]],d:{1:[19.5,25],2:[30.5,25],3:[13,10],4:[37,10],5:[25,9]},zh:'球回到弧顶：全队回到起始站位',en:'Ball back to the top: the whole team returns to the starting set'},
+ {a:[['pass',1,3]],d:{1:[10.5,22],2:[25,20],3:[12,9],5:[20.5,8.5],4:[30,8]},zh:'球转移到另一侧：轮转方向相反。{1} 防球，{2} 退到罚球线，{3} 靠向底角，{5} 移到球侧低位，{4} 收进禁区',en:'Ball swings to the other side: same slides, mirrored. {1} takes the ball, {2} drops to the free throw line, {3} leans to the corner, {5} slides ball side, {4} sinks into the paint'},
+ {a:[['pass',3,4]],d:{4:[43,6.5],5:[33,7],3:[25,8],2:[38,17],1:[27,19]},zh:'长传到弱侧底角（最危险的一传）：球在空中时全队一起跑。{4} 扑向底角，其他人整体横移',en:'Skip pass to the far corner (the most dangerous pass): everyone moves while the ball is in the air. {4} sprints to the corner and the rest shift across together'}],
+ endZh:'要点：球动人就动；离球最近的人上去防球，其他人往球的方向收；不要让球轻松进到篮下',endEn:'Keys: move when the ball moves. The nearest defender takes the ball and everyone else shifts toward it. Never let the ball get to the basket easily'},
+{zone:1,zh:'2-3 联防：球进高位和突破',en:'2-3 Zone: high post and drive',off:ZI.offHP,def:[[20.5,24.5],[29.5,24.5],[13,10],[37,10],[25,9]],ball:1,steps:[
+ {a:[],d:{},zh:'对方在罚球线站了一个人（高位）。这是 2-3 联防最怕的位置：{5} 要留意他，{1}{2} 夹紧，不让球轻易传进去',en:'The offense puts a player at the free throw line (high post). This is the soft spot of the 2-3: {5} watches him, {1} and {2} pinch so the pass is not easy'},
+ {a:[['pass',1,5]],d:{5:[25,15.5],1:[21,21.5],2:[29,21.5],3:[19,8],4:[31,8]},zh:'球进高位：{5} 上提防球，不让他转身投篮；{3}{4} 向禁区收，保护篮下；{1}{2} 回头骚扰，抢回传球',en:'Ball into the high post: {5} steps up so he cannot turn and shoot. {3} and {4} pinch in to protect the basket. {1} and {2} turn and dig at the ball'},
+ {a:[['pass',5,4]],d:{4:[43,6.5],5:[32,8],3:[25,8],2:[38,17],1:[28,17.5]},zh:'高位把球分到底角：{4} 出去防球，{5} 立刻退回球侧低位，{3} 补中间，{1} 接管高位',en:'High post kicks to the corner: {4} closes out, {5} drops right back to the ball-side block, {3} fills the middle, {1} takes the high post'},
+ {a:[['pass',4,2]],d:{2:[39.5,22],4:[38,9],5:[29.5,8.5],3:[20,8],1:[28.5,20.5]},zh:'球回到侧翼：{2} 防球，{1} 继续挡在高位身前',en:'Ball back to the wing: {2} takes the ball and {1} stays in front of the high post'},
+ {a:[['dribble',2,[[38.5,19],[33.5,16]]]],d:{2:[36,18.5],1:[30,17.5],5:[29,11],4:[37,8],3:[22,8]},zh:'侧翼向中路运球突破：{2} 跟住，{1} 从罚球线过来堵，两人“关门”；{5} 在篮下等着补防，不要全扑上去',en:'Wing drives to the middle: {2} stays with him and {1} comes over from the free throw line to close the gap together. {5} waits at the rim to help. Do not all rush the ball'}],
+ endZh:'要点：球进中路，全队向内收；球传出去，再向外扩。先保护篮下，再出去防外线',endEn:'Keys: when the ball goes inside, everyone pinches in. When it goes back out, expand. Protect the basket first, then go out to shooters'},
+{zone:1,zh:'3-2 联防：外线轮转',en:'3-2 Zone: perimeter rotation',off:ZI.off,def:ZI.d32,ball:1,steps:[
+ {a:[],d:{},zh:'3-2 联防站位：{1} 在弧顶，{2}{3} 在两侧侧翼，{4}{5} 在两侧低位。上面三个人张开手，专门干扰外线投篮和传球',en:'3-2 zone set: {1} at the top, {2} and {3} on the wings, {4} and {5} low on each side. The top three spread their arms to bother outside shots and passes'},
+ {a:[['pass',1,2]],d:{3:[39.5,22],1:[29,21],2:[21,17],5:[37,8],4:[25,8]},zh:'球传到侧翼：{3} 防球；{1} 退到球侧肘区；弱侧的 {2} 收到罚球线；{5} 向底角方向靠，{4} 移到篮下中间',en:'Ball to the wing: {3} takes the ball. {1} drops to the ball-side elbow. Weak-side {2} sinks to the free throw line. {5} leans toward the corner and {4} moves to the middle of the paint'},
+ {a:[['pass',2,4]],d:{5:[43,6.5],4:[32,7.5],3:[38,16.5],1:[28,19],2:[21,9]},zh:'球传到底角（3-2 的弱点）：{5} 出去防球，{4} 横移到球侧低位，弱侧的 {2} 下沉补到篮下，{3} 回收，{1} 守住罚球线',en:'Ball to the corner (the weak spot of the 3-2): {5} closes out, {4} slides to the ball-side block, weak-side {2} drops to cover the basket, {3} sags, {1} holds the free throw line'},
+ {a:[['pass',4,2]],d:{3:[39.5,22],1:[29,21],2:[21,17],5:[37,8],4:[25,8]},zh:'球回传侧翼：大家回到上一步的位置，{3} 再上去防球',en:'Ball back to the wing: everyone returns to the previous spots and {3} closes out again'},
+ {a:[['pass',2,1]],d:{1:[25,25.5],2:[12,20],3:[38,20],4:[18,8],5:[32,8]},zh:'球回到弧顶：全队回到起始站位',en:'Ball back to the top: the whole team returns to the starting set'},
+ {a:[['pass',1,3]],d:{2:[10.5,22],1:[21,21],3:[29,17],4:[13,8],5:[25,8]},zh:'球转移到另一侧：轮转方向相反。{2} 防球，{1} 退到球侧肘区，{3} 收到罚球线，{4} 靠向底角，{5} 移到篮下中间',en:'Ball swings to the other side: same slides, mirrored. {2} takes the ball, {1} drops to the ball-side elbow, {3} sinks to the free throw line, {4} leans to the corner, {5} moves to the middle'},
+ {a:[['pass',3,4]],d:{5:[43,6.5],4:[32,7.5],3:[38,16.5],1:[28,19],2:[21,9]},zh:'长传到弱侧底角：{5} 要跑最远的路去防球，传球一出手就要起跑；其他人整体横移补位',en:'Skip pass to the far corner: {5} has the longest run, so he must go the moment the pass leaves the hand. The rest shift across together'}],
+ endZh:'要点：3-2 外线强，底角和篮下弱。球一到底角，弱侧的人必须下沉补篮下',endEn:'Keys: the 3-2 is strong outside and weak in the corners and at the rim. When the ball goes to the corner, the weak side must drop to the basket'},
+{zone:1,zh:'3-2 联防：高位和底线突破',en:'3-2 Zone: high post and baseline drive',off:ZI.offHP,def:[[25,24],[12,20],[38,20],[18,8],[32,8]],ball:1,steps:[
+ {a:[],d:{},zh:'对方在高位站了一个人。3-2 的中路是空的：{1} 稍微后撤挡住传球路线，{4}{5} 随时准备上提',en:'The offense puts a player in the high post. The middle of the 3-2 is open: {1} sags a little into the passing lane, and {4} and {5} get ready to step up'},
+ {a:[['pass',1,5]],d:{5:[26.5,15.5],4:[25,8],1:[25,23],2:[15,17],3:[35,17]},zh:'球进高位：{5} 上提防球，{4} 移到篮下中间一个人护筐；{2}{3} 向内收，{1} 回头骚扰',en:'Ball into the high post: {5} steps up on the ball and {4} moves to the middle to guard the rim alone. {2} and {3} pinch in and {1} turns to dig'},
+ {a:[['pass',5,4]],d:{3:[43,7],5:[32,8],4:[25,8],1:[36,20],2:[21.5,17]},zh:'高位分球到底角：离底角最近的 {3} 下去防球；{5} 退回球侧低位，{1} 补到侧翼，{2} 收到罚球线',en:'High post kicks to the corner: {3}, the closest defender, drops to take the ball. {5} drops back to the ball-side block, {1} fills the wing, {2} sinks to the free throw line'},
+ {a:[['pass',4,2]],d:{1:[39.5,22],3:[39,9],5:[31,8],4:[24,8],2:[21.5,17.5]},zh:'球回到侧翼：{1} 防球。这时 {1} 和 {3} 换了位置，没关系：联防是守区域，谁近谁防',en:'Ball back to the wing: {1} takes the ball. {1} and {3} have traded spots, and that is fine. In a zone you guard an area, and the closest defender takes the ball'},
+ {a:[['dribble',2,[[44,13],[40.5,7]]]],d:{3:[37,5],1:[44,9.5],5:[31,8],4:[25,8],2:[22.5,16.5]},zh:'侧翼沿底线突破：{3} 抢先站到底线堵路，{1} 跟上夹击；{5}{4} 守住篮下，不让他传给内线',en:'Wing drives the baseline: {3} beats him to the spot and cuts off the baseline, and {1} follows to trap. {5} and {4} hold the paint so he cannot pass inside'}],
+ endZh:'要点：底线不能丢。堵住底线，把他逼回有队友帮忙的中路',endEn:'Keys: never give up the baseline. Cut it off and force him back to the middle where the help is'},
+{zone:1,full:1,zh:'3-2 联防：压迫抢断打反击',en:'3-2 Zone: pressure, steal and fast break',off:[[25,33],[43,21],[7,21],[46,5],[4,5]],def:ZI.d32,ball:1,steps:[
+ {a:[],d:{1:[25,28],2:[13,23],3:[37,23]},zh:'3-2 的上面三个人离球近，最适合压迫。{1} 贴上去逼持球人；{2}{3} 上提半步，举手站在传球路线上。{4}{5} 留在篮下不要动',en:'The top three of the 3-2 are close to the ball, so they can pressure. {1} crowds the ball handler. {2} and {3} step up half a step with hands up in the passing lanes. {4} and {5} stay home at the basket'},
+ {a:[],steal:[1,3,[36.5,26]],d:{3:[36.5,26]},o:{},zh:'对方被逼得传出一个又高又慢的球：{3} 看准了向前一步，抢在接球人前面把球断下来！不要从背后伸手，会犯规',en:'The pressure forces a slow, high pass: {3} reads it, steps in front of the receiver and steals the ball. Do not reach from behind, that is a foul'},
+ {ph:'o',a:[],m:[['dribble',3,[[35.5,40],[33,56],[31.5,65]]],['cut',1,[[22,44],[20.5,60],[22,73]]],['cut',2,[[8,40],[8,58],[10,70]]],['cut',4,[[20,24],[22,40]]],['cut',5,[[30,22],[29,36]]]],d:{},o:{1:[28,70],2:[42,50],3:[10,36],4:[44,22],5:[6,20]},zh:'断到球马上反击！{3} 沿中路快速运球；{1}{2} 分两边全速往前冲，要跑到球的前面；{4}{5} 跟在后面保护',en:'Steal and go! {3} pushes the ball up the middle. {1} and {2} sprint wide on both sides and get ahead of the ball. {4} and {5} trail for safety'},
+ {a:[],pass2:[3,1],d:{},o:{},zh:'对方只有一个人退回来堵 {3}：{3} 不要硬冲，把球传给跑在前面的 {1}',en:'Only one defender gets back and he stops {3}: {3} does not force it and passes ahead to {1}'}],
+ endZh:'{1} 上篮得分。要点：断球后往前看、往前传，少运球；没断到球就马上回到 3-2 站位，{4}{5} 始终留在篮下，不要五个人一起赌抢断',endEn:'{1} lays it in. Keys: after a steal, look ahead and pass ahead, with few dribbles. If the steal is missed, get straight back into the 3-2. {4} and {5} always stay home, so never gamble with all five'}
+);
+function buildZone(tp){
+  const pos={},r=Rof('half'),frames=[];
+  for(let i=0;i<5;i++){pos['o'+i]=tp.def[i].slice();pos['d'+i]=tp.off[i].slice();}
+  pos.ball=[0,0];let holder='d'+(tp.ball-1),ph=null;
+  const all=tp.steps.concat([{a:[],d:{},zh:tp.endZh,en:tp.endEn,end:1}]);
+  for(const st of all){
+    if(st.ph)ph=st.ph;
+    const f={pos:clone(pos),holder,lines:[],note:{zh:st.zh,en:st.en}};if(ph)f.ph=ph;attachBall(f,'half');let pass=null;
+    for(const a of st.a){if(a[0]==='pass'){pass=a;continue;}const id='d'+(a[1]-1);f.lines.push({t:a[0],pts:[pos[id].slice()].concat(a[2])});pos[id]=a[2][a[2].length-1].slice();}
+    if(pass){f.lines.push({t:'pass',pts:passPts(f.pos['d'+(pass[1]-1)],pos['d'+(pass[2]-1)],r)});holder='d'+(pass[2]-1);}
+    for(const k in st.d){const id='o'+(k-1),A=pos[id],B=st.d[k],d=dist(A,B);
+      if(d>2.5)f.lines.push({t:'slide',pts:[[A[0]+(B[0]-A[0])/d*r,A[1]+(B[1]-A[1])/d*r],B.slice()]}); // 防守滑步：红色细箭头
+      pos[id]=B.slice();}
+    if(st.steal){f.lines.push({t:'pass',pts:passPts(f.pos['d'+(st.steal[0]-1)],st.steal[2],r)});holder='o'+(st.steal[1]-1);} // 传球被我方断下
+    for(const m of st.m||[]){const id='o'+(m[1]-1);f.lines.push({t:m[0],pts:[pos[id].slice()].concat(m[2])});pos[id]=m[2][m[2].length-1].slice();} // 我方带线的跑动（反击）
+    if(st.pass2){f.lines.push({t:'pass',pts:passPts(f.pos['o'+(st.pass2[0]-1)],pos['o'+(st.pass2[1]-1)],r)});holder='o'+(st.pass2[1]-1);}
+    for(const k in st.o||{})pos['d'+(k-1)]=st.o[k].slice(); // 对方不画线的移动
+    frames.push(f);
+  }
+  return tp.full?frames.map(f=>convFrame(f,'full','left')):frames;
+}
+function buildLib(tp){
+  const pos={},B=[25,5.25],r=Rof('half'),frames=[];
+  for(let i=0;i<5;i++){const q=tp.start[i],d=dist(q,B)||1;pos['o'+i]=q.slice();pos['d'+i]=[q[0]+(B[0]-q[0])/d*4.5,q[1]+(B[1]-q[1])/d*4.5];}
+  pos.ball=[0,0];let holder='o'+(tp.ball-1);
+  for(const st of tp.steps){
+    const f={pos:clone(pos),holder,lines:[],note:{zh:st.zh,en:st.en}};attachBall(f,'half');let pass=null;
+    for(const a of st.a){if(a[0]==='pass'){pass=a;continue;}const id='o'+(a[1]-1);f.lines.push({t:a[0],pts:[pos[id].slice()].concat(a[2])});pos[id]=a[2][a[2].length-1].slice();}
+    if(pass){f.lines.push({t:'pass',pts:passPts(f.pos['o'+(pass[1]-1)],pos['o'+(pass[2]-1)],r)});holder='o'+(pass[2]-1);}
+    frames.push(f);
+  }
+  const f={pos:clone(pos),holder,lines:[],note:{zh:tp.endZh,en:tp.endEn}};attachBall(f,'half');frames.push(f);
+  return frames;
+}
+$('#libBtn').onclick=()=>{
+  const box=$('#libList'),si=$('#libInit');box.textContent='';si.textContent='';
+  play().lineup.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent='#'+n+' '+nameOf(n);si.appendChild(o);});
+  LIB.forEach(tp=>{const b=document.createElement('button');b.textContent=S.lang==='en'?tp.en:tp.zh;
+    if(S.lang==='both'){const m=document.createElement('small');m.className='en';m.textContent=tp.en;b.appendChild(m);}
+    b.onclick=()=>{const c=play(),p=newPlayObj(S.lang==='en'?tp.en:S.lang==='zh'?tp.zh:tp.zh+' '+tp.en,S.roster,c);
+      p.mode='half';p.n=5;
+      if(tp.zone){p.off=false;p.showDef=true;p.frames=buildZone(tp);if(tp.full){p.mode='full';p.atk='right';}}
+      else{p.off=true;p.showDef=false;p.frames=buildLib(tp);const j=+si.value||0,x=p.lineup[0];p.lineup[0]=p.lineup[j];p.lineup[j]=x;} // 选定的发起人放到 1 号位
+      S.plays.push(p);S.cur=p.id;fi=0;sel=null;passSel=null;undoStack=[];save();$('#libDlg').close();renderAll();};
+    box.appendChild(b);});
+  $('#libDlg').showModal();
+};
+$('#libClose').onclick=()=>$('#libDlg').close();
+$('#undo').onclick=undo;
+$('#clearLines').onclick=()=>{const f=frame();if(!f.lines.length)return;pushUndo();f.lines=[];save();renderLines();};
+$('#reset').onclick=()=>{const p=play();pushUndo();p.frames[fi]=defaultFrame(p);save();renderLines();renderPieces();};
+$('#addStep').onclick=addStep;
+$('#delStep').onclick=delStep;
+$('#prev').onclick=()=>gotoStep(fi-1);
+$('#next').onclick=()=>gotoStep(fi+1);
+$('#playBtn').onclick=()=>anim?stopAnim():startAnim();
+$('#toggleSide').onclick=()=>$('#app').classList.toggle('noside');
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();renderAll();});
+$('#fs').onclick=()=>{const d=document,r=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);
+  else if(r.requestFullscreen)r.requestFullscreen();else if(r.webkitRequestFullscreen)r.webkitRequestFullscreen();else toast(t('noFs'));};
+$('#newPlay').onclick=()=>{const n=prompt(t('pNew'),t('playN')+' '+(S.plays.length+1));if(!n||!n.trim())return;const p=newPlayObj(n.trim(),S.roster,play());S.plays.push(p);S.cur=p.id;fi=0;sel=null;undoStack=[];save();renderAll();};
+$('#editRoster').onclick=()=>{$('#teamInp').value=S.team;$('#rosterTxt').value=S.roster.map(r=>r.n+' '+r.name).join('\n');$('#rosterDlg').showModal();};
+$('#rosterCancel').onclick=()=>$('#rosterDlg').close();
+$('#rosterOk').onclick=()=>{
+  const rows=$('#rosterTxt').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.match(/^(\S+)\s*(.*)$/);return {n:m[1],name:m[2]};});
+  const seen={},roster=rows.filter(r=>!seen[r.n]&&(seen[r.n]=1));
+  if(roster.length<5){toast(t('roster5'));return;}
+  S.roster=roster;S.team=$('#teamInp').value.trim();
+  S.plays.forEach(p=>{p.lineup=p.lineup.map(n=>roster.some(r=>r.n===n)?n:null);p.lineup=p.lineup.map((n,i,a)=>n||(a[i]=roster.find(r=>!a.includes(r.n)).n));});
+  sel=null;save();$('#rosterDlg').close();renderAll();
+};
+$('#exp').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+  a.download=t('bak')+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;const rd=new FileReader();
+  rd.onload=()=>{try{const s=JSON.parse(rd.result);if(!s.plays||!s.plays.length||!s.roster)throw 0;
+      if(!confirm(t('cImp')))return;
+      const lang=S.lang;S=norm(s);S.lang=lang;S.v=2;fi=0;sel=null;undoStack=[];save();renderAll();toast(t('imported')(S.plays.length));
+    }catch(_){toast(t('badFile'));}};
+  rd.readAsText(file);e.target.value='';
+};
+document.addEventListener('keydown',e=>{
+  const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||$('#rosterDlg').open||$('#libDlg').open)return;
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return;}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toLowerCase(),map={v:'move','1':'cut','2':'pass','3':'dribble','4':'screen','5':'pen',e:'erase'};
+  if(k===' '){e.preventDefault();anim?stopAnim():startAnim();}
+  else if(k==='arrowleft')gotoStep(fi-1);
+  else if(k==='arrowright')gotoStep(fi+1);
+  else if(map[k])setTool(map[k]);
+});
+renderAll();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
