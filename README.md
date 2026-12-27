@@ -1,4 +1,4 @@
-# Open Tools
+# Qiang's DIY Open Tools
 
 Open-source DIY tools by [Qiang Feng](https://qiangfeng.me). Each tool has a 3D model you can rotate, a shopping list, a cut map and step-by-step build instructions.
 

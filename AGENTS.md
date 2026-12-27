@@ -1,11 +1,11 @@
-# Notes for AI assistants working on Open Tools
+# Notes for AI assistants working on Qiang's DIY Open Tools
 
 Read this first. It is for any assistant (Claude, Codex, or another) that Qiang
 asks to maintain this site or his personal website.
 
 ## What this is
 
-- **Open Tools**: Qiang Feng's open-source site for DIY tools he builds at home.
+- **Qiang's DIY Open Tools** (the brand name Qiang chose; always write it in full in titles and headers): Qiang Feng's open-source site for DIY tools he builds at home.
 - Local folder on his Mac: `~/Documents/OpenTools`. Public repo: `github.com/fengqq/opentools`
   (MIT for code, CC BY 4.0 for designs). Address: `https://opentools.qiangfeng.me`
   (Cloudflare Pages project connected to the repo, no build step, output directory `/`).
