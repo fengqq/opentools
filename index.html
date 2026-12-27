@@ -4,43 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qiang's DIY Open Tools</title>
-<meta name="description" content="Open-source DIY tools by Qiang Feng: free plans with 3D models, cut maps and step-by-step builds.">
-<link rel="stylesheet" href="assets/site.css">
+<meta name="description" content="Open-source DIY tools by Qiang Feng: a towel humidifier with a 3D build guide, and a basketball play board. Free, in Chinese and English.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Qiang's DIY Open Tools">
+<meta property="og:description" content="Things I build at home. Free plans, open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opentools.qiangfeng.me/">
+<meta property="og:image" content="https://opentools.qiangfeng.me/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face { font-family: Outfit; src: url(assets/fonts/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: #0d5a4d; color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(28px, 4vw, 44px); padding: clamp(28px, 4vw, 48px) max(5vw, 20px) 32px;
+  color: #fff; font: 500 16px/1.5 Outfit, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; text-align: center;
+  /* a cutting mat */
+  background-color: #0d5a4d;
+  background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-position: center top;
+}
+a { color: inherit; }
+a:focus-visible { outline: 4px solid #ffc52e; outline-offset: 6px; border-radius: 6px; }
+h1 { margin: 0; width: 100%; max-width: 860px; font-weight: 800; font-size: clamp(38px, 6.4vw, 76px); line-height: 1; letter-spacing: -.02em; display: grid; gap: clamp(18px, 2.6vw, 30px); }
+.diy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 36px); }
+.diy > * { display: block; transition: transform .2s; }
+.diy a:hover { transform: translateY(-8px); }
+.diy svg { display: block; width: 100%; height: auto; overflow: visible; }
+nav { width: 100%; max-width: 980px; display: flex; flex-wrap: wrap; gap: 14px; }
+nav > * { flex: 1 1 200px; padding: 18px 20px; border-radius: 6px; text-decoration: none; display: grid; gap: 4px; }
+nav strong { font-size: 22px; line-height: 1.2; font-weight: 700; }
+nav [lang=zh] { font-size: 17px; }
+.court { background: #eda04c; color: #1c1a17; }
+.cloth { background: #2459e6; }
+.next { background: #0d5a4d; border: 2px dashed rgba(255,255,255,.7); }
+footer { font-size: 15px; line-height: 1.6; max-width: 640px; text-wrap: balance; }
+footer p { margin: 0; }
+.ball { offset-path: path("M226 400C262 330 222 262 66 240"); offset-rotate: 0deg; offset-distance: 38%; animation: run 3.6s ease-in-out infinite; }
+.drop { animation: drip 3.2s ease-in infinite; }
+@keyframes run { from { offset-distance: 0%; } 60%, to { offset-distance: 100%; } }
+@keyframes drip { from { transform: none; opacity: 1; } 80% { opacity: 1; } to { transform: translateY(215px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="./">Qiang's DIY Open Tools</a>
-  <nav>
-    <a href="https://github.com/fengqq/opentools">GitHub</a>
-    <a href="https://qiangfeng.me">qiangfeng.me</a>
-  </nav>
-</header>
+<h1>
+<span>Qiang's</span>
+<span class="diy">
+<!-- D: the play board, as a half court -->
+<a href="playboard/" aria-label="D, basketball play board">
+<svg viewBox="0 0 340 480" aria-hidden="true">
+<path d="M18 22H112C262 22 342 122 342 252S262 482 112 482H18Z" fill="#083f36"/>
+<path d="M8 8H102C252 8 332 108 332 240S252 472 102 472H8Z" fill="#eda04c"/>
+<g stroke="#d98a37" stroke-width="2"><path d="M12 60H220M12 112H282M12 368H282M12 420H222M164 164H314M164 216H328M164 268H328M164 320H314"/></g>
+<rect x="8" y="160" width="152" height="160" fill="#0d5a4d"/>
+<g fill="none" stroke="#ffffff" stroke-width="7">
+<path d="M8 8H102C252 8 332 108 332 240S252 472 102 472H8Z" stroke-linejoin="round"/>
+<path d="M8 160H160V320H8M160 188A52 52 0 0 1 160 292"/>
+</g>
+<path d="M44 208V272" stroke="#ffffff" stroke-width="9"/>
+<circle cx="66" cy="240" r="15" fill="none" stroke="#ff5a36" stroke-width="7"/>
+<path d="M226 400C262 330 222 262 104 244" fill="none" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+<path d="M112 230L90 242L110 258" fill="none" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="27" text-anchor="middle" fill="#ffffff">
+<circle cx="84" cy="80" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="84" y="90">9</text>
+<circle cx="262" cy="172" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="262" y="182">23</text>
+<circle cx="200" cy="412" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="200" y="422">7</text>
+</g>
+<g class="ball">
+<circle r="17" fill="#ff7a1a" stroke="#1c1a17" stroke-width="4"/><path d="M-17 0H17M0 -17V17" stroke="#1c1a17" stroke-width="3"/>
+</g>
+</svg>
+</a>
+<!-- I: the humidifier, seen from the front -->
+<a href="humidifier/" aria-label="I, towel humidifier">
+<svg viewBox="0 0 340 480" aria-hidden="true">
+<g transform="translate(10 12)" fill="#083f36"><rect x="8" y="8" width="324" height="40" rx="12"/><rect x="96" y="40" width="148" height="400"/><rect x="8" y="432" width="324" height="40" rx="12"/></g>
+<g fill="#cfd6d2"><rect x="50" y="30" width="20" height="420"/><rect x="270" y="30" width="20" height="420"/></g>
+<g fill="#f6f5ee"><rect x="50" y="30" width="13" height="420"/><rect x="270" y="30" width="13" height="420"/></g>
+<rect x="100" y="110" width="140" height="290" fill="#2459e6"/>
+<rect x="100" y="110" width="140" height="26" fill="#123a9e"/>
+<path d="M128 136V400M156 136V400M184 136V400M212 136V400" stroke="#1c49c4" stroke-width="5"/>
+<g fill="#a9e2ff"><path d="M142 150c9 13 9 22 0 22s-9-9 0-22Z" class="drop"/><path d="M198 220c9 13 9 22 0 22s-9-9 0-22Z"/></g>
+<path d="M84 52H256L244 118H96Z" fill="#dcebf3"/><path d="M84 52H256L253 66H87Z" fill="#ffffff"/>
+<path d="M78 372H262L248 440H92Z" fill="#dcebf3"/><path d="M78 372H262L259 386H81Z" fill="#ffffff"/>
+<rect x="8" y="8" width="324" height="40" rx="10" fill="#f6f5ee"/><rect x="8" y="33" width="324" height="15" rx="7" fill="#cfd6d2"/>
+<rect x="8" y="432" width="324" height="40" rx="10" fill="#f6f5ee"/><rect x="8" y="457" width="324" height="15" rx="7" fill="#cfd6d2"/>
+<g fill="#ffffff" stroke="#cfd6d2" stroke-width="3"><rect x="38" y="4" width="44" height="50" rx="7"/><rect x="258" y="4" width="44" height="50" rx="7"/><rect x="38" y="426" width="44" height="50" rx="7"/><rect x="258" y="426" width="44" height="50" rx="7"/></g>
+</svg>
+</a>
+<!-- Y: the next tool, still being drawn -->
+<span role="img" aria-label="Y, still being drawn">
+<svg viewBox="0 0 340 480" aria-hidden="true">
+<path d="M8 8H112L170 164L228 8H332L220 286V472H120V286Z" fill="rgba(255,255,255,.07)" stroke="#ffffff" stroke-width="5" stroke-dasharray="4 15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 472V286L8 8H112L170 164L198 89" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(198 89) rotate(38)"><path d="M0 0L-15 -40H15Z" fill="#f5d6a8"/><path d="M0 0L-6 -15H6Z" fill="#1c1a17"/><path d="M-15 -40H15V-168H-15Z" fill="#ffc52e"/><path d="M5 -40H15V-168H5Z" fill="#e39e10"/><path d="M-15 -168H15V-186H-15Z" fill="#dcebf3"/><path d="M-15 -186H15V-200Q15 -210 5 -210H-5Q-15 -210 -15 -200Z" fill="#ff5a36"/></g>
+</svg>
+</span>
+</span>
+<span>Open Tools</span>
+</h1>
 
-<main>
-  <h1>Qiang's DIY Open Tools</h1>
-  <p class="lede">Things I build at home. Free plans, open source.</p>
+<nav aria-label="Tools">
+  <a class="court" href="playboard/"><strong>Basketball play board</strong><span lang="zh">篮球战术板</span><span>Free, works offline</span></a>
+  <a class="cloth" href="humidifier/"><strong>Towel humidifier</strong><span lang="zh">毛巾加湿器</span><span>About $56, 1 hour</span></a>
+  <div class="next"><strong>Next tool</strong><span lang="zh">下一个工具</span><span>On the bench</span></div>
+</nav>
 
-  <div class="grid">
-    <a class="card tool" href="humidifier/">
-      <div class="thumb"><img src="humidifier/steps/built.jpg" alt="Towel evaporative humidifier, built" width="874" height="672"></div>
-      <div class="body">
-        <h3>Towel evaporative humidifier</h3>
-        <p>No motor, no filter, no power.</p>
-        <div class="meta"><span>About $56</span><span>1 hour</span><span>3D build guide</span><span>Off-the-shelf parts</span><span>中文 / English</span></div>
-      </div>
-    </a>
-    <a class="card tool" href="playboard/">
-      <div class="thumb"><img src="playboard/cover.jpg" alt="Basketball play board with a play drawn on a half court" width="874" height="672"></div>
-      <div class="body">
-        <h3>Basketball play board</h3>
-        <p>Draw a play, then watch it move.</p>
-        <div class="meta"><span>Free</span><span>No install</span><span>Works offline</span><span>中文 / English</span></div>
-      </div>
-    </a>
-    <div class="soon">More tools soon</div>
-  </div>
-
-  <p class="small" style="margin-top:28px">By <a href="https://qiangfeng.me">Qiang Feng</a>. Plans: CC BY 4.0. Code: MIT. Home projects, not tested or certified. Build at your own risk.</p>
-</main>
+<footer>
+  <p>By <a href="https://qiangfeng.me">Qiang Feng</a>. Open source on <a href="https://github.com/fengqq/opentools">GitHub</a>. Plans CC BY 4.0, code MIT.</p>
+  <p>Home projects, not tested or certified. Build at your own risk.</p>
+</footer>
 </body>
 </html>

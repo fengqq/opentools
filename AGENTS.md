@@ -22,7 +22,13 @@ asks to maintain this site or his personal website.
 
 ## Pages
 
-- `index.html`: the portal, a grid with one card per tool. Add a card for each new tool.
+- `index.html`: the portal. The tools themselves spell DIY on a green cutting mat: D is the
+  play board as a half court, I is the humidifier seen from the front, Y is a dashed outline
+  with a pencil, kept for the next tool (Qiang chose this on 2026-12-27). Below the letters,
+  one color tile per tool: add a tile for each new tool, and draw the third tool as the Y.
+  Its styles are in the page, not in `assets/site.css`. The font is `assets/fonts/outfit.woff2`.
+  `assets/icon.svg` (the D) is the browser icon; `assets/share.png` is the 1200 x 630 picture
+  shown when the link is shared. Redraw it if the letters change.
 - `humidifier/index.html`: the first tool. Top to bottom: title and chips, a 3D model
   window (rendered view by default, with a CAD-view switch), a Build it window
   (13 animated 3D steps), How it works, Parts and cut map, Cloth size,
