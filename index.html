@@ -152,11 +152,16 @@ footer p { margin: 0; }
   <p>Home projects, not tested or certified. Build at your own risk.</p>
 </footer>
 <script>
-// Sign up without leaving the page. Without JavaScript the form still posts to Kit.
+// Sign up without leaving the page. Any other route goes through Kit, which sends people back to /?subscribed.
 {
   const box = document.querySelector('.follow'), form = box.querySelector('form'), said = box.querySelector('.said');
   const button = form.querySelector('button');
   const done = () => { box.classList.add('done'); said.textContent = "You're in! 订阅成功！"; };
+  if (new URLSearchParams(location.search).has('subscribed')) {
+    done();
+    box.scrollIntoView({ block: 'center' });
+    history.replaceState(null, '', location.pathname);
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.elements.website.value) return done(); // only a bot fills in the hidden box
