@@ -27,6 +27,10 @@ asks to maintain this site or his personal website.
   window (rendered view by default, with a CAD-view switch), a Build it window
   (13 animated 3D steps), How it works, Parts and cut map, Cloth size,
   Step-by-step manual (the same 13 steps, each with a picture from `steps/`), Safety.
+  Chinese and English, with the same three buttons as the play board (中文, English,
+  中英 Both; Both is the default, `?lang=zh` or `?lang=en` in a link picks one). Every
+  text is there twice: `.zh` and `.en` spans in the HTML, `zh` and `textZh` next to the
+  English in the script. Change both together.
 - `playboard/`: the basketball play board, a copy of the public repo `fengqq/playboard`
   (`https://fengqq.github.io/playboard/`, which stays up). One self-contained HTML file
   plus `sw.js`. Differences from the original: the "All tools" button (`#home`), the

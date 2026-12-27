@@ -1,52 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" data-lang="both">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Towel evaporative humidifier | Qiang's DIY Open Tools</title>
-<meta name="description" content="A no-power, no-filter room humidifier you can build from PVC pipe, two storage bins and three strips of cloth. Free plans: 3D model, shopping list, cut map and step-by-step build.">
-<link rel="stylesheet" href="../assets/site.css">
+<title>毛巾蒸发加湿器 Towel evaporative humidifier | Qiang's DIY Open Tools</title>
+<meta name="description" content="A no-power, no-filter room humidifier you can build from PVC pipe, two storage bins and three strips of cloth. Free plans: 3D model, shopping list, cut map and step-by-step build. 不用电、不用滤芯的自制加湿器，免费图纸，中英文对照。">
+<link rel="stylesheet" href="../assets/site.css?v=2">
+<script>
+// Language: 'zh', 'en' or 'both'. ?lang= in the address wins, then the visitor's last choice, then both.
+(function () {
+  const ok = (l) => ['zh', 'en', 'both'].includes(l);
+  let l = new URLSearchParams(location.search).get('lang');
+  if (!ok(l)) { try { l = localStorage.getItem('opentools-lang'); } catch (e) {} }
+  if (!ok(l)) l = 'both';
+  document.documentElement.dataset.lang = l;
+  document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
 </head>
 <body>
-<header class="site">
+<header class="site has-lang">
   <a class="brand" href="../">Qiang's DIY Open Tools</a>
   <nav>
     <a href="https://github.com/fengqq/opentools">GitHub</a>
     <a href="https://qiangfeng.me">qiangfeng.me</a>
   </nav>
+  <div class="langsw" id="lang" role="group" aria-label="语言 Language"><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="en" lang="en">English</button><button data-lang="both">中英 Both</button></div>
 </header>
 
 <main>
-  <h1>Towel evaporative humidifier</h1>
-  <p class="lede">No motor, no filter, no power.</p>
+  <h1><span class="zh" lang="zh-CN">毛巾蒸发加湿器</span> <span class="en" lang="en">Towel evaporative humidifier</span></h1>
+  <p class="lede"><span class="zh" lang="zh-CN">没有电机，没有滤芯，不用电。</span> <span class="en" lang="en">No motor, no filter, no power.</span></p>
   <ul class="chips">
-    <li>About $56 in parts</li>
-    <li>About 40 inches tall</li>
-    <li>No glue</li>
-    <li>Small household drill</li>
-    <li>1 hour</li>
-    <li>Off-the-shelf parts</li>
+    <li><span class="zh" lang="zh-CN">材料约 56 美元</span> <span class="en" lang="en">About $56 in parts</span></li>
+    <li><span class="zh" lang="zh-CN">高约 40 英寸</span> <span class="en" lang="en">About 40 inches tall</span></li>
+    <li><span class="zh" lang="zh-CN">不用胶水</span> <span class="en" lang="en">No glue</span></li>
+    <li><span class="zh" lang="zh-CN">家用小电钻即可</span> <span class="en" lang="en">Small household drill</span></li>
+    <li><span class="zh" lang="zh-CN">1 小时</span> <span class="en" lang="en">1 hour</span></li>
+    <li><span class="zh" lang="zh-CN">材料都能直接买到</span> <span class="en" lang="en">Off-the-shelf parts</span></li>
   </ul>
 
   <div class="stage split" id="stage">
     <div class="panel" id="p-model">
-      <div class="ptitle">3D model</div>
-      <div id="viewer2" class="view3d render" hidden><div class="hint">Rendered view. Drag to rotate, pinch or scroll to zoom</div></div>
+      <div class="ptitle"><span class="zh" lang="zh-CN">3D 模型</span> <span class="en" lang="en">3D model</span></div>
+      <div id="viewer2" class="view3d render" hidden><div class="hint"><span class="zh" lang="zh-CN">效果图。拖动旋转，双指或滚轮缩放</span> <span class="en" lang="en">Rendered view. Drag to rotate, pinch or scroll to zoom</span></div></div>
       <div id="viewer" class="view3d dark">
-        <div class="viewsw"><button class="pill on" id="mv-cad">3D model</button><button class="pill" id="mv-ren">Rendered</button></div>
+        <div class="viewsw"><button class="pill on" id="mv-cad"><span class="zh" lang="zh-CN">3D 模型</span> <span class="en" lang="en">3D model</span></button><button class="pill" id="mv-ren"><span class="zh" lang="zh-CN">效果图</span> <span class="en" lang="en">Rendered</span></button></div>
         <div class="controls">
-          <button class="pill" id="spin">Pause</button>
-          <button class="pill" id="reset">Reset view</button>
+          <button class="pill" id="spin"><span class="zh" lang="zh-CN">暂停</span> <span class="en" lang="en">Pause</span></button>
+          <button class="pill" id="reset"><span class="zh" lang="zh-CN">复位</span> <span class="en" lang="en">Reset view</span></button>
         </div>
-        <div class="hint">Drag to rotate, pinch or scroll to zoom</div>
+        <div class="hint"><span class="zh" lang="zh-CN">拖动旋转，双指或滚轮缩放</span> <span class="en" lang="en">Drag to rotate, pinch or scroll to zoom</span></div>
       </div>
     </div>
     <div class="panel" id="p-build">
-      <div class="ptitle">Build it</div>
+      <div class="ptitle"><span class="zh" lang="zh-CN">动手组装</span> <span class="en" lang="en">Build it</span></div>
       <div class="shot" id="shot">
-        <div id="buildview" class="view3d dark"><div class="hint">Orange: the parts for this step. Drag to rotate.</div></div>
-        <button class="nav prev" id="st-prev" aria-label="Previous step">&#8249;</button>
-        <button class="nav next" id="st-next" aria-label="Next step">&#8250;</button>
+        <div id="buildview" class="view3d dark"><div class="hint"><span class="zh" lang="zh-CN">橙色是这一步的零件。拖动旋转。</span> <span class="en" lang="en">Orange: the parts for this step. Drag to rotate.</span></div></div>
+        <button class="nav prev" id="st-prev" data-aria-zh="上一步" data-aria-en="Previous step" aria-label="Previous step">&#8249;</button>
+        <button class="nav next" id="st-next" data-aria-zh="下一步" data-aria-en="Next step" aria-label="Next step">&#8250;</button>
       </div>
       <div class="stepbody">
         <div class="count" id="st-count"></div>
@@ -59,110 +71,133 @@
   </div>
 
   <div class="toc">
-    <a href="#how">How it works</a>
-    <a href="#build">Parts and cut map</a>
-    <a href="#menu">Step-by-step manual</a>
-    <a href="#safety">Safety</a>
+    <a href="#how"><span class="zh" lang="zh-CN">工作原理</span> <span class="en" lang="en">How it works</span></a>
+    <a href="#build"><span class="zh" lang="zh-CN">材料和切割图</span> <span class="en" lang="en">Parts and cut map</span></a>
+    <a href="#menu"><span class="zh" lang="zh-CN">分步说明</span> <span class="en" lang="en">Step-by-step manual</span></a>
+    <a href="#safety"><span class="zh" lang="zh-CN">安全提示</span> <span class="en" lang="en">Safety</span></a>
   </div>
 
-  <h2 id="how">How it works</h2>
+  <h2 id="how"><span class="zh" lang="zh-CN">工作原理</span> <span class="en" lang="en">How it works</span></h2>
   <div class="card">
     <ul>
-      <li><strong>Pour.</strong> Water runs through small holes in the top tray.</li>
-      <li><strong>Wick.</strong> The cloths soak. Extra water collects in the bottom bin.</li>
-      <li><strong>Evaporate.</strong> About 34 sq ft of wet cloth dries into the room.</li>
+      <li><span class="zh" lang="zh-CN"><strong>倒水。</strong>水从上托盘的小孔流下。</span> <span class="en" lang="en"><strong>Pour.</strong> Water runs through small holes in the top tray.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>吸水。</strong>布吸满水，多余的水流进下水箱。</span> <span class="en" lang="en"><strong>Wick.</strong> The cloths soak. Extra water collects in the bottom bin.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>蒸发。</strong>约 34 平方英尺的湿布把水分散到房间里。</span> <span class="en" lang="en"><strong>Evaporate.</strong> About 34 sq ft of wet cloth dries into the room.</span></li>
     </ul>
   </div>
 
-  <h2 id="build">Parts and cut map</h2>
-  <p class="small">Home Depot and Walmart. Prices: Texas, December 2026.</p>
+  <h2 id="build"><span class="zh" lang="zh-CN">材料和切割图</span> <span class="en" lang="en">Parts and cut map</span></h2>
+  <p class="small"><span class="zh" lang="zh-CN">在 Home Depot 和 Walmart 购买。价格：德州，2026 年 12 月。</span> <span class="en" lang="en">Home Depot and Walmart. Prices: Texas, December 2026.</span></p>
 
-  <h3>Shopping list (one unit)</h3>
+  <h3><span class="zh" lang="zh-CN">购物清单（做一台）</span> <span class="en" lang="en">Shopping list (one unit)</span></h3>
   <div class="card scroll">
     <table>
-      <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr></thead>
+      <thead><tr><th><span class="zh" lang="zh-CN">物品</span> <span class="en" lang="en">Item</span></th><th class="num"><span class="zh" lang="zh-CN">数量</span> <span class="en" lang="en">Qty</span></th><th class="num"><span class="zh" lang="zh-CN">单价</span> <span class="en" lang="en">Each</span></th><th class="num"><span class="zh" lang="zh-CN">小计</span> <span class="en" lang="en">Total</span></th></tr></thead>
       <tbody>
-        <tr><td>3/4 in Schedule 40 PVC pipe, 10 ft</td><td class="num">3</td><td class="num">$6.46</td><td class="num">$19.38</td></tr>
-        <tr><td>1/2 in Schedule 40 PVC pipe, 10 ft (for the rods)</td><td class="num">1</td><td class="num">$5.38</td><td class="num">$5.38</td></tr>
-        <tr><td>3/4 in PVC tee, slip</td><td class="num">14</td><td class="num">$0.98</td><td class="num">$13.72</td></tr>
-        <tr><td>3/4 in PVC 90 degree elbow, slip</td><td class="num">4</td><td class="num">$0.88</td><td class="num">$3.52</td></tr>
-        <tr><td>Stainless #8 x 1 1/4 in pan head sheet metal screws, 25-pack (12 used)</td><td class="num">1</td><td class="num">$7.98</td><td class="num">$7.98</td></tr>
-        <tr><td>Sterilite 12 qt storage bin (rim about 15 3/4 x 11 in)</td><td class="num">2</td><td class="num">$2.96</td><td class="num">$5.92</td></tr>
-        <tr><td><strong>Parts total, before tax</strong></td><td></td><td></td><td class="num"><strong>$55.90</strong></td></tr>
+        <tr><td><span class="zh" lang="zh-CN">3/4 英寸 Schedule 40 PVC 管，10 英尺</span> <span class="en" lang="en">3/4 in Schedule 40 PVC pipe, 10 ft</span></td><td class="num">3</td><td class="num">$6.46</td><td class="num">$19.38</td></tr>
+        <tr><td><span class="zh" lang="zh-CN">1/2 英寸 Schedule 40 PVC 管，10 英尺（做挂布杆）</span> <span class="en" lang="en">1/2 in Schedule 40 PVC pipe, 10 ft (for the rods)</span></td><td class="num">1</td><td class="num">$5.38</td><td class="num">$5.38</td></tr>
+        <tr><td><span class="zh" lang="zh-CN">3/4 英寸 PVC 三通，承插式</span> <span class="en" lang="en">3/4 in PVC tee, slip</span></td><td class="num">14</td><td class="num">$0.98</td><td class="num">$13.72</td></tr>
+        <tr><td><span class="zh" lang="zh-CN">3/4 英寸 PVC 90 度弯头，承插式</span> <span class="en" lang="en">3/4 in PVC 90 degree elbow, slip</span></td><td class="num">4</td><td class="num">$0.88</td><td class="num">$3.52</td></tr>
+        <tr><td><span class="zh" lang="zh-CN">不锈钢盘头自攻螺丝，#8 x 1 1/4 英寸，25 颗装（用 12 颗）</span> <span class="en" lang="en">Stainless #8 x 1 1/4 in pan head sheet metal screws, 25-pack (12 used)</span></td><td class="num">1</td><td class="num">$7.98</td><td class="num">$7.98</td></tr>
+        <tr><td><span class="zh" lang="zh-CN">Sterilite 12 夸脱收纳箱（箱口约 15 3/4 x 11 英寸）</span> <span class="en" lang="en">Sterilite 12 qt storage bin (rim about 15 3/4 x 11 in)</span></td><td class="num">2</td><td class="num">$2.96</td><td class="num">$5.92</td></tr>
+        <tr><td><strong><span class="zh" lang="zh-CN">材料合计，税前</span> <span class="en" lang="en">Parts total, before tax</span></strong></td><td></td><td></td><td class="num"><strong>$55.90</strong></td></tr>
       </tbody>
     </table>
-    <p class="small">Also: 3 cotton cloths, 13 x 63 1/2 in. A 10 ft pipe fits in most SUVs with the seats folded.</p>
+    <p class="small"><span class="zh" lang="zh-CN">另外：3 块棉布，13 x 63 1/2 英寸。放倒座椅后，10 英尺的管子能放进大多数 SUV。</span> <span class="en" lang="en">Also: 3 cotton cloths, 13 x 63 1/2 in. A 10 ft pipe fits in most SUVs with the seats folded.</span></p>
   </div>
 
-  <h3>Tools</h3>
+  <h3><span class="zh" lang="zh-CN">工具</span> <span class="en" lang="en">Tools</span></h3>
   <div class="card">
     <ul>
-      <li>Ratcheting PVC pipe cutter (for pipe up to 1 in)</li>
-      <li>Tape measure and a marker</li>
-      <li>Drill (a small household one is enough) with 1/16 in, 1/8 in and 3/16 in bits</li>
+      <li><span class="zh" lang="zh-CN">棘轮式 PVC 管剪（能剪 1 英寸以内的管子）</span> <span class="en" lang="en">Ratcheting PVC pipe cutter (for pipe up to 1 in)</span></li>
+      <li><span class="zh" lang="zh-CN">卷尺和记号笔</span> <span class="en" lang="en">Tape measure and a marker</span></li>
+      <li><span class="zh" lang="zh-CN">电钻（家用小电钻就够），配 1/16、1/8 和 3/16 英寸钻头</span> <span class="en" lang="en">Drill (a small household one is enough) with 1/16 in, 1/8 in and 3/16 in bits</span></li>
     </ul>
   </div>
 
-  <h3>Pieces to cut</h3>
+  <h3><span class="zh" lang="zh-CN">要切的管段</span> <span class="en" lang="en">Pieces to cut</span></h3>
   <div class="card scroll">
     <table id="key">
-      <thead><tr><th>No.</th><th>Piece</th><th class="num">Length</th><th class="num">Qty</th><th>Pipe</th></tr></thead>
+      <thead><tr><th><span class="zh" lang="zh-CN">编号</span> <span class="en" lang="en">No.</span></th><th><span class="zh" lang="zh-CN">管段</span> <span class="en" lang="en">Piece</span></th><th class="num"><span class="zh" lang="zh-CN">长度</span> <span class="en" lang="en">Length</span></th><th class="num"><span class="zh" lang="zh-CN">数量</span> <span class="en" lang="en">Qty</span></th><th><span class="zh" lang="zh-CN">管子</span> <span class="en" lang="en">Pipe</span></th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
 
-  <h3>Cut map</h3>
-  <p class="small">Each pipe is 10 ft. Hook the tape at 0, mark every red reading, then cut.</p>
+  <h3><span class="zh" lang="zh-CN">切割图</span> <span class="en" lang="en">Cut map</span></h3>
+  <p class="small"><span class="zh" lang="zh-CN">每根管子长 10 英尺。卷尺从 0 开始，标出每个红色读数，再切。</span> <span class="en" lang="en">Each pipe is 10 ft. Hook the tape at 0, mark every red reading, then cut.</span></p>
   <div class="card cutmap" id="cutmap"></div>
 
-  <h3 id="cloth">Cloth size</h3>
-  <div class="card"><svg viewBox="0 0 640 381" role="img" aria-label="Cloth size: three pieces, each 13 in wide and 63 1/2 in long" style="width:100%;max-width:640px;height:auto;display:block"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2327"/></marker></defs><rect x="120" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="114" y1="192.75" x2="191" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="211" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="205" y1="192.75" x2="282" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="302" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="296" y1="192.75" x2="373" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="120" y1="22" x2="185" y2="22" stroke="#1d2327" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="152.5" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2327">13 in</text><line x1="98" y1="34" x2="98" y2="351.5" stroke="#1d2327" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text transform="translate(90,192.75) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2327">63 1/2 in long</text><text x="399" y="52" font-size="15" font-weight="700" fill="#1d2327">3 pieces, all the same</text><text x="399" y="74" font-size="13" fill="#5d676e">13 in wide x 63 1/2 in long</text><text x="399" y="184.75" font-size="13" font-weight="700" fill="#1d2327">Middle: goes over the rod</text><text x="399" y="202.75" font-size="13" fill="#5d676e">31 3/4 in hangs on each side</text><text x="399" y="329.5" font-size="13" font-weight="700" fill="#1d2327">Both ends</text><text x="399" y="346.5" font-size="13" fill="#5d676e">reach into the bottom bin</text></svg></div>
+  <h3 id="cloth"><span class="zh" lang="zh-CN">布的尺寸</span> <span class="en" lang="en">Cloth size</span></h3>
+  <div class="card"><svg class="cloth-svg" viewBox="0 0 640 381" role="img" data-aria-zh="布的尺寸：三块，每块宽 13 英寸，长 63 1/2 英寸" data-aria-en="Cloth size: three pieces, each 13 in wide and 63 1/2 in long" aria-label="Cloth size: three pieces, each 13 in wide and 63 1/2 in long" style="width:100%;max-width:640px;height:auto;display:block"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2327"/></marker></defs><rect x="120" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="114" y1="192.75" x2="191" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="211" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="205" y1="192.75" x2="282" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="302" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="296" y1="192.75" x2="373" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="120" y1="22" x2="185" y2="22" stroke="#1d2327" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="152.5" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2327">13 <tspan class="u-zh">英寸</tspan><tspan class="u-in">in</tspan></text><line x1="98" y1="34" x2="98" y2="351.5" stroke="#1d2327" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text transform="translate(90,192.75) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2327"><tspan class="zh">长 63 1/2 英寸</tspan> <tspan class="en">63 1/2 in long</tspan></text><g class="zh c1"><text x="399" y="52" font-size="15" font-weight="700" fill="#1d2327">共 3 块，尺寸一样</text><text x="399" y="74" font-size="13" fill="#5d676e">宽 13 英寸 x 长 63 1/2 英寸</text></g><g class="en c1"><text x="399" y="52" font-size="15" font-weight="700" fill="#1d2327">3 pieces, all the same</text><text x="399" y="74" font-size="13" fill="#5d676e">13 in wide x 63 1/2 in long</text></g><g class="zh c2"><text x="399" y="184.75" font-size="13" font-weight="700" fill="#1d2327">中间：搭在挂布杆上</text><text x="399" y="202.75" font-size="13" fill="#5d676e">两边各垂下 31 3/4 英寸</text></g><g class="en c2"><text x="399" y="184.75" font-size="13" font-weight="700" fill="#1d2327">Middle: goes over the rod</text><text x="399" y="202.75" font-size="13" fill="#5d676e">31 3/4 in hangs on each side</text></g><g class="zh c3"><text x="399" y="329.5" font-size="13" font-weight="700" fill="#1d2327">两端</text><text x="399" y="346.5" font-size="13" fill="#5d676e">伸进下水箱</text></g><g class="en c3"><text x="399" y="329.5" font-size="13" font-weight="700" fill="#1d2327">Both ends</text><text x="399" y="346.5" font-size="13" fill="#5d676e">reach into the bottom bin</text></g></svg></div>
 
-  <h2 id="menu">Step-by-step manual</h2>
+  <h2 id="menu"><span class="zh" lang="zh-CN">分步说明</span> <span class="en" lang="en">Step-by-step manual</span></h2>
   <ol class="steps manual" id="menu-list"></ol>
 
-  <h2 id="safety">Safety</h2>
+  <h2 id="safety"><span class="zh" lang="zh-CN">安全提示</span> <span class="en" lang="en">Safety</span></h2>
   <div class="note">
     <ul>
-      <li><strong>Open water at floor level.</strong> Keep small children and pets away, or do not build it.</li>
-      <li><strong>It can tip or pull apart.</strong> No glue, no wall anchor. About 10 lb of pull on the top rail tips it (estimate, not tested).</li>
-      <li><strong>Sharp screw tips</strong> under the rods, between the cloths. #8 x 3/4 in tray screws should end inside the rod.</li>
-      <li><strong>Standing water.</strong> Change it often. Clean at any musty smell.</li>
-      <li><strong>Keep away from electricity.</strong> Expect a few drips.</li>
-      <li><strong>Humidity above 50%</strong> causes its own problems. Use a gauge.</li>
-      <li><strong>Eye protection</strong> when cutting and drilling.</li>
+      <li><span class="zh" lang="zh-CN"><strong>地面高度有敞开的水。</strong>不要让小孩和宠物靠近，做不到就不要做。</span> <span class="en" lang="en"><strong>Open water at floor level.</strong> Keep small children and pets away, or do not build it.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>可能翻倒或被拉散。</strong>没有胶水，没有固定在墙上。在顶部横杆上用约 10 磅的力一拉就会倒（估算，未测试）。</span> <span class="en" lang="en"><strong>It can tip or pull apart.</strong> No glue, no wall anchor. About 10 lb of pull on the top rail tips it (estimate, not tested).</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>螺丝尖很锋利</strong>，露在挂布杆下面、布与布之间。托盘螺丝如果用 #8 x 3/4 英寸的，尖端应该会留在杆内。</span> <span class="en" lang="en"><strong>Sharp screw tips</strong> under the rods, between the cloths. #8 x 3/4 in tray screws should end inside the rod.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>积水。</strong>经常换水。一有霉味就清洗。</span> <span class="en" lang="en"><strong>Standing water.</strong> Change it often. Clean at any musty smell.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>远离电源。</strong>可能会滴几滴水。</span> <span class="en" lang="en"><strong>Keep away from electricity.</strong> Expect a few drips.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>湿度超过 50%</strong>也会带来问题。请用湿度计。</span> <span class="en" lang="en"><strong>Humidity above 50%</strong> causes its own problems. Use a gauge.</span></li>
+      <li><span class="zh" lang="zh-CN"><strong>戴护目镜，</strong>切管和钻孔时都要戴。</span> <span class="en" lang="en"><strong>Eye protection</strong> when cutting and drilling.</span></li>
     </ul>
-    <p>Built once. Not tested or certified. Build and use at your own risk.</p>
+    <p><span class="zh" lang="zh-CN">只做过一台，未经测试或认证。制作和使用的风险由你自己承担。</span> <span class="en" lang="en">Built once. Not tested or certified. Build and use at your own risk.</span></p>
   </div>
 
-  <h2>License and source</h2>
-  <p class="small">Qiang Feng with Claude, December 2026. Design: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Source: <a href="https://github.com/fengqq/opentools">GitHub</a>.</p>
+  <h2><span class="zh" lang="zh-CN">许可和源代码</span> <span class="en" lang="en">License and source</span></h2>
+  <p class="small"><span class="zh" lang="zh-CN">Qiang Feng 与 Claude 合作，2026 年 12 月。设计：<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。代码：MIT。源代码：<a href="https://github.com/fengqq/opentools">GitHub</a>。</span> <span class="en" lang="en">Qiang Feng with Claude, December 2026. Design: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Source: <a href="https://github.com/fengqq/opentools">GitHub</a>.</span></p>
 </main>
 
-<footer class="site"><a href="../">Qiang's DIY Open Tools</a>. Free to copy, change and share with credit.</footer>
+<footer class="site"><a href="../">Qiang's DIY Open Tools</a> <span class="zh" lang="zh-CN">注明出处即可自由复制、修改和分享。</span> <span class="en" lang="en">Free to copy, change and share with credit.</span></footer>
 
 
 <script>
 const PIECES = {
-  1: { name: 'Main post', len: 29.5, qty: 4, pipe: '3/4 in', color: '#2f5fa8' },
-  2: { name: 'Base or top rail', len: 15.875, qty: 4, pipe: '3/4 in', color: '#2a8a6a' },
-  3: { name: 'Side rail (drilled)', len: 10.5625, qty: 2, pipe: '3/4 in', color: '#b6562a' },
-  4: { name: 'Front or back foot', len: 8, qty: 4, pipe: '3/4 in', color: '#7a4fa3' },
-  5: { name: 'Upper post', len: 6.75, qty: 4, pipe: '3/4 in', color: '#b8892b' },
-  6: { name: 'Side foot', len: 5, qty: 2, pipe: '3/4 in', color: '#3d8fa6' },
-  7: { name: 'Short link', len: 1.875, qty: 4, pipe: '3/4 in', color: '#a8456b' },
-  8: { name: 'Corner link', len: 1.75, qty: 4, pipe: '3/4 in', color: '#5f6b73' },
-  9: { name: 'Cloth rod (drilled)', len: 17.875, qty: 3, pipe: '1/2 in', color: '#44576b' },
+  1: { name: 'Main post', zh: '主立柱', len: 29.5, qty: 4, pipe: '3/4 in', color: '#2f5fa8' },
+  2: { name: 'Base or top rail', zh: '底部或顶部横杆', len: 15.875, qty: 4, pipe: '3/4 in', color: '#2a8a6a' },
+  3: { name: 'Side rail (drilled)', zh: '侧横杆（钻孔）', len: 10.5625, qty: 2, pipe: '3/4 in', color: '#b6562a' },
+  4: { name: 'Front or back foot', zh: '前脚或后脚', len: 8, qty: 4, pipe: '3/4 in', color: '#7a4fa3' },
+  5: { name: 'Upper post', zh: '上立柱', len: 6.75, qty: 4, pipe: '3/4 in', color: '#b8892b' },
+  6: { name: 'Side foot', zh: '侧脚', len: 5, qty: 2, pipe: '3/4 in', color: '#3d8fa6' },
+  7: { name: 'Short link', zh: '短连接管', len: 1.875, qty: 4, pipe: '3/4 in', color: '#a8456b' },
+  8: { name: 'Corner link', zh: '转角连接管', len: 1.75, qty: 4, pipe: '3/4 in', color: '#5f6b73' },
+  9: { name: 'Cloth rod (drilled)', zh: '挂布杆（钻孔）', len: 17.875, qty: 3, pipe: '1/2 in', color: '#44576b' },
 };
 const PIPES = [
-  { name: '3/4 in pipe 1', cuts: [1, 1, 1, 3, 3] },
-  { name: '3/4 in pipe 2', cuts: [1, 2, 2, 2, 2, 6, 6, 7, 7, 7, 7] },
-  { name: '3/4 in pipe 3', cuts: [4, 4, 4, 4, 5, 5, 5, 5, 8, 8, 8, 8] },
-  { name: '1/2 in pipe', cuts: [9, 9, 9] },
+  { name: '3/4 in pipe 1', zh: '3/4 英寸管 1', cuts: [1, 1, 1, 3, 3] },
+  { name: '3/4 in pipe 2', zh: '3/4 英寸管 2', cuts: [1, 2, 2, 2, 2, 6, 6, 7, 7, 7, 7] },
+  { name: '3/4 in pipe 3', zh: '3/4 英寸管 3', cuts: [4, 4, 4, 4, 5, 5, 5, 5, 8, 8, 8, 8] },
+  { name: '1/2 in pipe', zh: '1/2 英寸管', cuts: [9, 9, 9] },
 ];
 const STOCK = 120; // a 10 ft pipe, in inches
-const STEPS = [{"title": "Mark and cut the pipes", "img": "02", "text": ["Follow the cut map.", "3/4 in pipes: pieces #1 to #8.", "1/2 in pipe: three #9 rods."]}, {"title": "Drill the two rails (#3)", "img": "06", "text": ["3 holes in each rail: the middle, and 3 in to each side.", "1/8 in bit.", "One side only. Do not drill through."]}, {"title": "Drill the three rods (#9)", "img": "08", "text": ["Each end: 3/16 in bit, 7/16 in from the end.", "Tray holes: 1/8 in bit, 4 in to each side of the middle.", "Drill all four straight through."]}, {"title": "Drill the tray floor", "img": "11", "text": ["Bin upside down. Three lines: the middle, and 3 in to each side.", "6 screw holes: 3/16 in bit, 4 in to each side of the middle.", "18 drip holes: 1/16 in bit, 2 in apart."]}, {"title": "Push the base together", "img": "14", "text": ["No glue: push and twist until each pipe stops.", "Two #2 pipes, a tee on each end.", "Join the sides: #7, tee, #7."]}, {"title": "Add the corner tees and six feet", "img": "15", "text": ["#8 into each open end, then a tee, opening up.", "#4 foot into each corner tee.", "#6 foot into each side tee."]}, {"title": "Set the bottom bin on the base", "img": "16", "text": ["Bin with no lid, centered on the base."]}, {"title": "Stand the posts and side rails", "img": "17", "text": ["#1 post into each corner tee.", "Tee on each end of both #3 rails, holes up.", "Press a rail onto each pair of posts."]}, {"title": "Screw down the three rods", "img": "18", "text": ["Lay each #9 across the rails, tray holes up.", "One screw through each end."]}, {"title": "Add the upper posts and hang three cloths", "img": "19", "text": ["#5 post into each rail tee.", "One cloth over each rod, ends in the bottom bin.", "Snip a small slit over each tray hole."]}, {"title": "Screw the tray onto the rods", "img": "20", "text": ["Tray on the cloths, lines over the rods.", "Six screws through the tray into the rods. Snug, not tight.", "Screw tips stick out under the rods: mind your fingers."]}, {"title": "Press on the two top rails", "img": "21", "text": ["Elbow on each end of the last two #2 pipes.", "One onto the front posts, one onto the back."]}, {"title": "Add water", "img": "23", "text": ["1 gallon in the bottom bin.", "Pour water along the top tray until the cloths are soaked."]}, {"title": "Built", "img": "", "text": ["Done."]}];
+const STEPS = [
+  {"title": "Mark and cut the pipes", "zh": "划线并切管", "img": "02", "text": ["Follow the cut map.", "3/4 in pipes: pieces #1 to #8.", "1/2 in pipe: three #9 rods."], "textZh": ["照着切割图切。", "3/4 英寸管：切出 #1 到 #8。", "1/2 英寸管：切出三根 #9 挂布杆。"]},
+  {"title": "Drill the two rails (#3)", "zh": "给两根侧横杆（#3）钻孔", "img": "06", "text": ["3 holes in each rail: the middle, and 3 in to each side.", "1/8 in bit.", "One side only. Do not drill through."], "textZh": ["每根 3 个孔：正中一个，两边各隔 3 英寸一个。", "用 1/8 英寸钻头。", "只钻一面，不要钻穿。"]},
+  {"title": "Drill the three rods (#9)", "zh": "给三根挂布杆（#9）钻孔", "img": "08", "text": ["Each end: 3/16 in bit, 7/16 in from the end.", "Tray holes: 1/8 in bit, 4 in to each side of the middle.", "Drill all four straight through."], "textZh": ["两端：3/16 英寸钻头，离端头 7/16 英寸。", "托盘孔：1/8 英寸钻头，离正中两边各 4 英寸。", "四个孔都直着钻穿。"]},
+  {"title": "Drill the tray floor", "zh": "给托盘底钻孔", "img": "11", "text": ["Bin upside down. Three lines: the middle, and 3 in to each side.", "6 screw holes: 3/16 in bit, 4 in to each side of the middle.", "18 drip holes: 1/16 in bit, 2 in apart."], "textZh": ["箱子倒扣。画三条线：正中一条，两边各隔 3 英寸一条。", "6 个螺丝孔：3/16 英寸钻头，离正中两边各 4 英寸。", "18 个滴水孔：1/16 英寸钻头，间隔 2 英寸。"]},
+  {"title": "Push the base together", "zh": "拼好底座", "img": "14", "text": ["No glue: push and twist until each pipe stops.", "Two #2 pipes, a tee on each end.", "Join the sides: #7, tee, #7."], "textZh": ["不用胶水：边推边转，直到管子推到底。", "两根 #2 管，两端各装一个三通。", "连接两侧：#7、三通、#7。"]},
+  {"title": "Add the corner tees and six feet", "zh": "装上四角三通和六只脚", "img": "15", "text": ["#8 into each open end, then a tee, opening up.", "#4 foot into each corner tee.", "#6 foot into each side tee."], "textZh": ["每个开口插一根 #8，再装一个三通，开口朝上。", "每个角上的三通插一根 #4 脚。", "每个侧面的三通插一根 #6 脚。"]},
+  {"title": "Set the bottom bin on the base", "zh": "把下水箱放到底座上", "img": "16", "text": ["Bin with no lid, centered on the base."], "textZh": ["箱子不加盖，放在底座正中。"]},
+  {"title": "Stand the posts and side rails", "zh": "立起立柱和侧横杆", "img": "17", "text": ["#1 post into each corner tee.", "Tee on each end of both #3 rails, holes up.", "Press a rail onto each pair of posts."], "textZh": ["每个角上的三通插一根 #1 立柱。", "两根 #3 侧横杆两端各装一个三通，孔朝上。", "每对立柱上压一根侧横杆。"]},
+  {"title": "Screw down the three rods", "zh": "用螺丝固定三根挂布杆", "img": "18", "text": ["Lay each #9 across the rails, tray holes up.", "One screw through each end."], "textZh": ["把每根 #9 横放在两根侧横杆上，托盘孔朝上。", "两端各拧一颗螺丝。"]},
+  {"title": "Add the upper posts and hang three cloths", "zh": "装上立柱，挂三块布", "img": "19", "text": ["#5 post into each rail tee.", "One cloth over each rod, ends in the bottom bin.", "Snip a small slit over each tray hole."], "textZh": ["侧横杆的每个三通插一根 #5 上立柱。", "每根挂布杆搭一块布，两端垂进下水箱。", "在每个托盘孔的位置，把布剪一个小口。"]},
+  {"title": "Screw the tray onto the rods", "zh": "把托盘拧到挂布杆上", "img": "20", "text": ["Tray on the cloths, lines over the rods.", "Six screws through the tray into the rods. Snug, not tight.", "Screw tips stick out under the rods: mind your fingers."], "textZh": ["托盘放在布上，画的线对准挂布杆。", "六颗螺丝穿过托盘拧进挂布杆。拧紧就好，不要太用力。", "螺丝尖会从杆下面露出来，小心手指。"]},
+  {"title": "Press on the two top rails", "zh": "压上两根顶部横杆", "img": "21", "text": ["Elbow on each end of the last two #2 pipes.", "One onto the front posts, one onto the back."], "textZh": ["最后两根 #2 管，两端各装一个弯头。", "一根压在前面的立柱上，一根压在后面的立柱上。"]},
+  {"title": "Add water", "zh": "加水", "img": "23", "text": ["1 gallon in the bottom bin.", "Pour water along the top tray until the cloths are soaked."], "textZh": ["下水箱加 1 加仑水。", "沿着上托盘倒水，直到布全部湿透。"]},
+  {"title": "Built", "zh": "完成", "img": "", "text": ["Done."], "textZh": ["做好了。"]}
+];
 const $ = (id) => document.getElementById(id);
+// ---- Language. HTML text carries both languages and site.css hides one; T() makes such a pair.
+// P() is for plain text that is redrawn on a switch: labels in the 3D view, the cut map, alt text. ----
+const LANG = () => document.documentElement.dataset.lang;
+const T = (zh, en) => `<span class="zh" lang="zh-CN">${zh}</span> <span class="en" lang="en">${en}</span>`;
+const P = (zh, en, both) => (LANG() === 'zh' ? zh : LANG() === 'en' ? en : both === undefined ? zh + ' ' + en : both);
+const INCH = '<span class="u-zh">英寸</span><span class="u-in">in</span>';
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const bullets = (s) => '<ul>' + s.text.map((p, i) => '<li>' + T(esc(s.textZh[i]), esc(p)) + '</li>').join('') + '</ul>';
 // Which model parts each build step shows in 3D. solo: only these. add: joins what is already built. hi: tint only.
 const P34 = /^(cross_(front|back)|mid_|base_|foot_stub_|side_stub_|post_|rail_(left|right)|top_(front|back))/;
 const RODS = /^rod_\d$/, RAILS = /^rail_(left|right)$/, TRAY = /^drip_bin$/;
@@ -184,10 +219,10 @@ const IN = 25.4, D34 = 26.7, D12 = 21.3, c9 = PIECES[9].color, c1 = PIECES[1].co
 const BIN6 = [[-102, -76], [102, -76], [-102, 0], [102, 0], [-102, 76], [102, 76]];
 const DRIPS = []; for (const y of [-76, 0, 76]) for (const x of [-127, -76, -25, 25, 76, 127]) DRIPS.push([x, y]);
 const BENCH = [
-  { kind: 'cut', len: 1560, dia: D34, cut: 749, tags: [{ x: -405, text: '#1 · 29 1/2 in', color: c1 }] },
-  { kind: 'drill', len: 268, dia: D34, marks: [[-76], [0], [76]], tags: [{ x: 0, text: '#3 · 1/8 in bit, one side only', color: c3, up: 64 }] },
-  { kind: 'drill', len: 454, dia: D12, marks: [[-216], [-102], [102], [216]], tags: [{ x: 0, text: '#9 · drill through', color: c9, up: 64 }] },
-  { kind: 'drill', bin: 'drip_bin', marks: BIN6.concat(DRIPS), tags: [{ x: 0, y: 150, text: 'Top tray · 6 screw holes, 18 drip holes', color: '#3a3a3d', up: 20 }] },
+  { kind: 'cut', len: 1560, dia: D34, cut: 749, tags: [{ x: -405, text: '#1 · 29 1/2 in', zh: '#1 · 29 1/2 英寸', color: c1 }] },
+  { kind: 'drill', len: 268, dia: D34, marks: [[-76], [0], [76]], tags: [{ x: 0, text: '#3 · 1/8 in bit, one side only', zh: '#3 · 1/8 英寸钻头，只钻一面', color: c3, up: 64 }] },
+  { kind: 'drill', len: 454, dia: D12, marks: [[-216], [-102], [102], [216]], tags: [{ x: 0, text: '#9 · drill through', zh: '#9 · 钻穿', color: c9, up: 64 }] },
+  { kind: 'drill', bin: 'drip_bin', marks: BIN6.concat(DRIPS), tags: [{ x: 0, y: 150, text: 'Top tray · 6 screw holes, 18 drip holes', zh: '上托盘 · 6 个螺丝孔，18 个滴水孔', color: '#3a3a3d', up: 20 }] },
 ];
 // Which numbered piece (or other part) each model part is.
 function pieceOf(n) {
@@ -212,6 +247,8 @@ function otherOf(n) {
   return '';
 }
 
+const OTHER_ZH = { Tee: '三通', Elbow: '弯头', Screw: '螺丝', 'Bottom bin': '下水箱', 'Top tray': '上托盘', Cloth: '布' };
+
 function frac(x) {
   const n = Math.round(x * 16), w = Math.floor(n / 16);
   let r = n % 16, d = 16;
@@ -223,8 +260,8 @@ function frac(x) {
 const tb = document.querySelector('#key tbody');
 for (const [n, p] of Object.entries(PIECES)) {
   tb.insertAdjacentHTML('beforeend',
-    `<tr><td><span class="num-badge" style="background:${p.color}">#${n}</span></td><td>${p.name}</td>` +
-    `<td class="num">${frac(p.len)} in</td><td class="num">${p.qty}</td><td>${p.pipe}</td></tr>`);
+    `<tr><td><span class="num-badge" style="background:${p.color}">#${n}</span></td><td>${T(p.zh, p.name)}</td>` +
+    `<td class="num">${frac(p.len)} ${INCH}</td><td class="num">${p.qty}</td><td style="white-space:nowrap">${p.pipe.replace(' in', '')} ${INCH}</td></tr>`);
 }
 
 // ---- Cut map. No inner scrolling: on a wide screen each pipe lies across the page;
@@ -288,25 +325,29 @@ function drawDown(w, compact) {
       const px = (s.b - s.a) * PPI, p = PIECES[s.n];
       g += `<rect x="${xP}" y="${Y(s.a)}" width="${PIPE}" height="${px}" fill="${p.color}" stroke="#fff" stroke-width="1"/>`;
       if (px >= 15) g += `<text x="${xP + PIPE / 2}" y="${Y(s.a) + px / 2 + 4.5}" text-anchor="middle" font-size="${px >= 24 ? 14 : 11}" font-weight="700" fill="#fff">#${s.n}</text>`;
-      if (px >= 44) g += `<text x="${xL}" y="${Y(s.a) + px / 2 + 4}" font-size="12" fill="#5d676e">${compact ? '' : p.name + ', '}${frac(p.len)} in long</text>`;
+      if (px >= 44) {
+        const zh = compact ? `长 ${frac(p.len)} 英寸` : `${p.zh}，${frac(p.len)} 英寸`, en = compact ? `${frac(p.len)} in long` : `${p.name}, ${frac(p.len)} in`;
+        const rows = P([zh], [en], [zh, en]);
+        rows.forEach((t, k) => { g += `<text x="${xL}" y="${Y(s.a) + px / 2 + 4 + (k - (rows.length - 1) / 2) * 14}" font-size="12" fill="#5d676e">${t}</text>`; });
+      }
       g += `<line x1="${xT}" y1="${Y(s.b)}" x2="${xL - 2}" y2="${Y(s.b)}" stroke="#d11a1a" stroke-width="1.8"/>`;
-      g += `<text x="${xL}" y="${Y(s.b) + 4}" font-size="12.5" font-weight="700" fill="#b01515">cut at ${frac(s.b)}"</text>`;
+      g += `<text x="${xL}" y="${Y(s.b) + 4}" font-size="12.5" font-weight="700" fill="#b01515">${P(`在 ${frac(s.b)}" 处切`, `cut at ${frac(s.b)}"`, `切 cut ${frac(s.b)}"`)}</text>`;
     }
-    if (STOCK - used > 4) g += `<text x="${xL}" y="${Y((used + STOCK) / 2) + 4}" font-size="12" fill="#5d676e">spare ${frac(STOCK - used)} in</text>`;
-    g += `<text x="${xL}" y="${Y(STOCK) + 4}" font-size="12" fill="#5d676e">end, 120" (10 ft)</text>`;
-    out += `<div class="pipe"><div class="pipe-head"><strong>${pipe.name}</strong><span class="small">whole 10 ft pipe</span></div><svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${pipe.name} with tape measure">${g}</svg></div>`;
+    if (STOCK - used > 4) g += `<text x="${xL}" y="${Y((used + STOCK) / 2) + 4}" font-size="12" fill="#5d676e">${P(`余料 ${frac(STOCK - used)} 英寸`, `spare ${frac(STOCK - used)} in`, `余 spare ${frac(STOCK - used)}"`)}</text>`;
+    g += `<text x="${xL}" y="${Y(STOCK) + 4}" font-size="12" fill="#5d676e">${P('末端 120"', 'end, 120" (10 ft)', '末端 end 120"')}</text>`;
+    out += `<div class="pipe"><div class="pipe-head"><strong>${T(pipe.zh, pipe.name)}</strong><span class="small">${T('整根 10 英尺', 'whole 10 ft pipe')}</span></div><svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${P(pipe.zh + '和卷尺', pipe.name + ' with tape measure')}">${g}</svg></div>`;
   }
   return out;
 }
 function drawCutMap() {
   const w = Math.floor(cutHost.clientWidth - 42);
   if (w < 100) return;
-  const wide = w >= 640, mode = (wide ? 'a' : 'd') + w;
+  const wide = w >= 640, mode = (wide ? 'a' : 'd') + w + LANG();
   if (mode === cutMode) return;
   cutMode = mode;
   // every pipe is vertical and drawn as a whole 10 ft length; on a wide screen the four stand side by side
   cutHost.innerHTML = (wide ? '<div class="pipes-row">' + drawDown(Math.floor((w - 36) / 4), true) + '</div>' : drawDown(w, false)) +
-    '<div class="legend"><span><i style="background:#d11a1a"></i>cut here, at this tape reading</span><span><i style="background:#f6c81e"></i>tape measure, inches</span></div>';
+    '<div class="legend"><span><i style="background:#d11a1a"></i>' + T('在这个读数处切', 'cut here, at this tape reading') + '</span><span><i style="background:#f6c81e"></i>' + T('卷尺，英寸', 'tape measure, inches') + '</span></div>';
 }
 drawCutMap();
 new ResizeObserver(drawCutMap).observe(cutHost);
@@ -323,18 +364,22 @@ tabs.forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
 // ---- Build it, one step at a time ----
 let stepNo = 0;
 const dots = $('st-dots');
-STEPS.forEach((_, i) => { const d = document.createElement('button'); d.setAttribute('aria-label', 'Step ' + (i + 1)); d.onclick = () => showStep(i); dots.appendChild(d); });
+STEPS.forEach((_, i) => { const d = document.createElement('button'); d.onclick = () => showStep(i); dots.appendChild(d); });
 function showStep(i) {
   stepNo = Math.max(0, Math.min(STEPS.length - 1, i));
   const s = STEPS[stepNo], last = stepNo === STEPS.length - 1, n = STEPS.length - 1;
-  $('st-count').textContent = last ? 'Done' : `Step ${stepNo + 1} of ${n}`;
-  $('st-title').textContent = s.title;
-  $('st-text').innerHTML = '<ul>' + s.text.map((p) => '<li>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('') + '</ul>';
+  $('st-count').innerHTML = last ? T('完成', 'Done') : T(`第 ${stepNo + 1} 步，共 ${n} 步`, `Step ${stepNo + 1} of ${n}`);
+  $('st-title').innerHTML = T(s.zh, s.title);
+  $('st-text').innerHTML = bullets(s);
   $('st-prev').disabled = stepNo === 0;
   $('st-next').disabled = last;
   [...dots.children].forEach((d, k) => d.classList.toggle('on', k === stepNo));
   draw3d();
 }
+// Labels in the 3D view: two lines when both languages show. Kept, so a language switch can redraw them alone.
+let tagsNow = [];
+const tagText = (zh, en) => P(zh, en, zh.replace('英寸', 'in') === en ? en : zh + '\n' + en);
+function putLabels(tags) { tagsNow = tags; if (buildView) buildView.labels(tags.map((t) => ({ ...t, text: tagText(t.zh || t.text, t.text) }))); }
 function draw3d() {
   if (!buildView) return;
   const names = buildView.names, pick = (res) => names.filter((n) => res.some((r) => r.test(n)));
@@ -351,13 +396,13 @@ function draw3d() {
   const count = {};
   for (const n of hi) { const k = pieceOf(n), o = otherOf(n); if (k) count['#' + k] = (count['#' + k] || 0) + 1; else if (o) count[o] = (count[o] || 0) + 1; }
   $('st-parts').innerHTML = b.plain ? '' : Object.entries(count).map(([k, c]) => {
-    if (k[0] === '#') { const p = PIECES[k.slice(1)]; return `<span class="part"><b style="background:${p.color}">${k}</b>${c} x ${p.name}, ${frac(p.len)} in</span>`; }
-    return `<span class="part"><b style="background:#55585c">${c}</b>${k}${c > 1 ? 's' : ''}</span>`;
+    if (k[0] === '#') { const p = PIECES[k.slice(1)]; return `<span class="part"><b style="background:${p.color}">${k}</b><span>${c} x ${T(p.zh, p.name)} · ${frac(p.len)} ${INCH}</span></span>`; }
+    return `<span class="part"><b style="background:#55585c">${c}</b><span>${T(OTHER_ZH[k], k + (c > 1 ? 's' : ''))}</span></span>`;
   }).join('');
   buildView.fx(null);
   if (bench) {                       // a tool at work on one piece
     const tags = buildView.bench(bench);
-    buildView.labels(tags.map((t) => ({ pos: t.pos, text: t.text, color: t.color })));
+    putLabels(tags.map((t, i) => ({ pos: t.pos, text: t.text, zh: bench.tags[i].zh, color: t.color })));
     return;
   }
   buildView.bench(null);
@@ -368,9 +413,9 @@ function draw3d() {
   if (!b.plain) for (const n of hi) {
     const k = pieceOf(n), o = otherOf(n);
     if (k) tags.push({ name: n, text: '#' + k, color: PIECES[k].color });
-    else if (o && o !== 'Tee' && o !== 'Elbow' && o !== 'Screw') tags.push({ name: n, text: o, color: '#3a3a3d' });
+    else if (o && o !== 'Tee' && o !== 'Elbow' && o !== 'Screw') tags.push({ name: n, text: o, zh: OTHER_ZH[o], color: '#3a3a3d' });
   }
-  buildView.labels(tags);
+  putLabels(tags);
   if (stepNo === 12) buildView.fx('drip', 'drip_bin', 'catch_bin');
 }
 $('st-prev').onclick = () => showStep(stepNo - 1);
@@ -381,7 +426,30 @@ $('p-build').addEventListener('touchend', (e) => { if (tx === null) return; cons
 document.addEventListener('keydown', (e) => { if ($('p-build').hidden) return; if (e.key === 'ArrowRight') showStep(stepNo + 1); if (e.key === 'ArrowLeft') showStep(stepNo - 1); });
 showStep(0);
 // the written manual, from the same steps, each with its small picture
-$('menu-list').innerHTML = STEPS.slice(0, -1).map((st, i) => '<li><img loading="lazy" src="steps/' + st.img + '.jpg" alt="' + st.title + '" width="874" height="672"><div><h3>' + st.title + '</h3><ul>' + st.text.map((p) => '<li>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('') + '</ul></div></li>').join('');
+$('menu-list').innerHTML = STEPS.slice(0, -1).map((st, i) => '<li><img loading="lazy" src="steps/' + st.img + '.jpg" alt="" width="874" height="672"><div><h3>' + T(st.zh, st.title) + '</h3>' + bullets(st) + '</div></li>').join('');
+// ---- Language buttons ----
+function applyLang() {
+  const l = LANG();
+  document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+  document.title = P('毛巾蒸发加湿器', 'Towel evaporative humidifier') + " | Qiang's DIY Open Tools";
+  document.querySelectorAll('#lang button').forEach((b) => { b.classList.toggle('on', b.dataset.lang === l); b.setAttribute('aria-pressed', b.dataset.lang === l); });
+  document.querySelectorAll('[data-aria-en]').forEach((e) => e.setAttribute('aria-label', P(e.dataset.ariaZh, e.dataset.ariaEn)));
+  [...dots.children].forEach((d, i) => d.setAttribute('aria-label', P(`第 ${i + 1} 步`, `Step ${i + 1}`)));
+  document.querySelectorAll('#menu-list img').forEach((m, i) => { m.alt = P(STEPS[i].zh, STEPS[i].title); });
+  drawCutMap();
+  putLabels(tagsNow);
+}
+document.querySelectorAll('#lang button').forEach((b) => (b.onclick = () => {
+  // keep the section being read in place, since the page gets longer or shorter
+  const top = document.querySelector('header.site').offsetHeight + 40;
+  const at = [...document.querySelectorAll('main > *, #menu-list > li')].find((e) => !e.querySelector(':scope > li') && e.getBoundingClientRect().bottom > top);
+  const y = at && at.getBoundingClientRect().top;
+  document.documentElement.dataset.lang = b.dataset.lang;
+  try { localStorage.setItem('opentools-lang', b.dataset.lang); } catch (e) {}
+  applyLang();
+  if (at && scrollY > 0) scrollBy({ top: at.getBoundingClientRect().top - y, behavior: 'instant' });
+}));
+applyLang();
 const q = new URLSearchParams(location.search);
 if (q.get('tab')) showTab(q.get('tab'));
 if (q.get('step')) showStep(parseInt(q.get('step'), 10) - 1);
@@ -404,14 +472,14 @@ window.initPage = async function (mountViewer, modelSrc) {
   const cur = () => ($('viewer').hidden ? shown : hero);
   buildView = await mountViewer($('buildview'), model, { spin: false, dark: true });
   draw3d();
-  const spin = $('spin');
-  spin.onclick = () => { const on = !cur().spinning; hero.spin(on); shown.spin(on); spin.textContent = on ? 'Pause' : 'Spin'; };
+  const spin = $('spin'), spinText = (on) => { spin.innerHTML = on ? T('暂停', 'Pause') : T('旋转', 'Spin'); };
+  spin.onclick = () => { const on = !cur().spinning; hero.spin(on); shown.spin(on); spinText(on); };
   $('reset').onclick = () => cur().reset();
   if (new URLSearchParams(location.search).get('view') !== 'cad') pickView(true);   // rendered by default
-  $('viewer').addEventListener('pointerdown', (e) => { if (e.target.tagName === 'CANVAS') spin.textContent = 'Spin'; });
+  $('viewer').addEventListener('pointerdown', (e) => { if (e.target.tagName === 'CANVAS') spinText(false); });
 };
 window.initPageFailed = function () {
-  for (const id of ['viewer', 'buildview']) $(id).insertAdjacentHTML('beforeend', '<p style="padding:20px;color:#fff">The 3D model could not be loaded in this browser. The written steps are further down.</p>');
+  for (const id of ['viewer', 'buildview']) $(id).insertAdjacentHTML('beforeend', '<p style="padding:20px;color:#fff">' + T('这个浏览器无法加载 3D 模型。下面有文字步骤。', 'The 3D model could not be loaded in this browser. The written steps are further down.') + '</p>');
 };
 </script>
 <script type="module">
