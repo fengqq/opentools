@@ -56,6 +56,8 @@ asks to maintain this site or his personal website.
 - 3D model above, Build it below, with a gap. Not side by side, no tabs. No human figure.
 - The build is 13 steps. He found 25 too many.
 - No photos of his home or family. 3D views only.
+- Prices: never a bare dollar amount, since it reads as a price Qiang charges. Lead with
+  "Free plans" and say the visitor buys the parts. No dollar amount on the portal page.
 - Writing: plain words, short sentences, no em dashes.
 
 ## Safety wording (important)

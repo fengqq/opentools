@@ -8,7 +8,7 @@ Open-source DIY tools by [Qiang Feng](https://qiangfeng.me). Each tool has a 3D 
 
 | Tool | What it is | Page |
 | --- | --- | --- |
-| Towel evaporative humidifier | A no-power, no-filter room humidifier from PVC pipe, two storage bins and three strips of cloth. About $56 in parts. Chinese and English. | [opentools.qiangfeng.me/humidifier](https://opentools.qiangfeng.me/humidifier/) |
+| Towel evaporative humidifier | A no-power, no-filter room humidifier from PVC pipe, two storage bins and three strips of cloth. Free plans; you buy the parts, about $56. Chinese and English. | [opentools.qiangfeng.me/humidifier](https://opentools.qiangfeng.me/humidifier/) |
 | Basketball play board | Draw plays and watch them move, step by step. Classic plays built in. Chinese and English, works offline. | [opentools.qiangfeng.me/playboard](https://opentools.qiangfeng.me/playboard/) |
 
 ## Towel evaporative humidifier: step-by-step manual
