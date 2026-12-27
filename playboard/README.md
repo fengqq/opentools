@@ -1,4 +1,4 @@
-[![Qiang's DIY Open Tools](../assets/share.png)](https://opentools.qiangfeng.me)
+[![Qiang's DIY Open Tools](../assets/banner-d.png)](https://opentools.qiangfeng.me)
 
 # Basketball play board 篮球战术板
 

@@ -1,4 +1,4 @@
-[![Qiang's DIY Open Tools](assets/share.png)](https://opentools.qiangfeng.me)
+[![Qiang's DIY Open Tools](assets/banner.png)](https://opentools.qiangfeng.me)
 
 # Qiang's DIY Open Tools
 

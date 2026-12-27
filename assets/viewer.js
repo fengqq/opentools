@@ -75,7 +75,7 @@ export async function mountViewer(el, src, opts = {}) {
     const key = b.c + (isBin ? 'b' : isCloth ? 'c' : '');
     if (!mats[key]) {
       mats[key] = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(b.c),
+        color: new THREE.Color(isCloth ? '#2459e6' : b.c),   // cloth: the blue of the letter I
         roughness: isCloth ? 0.95 : 0.55,
         metalness: /screw/.test(b.n) ? 0.7 : 0.0,
         transparent: isBin,
@@ -127,7 +127,7 @@ export async function mountViewer(el, src, opts = {}) {
     Object.assign(sun.shadow.camera, { left: -d, right: d, top: d, bottom: -d, near: 100, far: 8000 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.target.position.copy(partsBox.getCenter(new THREE.Vector3())); scene.add(sun.target);
-    const fl = new THREE.Mesh(new THREE.CircleGeometry(d * 1.6, 72), new THREE.MeshStandardMaterial({ color: 0xe9e4da, roughness: 1 }));
+    const fl = new THREE.Mesh(new THREE.CircleGeometry(d * 1.6, 72), new THREE.ShadowMaterial({ color: 0x03211c, opacity: 0.45 }));
     fl.position.set(center.x, center.y, partsBox.min.z - 1); fl.receiveShadow = true; scene.add(fl);
   } else if (opts.room) {
     // A plain room corner drawn here for scale: floor, two walls and a standard 80 in door.
@@ -150,7 +150,7 @@ export async function mountViewer(el, src, opts = {}) {
     box.min.x = Math.min(box.min.x, partsBox.min.x - 500);
     box.getSize(size); box.getCenter(center);
   } else if (opts.dark) {
-    const grid = new THREE.GridHelper(Math.max(size.x, size.y) * 5, 40, 0x8a4a2a, 0x2a2d30);
+    const grid = new THREE.GridHelper(Math.max(size.x, size.y) * 5, 40, 0x4fa08f, 0x1c5f52);
     grid.rotation.x = Math.PI / 2;
     grid.position.set(center.x, center.y, box.min.z - 1);
     scene.add(grid);

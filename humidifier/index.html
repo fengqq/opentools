@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>毛巾蒸发加湿器 Towel evaporative humidifier | Qiang's DIY Open Tools</title>
 <meta name="description" content="A no-power, no-filter room humidifier you can build from PVC pipe, two storage bins and three strips of cloth. Free plans: 3D model, shopping list, cut map and step-by-step build. 不用电、不用滤芯的自制加湿器，免费图纸，中英文对照。">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-i.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-i.png">
+<meta property="og:title" content="毛巾蒸发加湿器 Towel evaporative humidifier">
+<meta property="og:description" content="Free plans: no motor, no filter, no power. 免费图纸，不用电。">
+<meta property="og:image" content="https://opentools.qiangfeng.me/assets/share-i.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#083f36">
-<link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="stylesheet" href="../assets/site.css?v=4">
 <script>
 // Language: 'zh', 'en' or 'both'. ?lang= in the address wins, then the visitor's last choice, then both.
 (function () {
@@ -23,7 +28,7 @@
 <body>
 <header class="site has-lang">
   <a class="home" href="../">←&nbsp;<span class="zh" lang="zh-CN">全部工具</span> <span class="en" lang="en">All tools</span></a>
-  <a class="brand" href="../" aria-label="Qiang's DIY Open Tools"><span>Qiang's</span><img src="../assets/logo.svg" alt="DIY" width="77" height="34"><span>Open Tools</span></a>
+  <a class="brand" href="../" aria-label="Qiang's DIY Open Tools"><span>Qiang's</span><img src="../assets/logo-i.svg" alt="DIY" width="77" height="34"><span>Open Tools</span></a>
   <div class="langsw" id="lang" role="group" aria-label="语言 Language"><button data-lang="zh" lang="zh-CN">中文</button><button data-lang="en" lang="en">English</button><button data-lang="both">中英 Both</button></div>
 </header>
 
@@ -436,7 +441,7 @@ $('p-build').addEventListener('touchend', (e) => { if (tx === null) return; cons
 document.addEventListener('keydown', (e) => { if ($('p-build').hidden) return; if (e.key === 'ArrowRight') showStep(stepNo + 1); if (e.key === 'ArrowLeft') showStep(stepNo - 1); });
 showStep(0);
 // the written manual, from the same steps, each with its small picture
-$('menu-list').innerHTML = STEPS.slice(0, -1).map((st, i) => '<li><img loading="lazy" src="steps/' + st.img + '.jpg" alt="" width="874" height="672"><div><h3>' + T(st.zh, st.title) + '</h3>' + bullets(st) + '</div></li>').join('');
+$('menu-list').innerHTML = STEPS.slice(0, -1).map((st, i) => '<li><img loading="lazy" src="steps/' + st.img + '.jpg?v=2" alt="" width="874" height="672"><div><h3>' + T(st.zh, st.title) + '</h3>' + bullets(st) + '</div></li>').join('');
 // ---- Language buttons ----
 function applyLang() {
   const l = LANG();
@@ -493,7 +498,7 @@ window.initPageFailed = function () {
 };
 </script>
 <script type="module">
-import { mountViewer } from '../assets/viewer.js';
+import { mountViewer } from '../assets/viewer.js?v=4';
 window.initPage(mountViewer, 'model.json').catch(window.initPageFailed);
 </script>
 </body>

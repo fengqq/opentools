@@ -151,18 +151,18 @@ footer.site { background: var(--mat-dark); padding: 24px 20px 40px; text-align: 
 #shot .view3d.dark { height: min(62vh, 520px); }
 .viewsw { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; }
 .viewsw .pill { background: rgba(8,63,54,.92); color: #d0d2d5; border-color: #3d7a6e; }
-.viewsw .pill.on { background: #f08a24; border-color: #f08a24; color: #1a1205; font-weight: 700; }
+.viewsw .pill.on { background: var(--tool); border-color: var(--tool); color: var(--tool-ink); font-weight: 700; }
 [hidden] { display: none !important; }
 .view3d .tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .view3d .tag { position: absolute; left: 0; top: 0; font-size: 11.5px; font-weight: 700; color: #fff; padding: 1px 6px; border-radius: 7px; white-space: nowrap; box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
 .stepbody .parts { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 2px 0 10px; }
 .stepbody .part { display: inline-flex; align-items: center; gap: 7px; background: #26272a; border-radius: 8px; padding: 3px 10px 3px 3px; font-size: 14px; color: #e8e8e4; }
 .stepbody .part b { color: #fff; border-radius: 6px; padding: 1px 7px; font-size: 13px; }
-.view3d.render { border: 0; border-radius: 0; background: linear-gradient(#f4f1ea, #ddd6c9); height: min(72vh, 620px); }
+.view3d.render { border: 0; border-radius: 0; background: linear-gradient(#0b5246, #0d5a4d); height: min(72vh, 620px); }
 .view3d.render .viewsw .pill, .view3d.render .controls .pill { background: rgba(255,255,255,.9); color: #1d2327; border-color: #cfc9bc; }
-.view3d.render .viewsw .pill.on, .view3d.dark .viewsw .pill.on { background: #f08a24; border-color: #f08a24; color: #1a1205; }
+.view3d.render .viewsw .pill.on, .view3d.dark .viewsw .pill.on { background: var(--tool); border-color: var(--tool); color: var(--tool-ink); }
 ol.steps.manual > li { display: flex; gap: 16px; align-items: flex-start; }
-ol.steps.manual img { flex: 0 0 240px; width: 240px; height: auto; border-radius: 10px; background: #062f28; }
+ol.steps.manual img { flex: 0 0 240px; width: 240px; height: auto; border-radius: 10px; background: #083f36; }
 ol.steps.manual > li > div { flex: 1; min-width: 0; }
 @media (max-width: 640px) { ol.steps.manual > li { display: block; } ol.steps.manual img { width: 100%; margin-bottom: 10px; } }
 .stepbody .text ul, ol.steps.manual ul { margin: 6px 0; padding-left: 20px; }

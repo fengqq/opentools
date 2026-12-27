@@ -1,4 +1,4 @@
-[![Qiang's DIY Open Tools](../assets/share.png)](https://opentools.qiangfeng.me)
+[![Qiang's DIY Open Tools](../assets/banner-i.png)](https://opentools.qiangfeng.me)
 
 # Towel humidifier 毛巾加湿器
 

@@ -27,7 +27,7 @@ asks to maintain this site or his personal website.
   with a pencil, kept for the next tool (Qiang chose this on 2026-12-27). Below the letters,
   one color tile per tool: add a tile for each new tool, and draw the third tool as the Y.
   Its styles are in the page, not in `assets/site.css`. The font is `assets/fonts/outfit.woff2`.
-  `assets/icon.svg` (the D) is the browser icon; `assets/share.png` is the 1200 x 630 picture
+  `assets/icon.svg` (tiny DIY) is the browser icon; `assets/share.png` is the 1200 x 630 picture
   shown when the link is shared. Redraw it if the letters change.
 - `feed.xml`: the RSS feed, linked from the portal footer. For each new tool, add one `<item>` at the top
   and update `lastBuildDate`. Never change an old `guid`. An email signup through Kit comes later.
@@ -61,6 +61,15 @@ asks to maintain this site or his personal website.
 - A new tool page: link `assets/site.css`, set `--tool` and `--tool-ink`, copy the header, `.hero` and
   `.more` from `humidifier/index.html`, and add the new tool to the `.more` of the other pages.
 - The play board has its own styles inside its file, in the same colors, so it stays one file.
+- **You are here:** a tool's header, GitHub banner and share picture light up only its own letter
+  (`logo-d.svg`, `banner-d.png`, `share-d.png`, `icon-d.svg`, `touch-d.png`; same with `-i`). The
+  other letters stay chalk outlines. The main page lights them all.
+- Pictures and 3D views sit on the mat green too, never on black, grey or cream.
+- One loud thing per page: the DIY sign, or the tool's letter. No second accent, no extra badges.
+- Yellow means "home" or "next", nothing else.
+- Play board: the bar holds only what is used while drawing. Court setup is behind "球场 Court".
+  The three language buttons always stay visible.
+- The collection is small and hand-picked. Y stays unfinished until Qiang has the next tool.
 - GitHub: the root `README.md` lists the tools. Each tool folder has a `README.md` with the same
   banner, a link back to all tools and a link to the live page.
 

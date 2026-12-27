@@ -11,12 +11,13 @@
 <meta property="og:title" content="篮球战术板 Basketball Play Board">
 <meta property="og:description" content="免费开源的电子篮球战术板：拖动球员和球，画跑位、传球、运球、掩护，分步播放动画，内置挡拆、牛角、三角进攻等经典战术，方便教练和家长给孩子讲战术。Free, open-source basketball play board: drag players, draw cuts, passes, dribbles and screens, animate plays step by step, with built-in classics such as pick and roll, Horns and the Triangle. Built for coaching kids. No install, works offline.">
 <meta property="og:url" content="https://opentools.qiangfeng.me/playboard/">
-<meta property="og:image" content="https://opentools.qiangfeng.me/playboard/cover.jpg">
+<meta property="og:image" content="https://opentools.qiangfeng.me/assets/share-d.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d5a4d">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-d.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-d.png">
 <title>篮球战术板 Basketball Play Board</title>
 <style>
 /* Colors and logo follow the rest of Open Tools: see AGENTS.md, "One style". The logo is inline so the board still works offline. */
@@ -55,6 +56,9 @@ button.primary{background:#c8152a;color:#fff;border-color:#c8152a}
 .chip b{display:inline-block;min-width:20px}
 .chip.in{background:#c8152a;color:#fff;border-color:#c8152a}
 .chip.sel{outline:3px solid #f5b800;outline-offset:-1px}
+.name{display:flex;align-items:center;gap:10px;padding:10px 10px 8px}
+.name svg{height:44px;width:auto;flex:none;overflow:visible}
+#side .name h1{padding:0}
 .foot{display:flex;gap:6px}
 .foot button{flex:1;font-size:12px}
 main{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -107,14 +111,19 @@ dialog textarea{width:100%;height:240px;font:14px/1.5 Menlo,monospace;margin:8px
 dialog .row{display:flex;gap:8px;justify-content:flex-end}
 body.playing #bar,body.playing #side{opacity:.5;pointer-events:none}
 body.playing #home{pointer-events:auto}
-/* phone: one row of tools that slides sideways, with the way home always in sight */
-@media (max-width:700px){#bar,#steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar>*,#steps>*{flex:none}#bar .sp,#steps .sp{display:none}#home{position:sticky;left:0;z-index:2}#chips{max-width:none}#playBtn{position:sticky;right:0}#side{position:absolute;z-index:3;top:calc(52px + env(safe-area-inset-top));bottom:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}#app:not(.showside) #side{display:none}#app.showside #side{display:flex}#app.showside #bar{position:relative;z-index:4}}
+#tools button{padding:0 7px}
+#court{position:fixed;z-index:5;background:#fff;color:#1c1a17;border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;gap:10px}
+#court[hidden],body.playing #court{display:none}
+#court .row{display:flex;flex-wrap:wrap;gap:8px}
+#court button,#court select{min-height:42px;padding:0 13px}
+/* phone: way home, menu, undo, court and language on top, drawing tools below */
+@media (max-width:700px){#steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar{gap:6px}#home svg{display:none}#home .logo{display:none}#bar #tools{order:9;width:100%;overflow-x:auto;scrollbar-width:none}#bar #tools button{flex:1 0 auto}#home{padding-left:8px;padding-right:8px}#lang button{padding:0 6px}#toggleSide,#undo,#courtBtn{padding:0 8px}#bar>*,#steps>*{flex:none}#bar .sp,#steps .sp{display:none}#court{left:8px;right:8px}#home{position:sticky;left:0;z-index:2}#chips{max-width:none}#playBtn{position:sticky;right:0}#side{position:absolute;z-index:3;top:calc(100px + env(safe-area-inset-top));bottom:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}#app:not(.showside) #side{display:none}#app.showside #side{display:flex}#app.showside #bar{position:relative;z-index:4}}
 </style>
 </head>
 <body>
 <div id="app">
   <aside id="side">
-    <h1 id="ttl"></h1>
+    <div class="name"><svg aria-hidden="true" viewBox="0 0 346 488"><path d="M18 22H112C262 22 342 122 342 252S262 482 112 482H18Z" fill="#083f36"/><path d="M8 8H102C252 8 332 108 332 240S252 472 102 472H8Z" fill="#eda04c"/><g stroke="#d98a37" stroke-width="2"><path d="M12 60H220M12 112H282M12 368H282M12 420H222M164 164H314M164 216H328M164 268H328M164 320H314"/></g><rect x="8" y="160" width="152" height="160" fill="#0d5a4d"/><g fill="none" stroke="#ffffff" stroke-width="7"><path d="M8 8H102C252 8 332 108 332 240S252 472 102 472H8Z" stroke-linejoin="round"/><path d="M8 160H160V320H8M160 188A52 52 0 0 1 160 292"/></g><path d="M44 208V272" stroke="#ffffff" stroke-width="9"/><circle cx="66" cy="240" r="15" fill="none" stroke="#ff5a36" stroke-width="7"/><path d="M226 400C262 330 222 262 104 244" fill="none" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/><path d="M112 230L90 242L110 258" fill="none" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="27" text-anchor="middle" fill="#ffffff"><circle cx="84" cy="80" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="84" y="90">9</text><circle cx="262" cy="172" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="262" y="182">23</text><circle cx="200" cy="412" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="200" y="422">7</text></g><g transform="translate(236 316)"><circle r="17" fill="#ff7a1a" stroke="#1c1a17" stroke-width="4"/><path d="M-17 0H17M0 -17V17" stroke="#1c1a17" stroke-width="3"/></g></svg><h1 id="ttl"></h1></div>
     <div class="sec grow">
       <div class="sech"><span id="hPlays"></span><button id="newPlay"></button></div>
       <div id="plays"></div>
@@ -132,7 +141,7 @@ body.playing #home{pointer-events:auto}
   </aside>
   <main>
     <div id="bar">
-      <a id="home" href="../" title="Qiang's DIY Open Tools"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 500" aria-hidden="true"><path d="M22 22H112C262 22 345 122 345 250S262 478 112 478H22Z" fill="#eda04c" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M22 165H172V335H22" fill="#0d5a4d" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><circle cx="85" cy="250" r="24" fill="none" stroke="#ff7a4f" stroke-width="16"/><path d="M425 60V440M675 60V440" stroke="#fff" stroke-width="28"/><path d="M470 60H630V440H470Z" fill="#2459e6"/><path d="M455 60H645L630 135H470ZM450 365H650L635 440H465Z" fill="#dcebf3"/><rect x="380" y="10" width="340" height="66" rx="18" fill="#fff"/><rect x="380" y="424" width="340" height="66" rx="18" fill="#fff"/><path d="M768 22H872L930 178L988 22H1092L980 300V478H880V300Z" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 44"/><path d="M880 478V300L768 22H872L930 178L958 103" fill="none" stroke="#fff" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(958 103) rotate(38)"><path d="M0 0L-24 -44H24Z" fill="#f5d6a8"/><path d="M-24 -40H24V-120H-24Z" fill="#ffc52e"/></g></svg></span><span id="homeT"></span></a>
+      <a id="home" href="../" title="Qiang's DIY Open Tools"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 500" aria-hidden="true"><path d="M22 22H112C262 22 345 122 345 250S262 478 112 478H22Z" fill="#eda04c" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M22 165H172V335H22" fill="#0d5a4d" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><circle cx="85" cy="250" r="24" fill="none" stroke="#ff7a4f" stroke-width="16"/><path d="M390 20H710V72H390ZM390 428H710V480H390ZM460 72H640V428H460Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="20" stroke-linejoin="round"/><path d="M880 478V300L768 22H872L930 178L988 22H1092L980 300V478Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="20" stroke-linejoin="round"/></svg></span><span id="homeT"></span></a>
       <button id="toggleSide">☰</button>
       <div class="grp" id="tools">
         <button data-tool="move" title="V"></button>
@@ -143,29 +152,26 @@ body.playing #home{pointer-events:auto}
         <button data-tool="pen" title="5"></button>
         <button data-tool="erase" title="E"></button>
       </div>
-      <div class="grp">
-        <button id="undo" title="Cmd/Ctrl + Z"></button>
-        <button id="clearLines"></button>
-        <button id="reset"></button>
-      </div>
-      <div class="grp" id="modes">
+      <button id="undo" title="Cmd/Ctrl + Z"></button>
+      <button id="courtBtn" aria-expanded="false" aria-controls="court"></button>
+      <span class="sp"></span>
+      <div class="grp" id="lang"><button data-lang="zh">中文</button><button data-lang="en" title="English">EN</button><button data-lang="both" title="中英 Both">中英</button></div>
+    </div>
+    <!-- everything that sets up the court, one tap away, so the bar stays calm -->
+    <div id="court" hidden>
+      <div class="row"><div class="grp" id="modes">
         <button data-mode="half"></button>
         <button data-mode="full"></button>
-      </div>
-      <button id="rot"></button>
-      <div class="grp" id="atk">
+      </div><button id="rot"></button><div class="grp" id="atk">
         <button data-atk="left"></button>
         <button data-atk="right"></button>
-      </div>
-      <div class="grp" id="od">
+      </div></div>
+      <div class="row"><div class="grp" id="od">
         <button data-od="1"></button>
         <button data-od="0"></button>
-      </div>
-      <select id="nSel" title="人数 Players"><option value="5">5 v 5</option><option value="4">4 v 4</option><option value="3">3 v 3</option><option value="2">2 v 2</option><option value="1">1 v 1</option></select>
-      <label class="chk"><input type="checkbox" id="showDef"><span id="defLbl"></span></label>
-      <span class="sp"></span>
-      <div class="grp" id="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button><button data-lang="both">中英 Both</button></div>
-      <button id="fs"></button>
+      </div></div>
+      <div class="row"><select id="nSel" title="人数 Players"><option value="5">5 v 5</option><option value="4">4 v 4</option><option value="3">3 v 3</option><option value="2">2 v 2</option><option value="1">1 v 1</option></select><label class="chk"><input type="checkbox" id="showDef"><span id="defLbl"></span></label></div>
+      <div class="row"><button id="clearLines"></button><button id="reset"></button><button id="fs"></button></div>
     </div>
     <div id="stage">
       <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -220,7 +226,7 @@ const svg=$('#svg'),gV=$('#gV'),gC=$('#gC'),gL=$('#gL'),gT=$('#gT'),gP=$('#gP'),
 
 /* ---------- 中英文 / i18n ---------- */
 const TX={
-zh:{title:'篮球战术板',home:'← 全部工具',more:'毛巾加湿器',us:'我方',teamL:'队名（可不填）',plays:'战术',newP:'＋ 新建',rosterH:'名单（先后点两人换人）',edit:'编辑',exp:'导出备份',imp:'导入',
+zh:{title:'篮球战术板',court:'球场 ▾',home:'← 全部工具',more:'毛巾加湿器',us:'我方',teamL:'队名（可不填）',plays:'战术',newP:'＋ 新建',rosterH:'名单（先后点两人换人）',edit:'编辑',exp:'导出备份',imp:'导入',
  move:'移动',cut:'跑位 →',pass:'传球 ⇢',dribble:'运球 ∿',screen:'掩护 ⊣',pen:'画笔 ✎',erase:'擦线',undo:'撤销',clear:'清线',reset:'复位',
  half:'半场',full:'全场',rot:'旋转 ⟳',atkL:'← 攻左篮',atkR:'攻右篮 →',off:'进攻',def:'防守',opp:'对方',fs:'全屏',lang:'EN',
  addStep:'＋ 加一步',delStep:'删除此步',slow:'慢',normal:'正常',fast:'快',playB:'▶ 播放',stopB:'■ 停止',
@@ -229,7 +235,7 @@ zh:{title:'篮球战术板',home:'← 全部工具',more:'毛巾加湿器',us:'�
  pName:'战术名称',lib:'经典战术库',libI:'发起人（持球人）',libT:'经典战术',libH:'点一个，加入「我的战术」后按播放。都是简化的教学版。',note:'说明',pNote:'这一步的说明文字（留空则删除）',close:'关闭',pOpp:'对方这名球员的球衣号码',pNew:'新战术的名称',cDel:n=>'删除「'+n+'」？',noUndo:'没有可撤销的操作',oneStep:'只剩一步，不能删除',
  needSteps:'先画线，或点「加一步」，再播放',noFs:'这个浏览器不支持全屏',roster5:'名单至少要 5 个人，号码不能重复',
  cImp:'导入会替换现在的全部战术和名单，确定？',imported:n=>'已导入 '+n+' 个战术',badFile:'这个文件不是战术板备份',bak:'战术板备份_'},
-en:{title:'Basketball Play Board',home:'← All tools',more:'Towel humidifier',us:'Our team',teamL:'Team name (optional)',plays:'Plays',newP:'＋ New',rosterH:'Roster (tap two to swap)',edit:'Edit',exp:'Export',imp:'Import',
+en:{title:'Basketball Play Board',court:'Court ▾',home:'← All tools',more:'Towel humidifier',us:'Our team',teamL:'Team name (optional)',plays:'Plays',newP:'＋ New',rosterH:'Roster (tap two to swap)',edit:'Edit',exp:'Export',imp:'Import',
  move:'Move',cut:'Cut →',pass:'Pass ⇢',dribble:'Dribble ∿',screen:'Screen ⊣',pen:'Pen ✎',erase:'Erase',undo:'Undo',clear:'Clear lines',reset:'Reset',
  half:'Half',full:'Full',rot:'Rotate ⟳',atkL:'← Attack left',atkR:'Attack right →',off:'Offense',def:'Defense',opp:'Opponents',fs:'Fullscreen',lang:'中文',
  addStep:'＋ Add step',delStep:'Delete step',slow:'Slow',normal:'Normal',fast:'Fast',playB:'▶ Play',stopB:'■ Stop',
@@ -253,7 +259,7 @@ function setTxt(e,k){ // 界面元素用；both 模式下中文在上、英文�
 }
 const UI={'#ttl':'title','#homeT':'home','#moreT':'more','#hPlays':'plays','#newPlay':'newP','#hRoster':'rosterH','#editRoster':'edit','#exp':'exp','#imp':'imp',
  '[data-tool=move]':'move','[data-tool=cut]':'cut','[data-tool=pass]':'pass','[data-tool=dribble]':'dribble','[data-tool=screen]':'screen','[data-tool=pen]':'pen','[data-tool=erase]':'erase',
- '#undo':'undo','#clearLines':'clear','#reset':'reset','[data-mode=half]':'half','[data-mode=full]':'full','#rot':'rot','[data-atk=left]':'atkL','[data-atk=right]':'atkR',
+ '#undo':'undo','#courtBtn':'court','#clearLines':'clear','#reset':'reset','[data-mode=half]':'half','[data-mode=full]':'full','#rot':'rot','[data-atk=left]':'atkL','[data-atk=right]':'atkR',
  '[data-od="1"]':'off','[data-od="0"]':'def','#defLbl':'opp','#fs':'fs','#addStep':'addStep','#delStep':'delStep',
  '#speed option:nth-child(1)':'slow','#speed option:nth-child(2)':'normal','#speed option:nth-child(3)':'fast','#libBtn':'lib','#libT':'libT','#libI':'libI','#libH':'libH','#libClose':'close','#noteBtn':'note','#rT':'rT','#teamL':'teamL','#rH':'rH','#rosterCancel':'cancel','#rosterOk':'saveB'};
 function applyLang(){for(const s in UI)setTxt($(s),UI[s]);document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));document.documentElement.lang=S.lang==='en'?'en':'zh-CN';const tm=S.team?S.team+' ':'';if(tm)$('#ttl').insertBefore(document.createTextNode(tm),$('#ttl').firstChild);document.title=tm+(S.lang==='both'?'篮球战术板 Basketball Play Board':TX[S.lang].title);}
@@ -798,6 +804,11 @@ $('#delStep').onclick=delStep;
 $('#prev').onclick=()=>gotoStep(fi-1);
 $('#next').onclick=()=>gotoStep(fi+1);
 $('#playBtn').onclick=()=>anim?stopAnim():startAnim();
+const courtOpen=o=>{const c=$('#court'),b=$('#courtBtn'),r=b.getBoundingClientRect();c.hidden=!o;b.setAttribute('aria-expanded',o);b.classList.toggle('on',o);
+  c.style.top=r.bottom+8+'px';c.style.left=innerWidth<=700?'':Math.max(8,Math.min(r.left,innerWidth-c.offsetWidth-8))+'px';};
+$('#courtBtn').onclick=()=>courtOpen($('#court').hidden);
+document.addEventListener('pointerdown',e=>{if(!$('#court').hidden&&!e.target.closest('#court,#courtBtn'))courtOpen(false);},true);
+addEventListener('resize',()=>courtOpen(false));
 $('#toggleSide').onclick=()=>{const c=$('#app').classList;c.toggle('noside');c.toggle('showside');} // phones start with the side panel closed: see the phone rules in the styles;
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();renderAll();});
 $('#fs').onclick=()=>{const d=document,r=d.documentElement;
