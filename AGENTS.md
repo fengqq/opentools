@@ -40,12 +40,27 @@ asks to maintain this site or his personal website.
 - `playboard/`: the basketball play board, a copy of the public repo `fengqq/playboard`
   (`https://fengqq.github.io/playboard/`, which stays up). One self-contained HTML file
   plus `sw.js`. Differences from the original: the "All tools" button (`#home`), the
+  colors and logo, the humidifier link, the phone layout, the
   address tags in the head, the cache name and `cover.jpg`. Carry other changes to both.
   Jersey numbers only, never children's names. Plays live in each browser's localStorage,
   so the two addresses do not share saved plays.
 - One table drives the piece key and cut map (`PIECES`, `PIPES`); `STEPS` drives both
   the Build it window and the manual; `BUILD3D` and `BENCH` say what each step shows in 3D.
 - Plain static HTML, CSS and JavaScript. No build step, no frameworks, no outside CDNs.
+
+## One style (Qiang asked for this on 2026-12-27)
+
+- Every page is the green cutting mat (`#0d5a4d`, bars `#083f36`) with white sheets on it, the
+  Outfit font and the DIY logo (`assets/logo.svg`).
+- **Way home:** a yellow button (`#ffc52e`), "← 全部工具 All tools", at the top left of every tool page,
+  always in sight. Each tool page also links to the other tools (`.more`).
+- Each tool has one letter and one color: play board = D, court orange `#eda04c`; humidifier = I,
+  cloth blue `#2459e6`. The color marks the tile on the main page and what is switched on in the tool.
+- A new tool page: link `assets/site.css`, set `--tool` and `--tool-ink`, copy the header, `.hero` and
+  `.more` from `humidifier/index.html`, and add the new tool to the `.more` of the other pages.
+- The play board has its own styles inside its file, in the same colors, so it stays one file.
+- GitHub: the root `README.md` lists the tools. Each tool folder has a `README.md` with the same
+  banner, a link back to all tools and a link to the live page.
 
 ## What Qiang asked for (keep it this way)
 

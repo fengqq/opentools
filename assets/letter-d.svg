@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 488">
+<path d="M18 22H112C262 22 342 122 342 252S262 482 112 482H18Z" fill="#083f36"/>
+<path d="M8 8H102C252 8 332 108 332 240S252 472 102 472H8Z" fill="#eda04c"/>
+<g stroke="#d98a37" stroke-width="2"><path d="M12 60H220M12 112H282M12 368H282M12 420H222M164 164H314M164 216H328M164 268H328M164 320H314"/></g>
+<rect x="8" y="160" width="152" height="160" fill="#0d5a4d"/>
+<g fill="none" stroke="#ffffff" stroke-width="7">
+<path d="M8 8H102C252 8 332 108 332 240S252 472 102 472H8Z" stroke-linejoin="round"/>
+<path d="M8 160H160V320H8M160 188A52 52 0 0 1 160 292"/>
+</g>
+<path d="M44 208V272" stroke="#ffffff" stroke-width="9"/>
+<circle cx="66" cy="240" r="15" fill="none" stroke="#ff5a36" stroke-width="7"/>
+<path d="M226 400C262 330 222 262 104 244" fill="none" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+<path d="M112 230L90 242L110 258" fill="none" stroke="#1c1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Outfit, system-ui, sans-serif" font-weight="800" font-size="27" text-anchor="middle" fill="#ffffff">
+<circle cx="84" cy="80" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="84" y="90">9</text>
+<circle cx="262" cy="172" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="262" y="182">23</text>
+<circle cx="200" cy="412" r="25" fill="#d3202f" stroke="#ffffff" stroke-width="5"/><text x="200" y="422">7</text>
+</g>
+<g transform="translate(236 316)">
+<circle r="17" fill="#ff7a1a" stroke="#1c1a17" stroke-width="4"/><path d="M-17 0H17M0 -17V17" stroke="#1c1a17" stroke-width="3"/>
+</g>
+</svg>

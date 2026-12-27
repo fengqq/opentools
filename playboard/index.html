@@ -15,44 +15,50 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1f3a6e">
+<meta name="theme-color" content="#0d5a4d">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <title>篮球战术板 Basketball Play Board</title>
 <style>
+/* Colors and logo follow the rest of Open Tools: see AGENTS.md, "One style". The logo is inline so the board still works offline. */
+@font-face{font-family:Outfit;src:url(../assets/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#f4f5f7;color:#1c1e21;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-/* 添加到主屏幕后页面会伸到状态栏下面：用安全区留出位置，状态栏那一条显示深蓝色 */
-#app{display:flex;height:100vh;height:100dvh;background:#1f3a6e;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-#side{width:216px;flex:none;background:#fff;border-right:1px solid #d9dce1;display:flex;flex-direction:column;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Outfit,-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;background:#0d5a4d;color:#1c1a17;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 添加到主屏幕后页面会伸到状态栏下面：用安全区留出位置，状态栏那一条显示垫板绿色 */
+#app{display:flex;height:100vh;height:100dvh;background:#0d5a4d;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#side{width:208px;flex:none;background:#083f36;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 #app.noside #side{display:none}
-#side h1{font-size:16px;margin:0;padding:12px 12px 8px}
-.sec{padding:6px 10px;border-top:1px solid #eceef1;min-height:0}
+#side h1{font-size:19px;font-weight:800;line-height:1.15;margin:0;padding:12px 12px 10px}
+#side button{color:#1c1a17}
+.more{display:flex;align-items:center;gap:10px;margin:0 10px 10px;padding:6px 10px;border-radius:8px;background:#2459e6;color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1.2;min-height:48px}
+.more svg{height:36px;width:auto;flex:none}
+.sec{padding:6px 10px;border-top:1px solid #1d6b5d;min-height:0}
 .sec.grow{flex:1;overflow:auto}
-.sech{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#667;margin-bottom:6px;gap:4px}
-button,select{font:inherit;font-size:14px;border:1px solid #c9cdd4;background:#fff;border-radius:8px;padding:0 10px;min-height:36px;cursor:pointer;color:inherit;white-space:nowrap}
+.sech{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#d5e6e1;margin-bottom:6px;gap:4px}
+button,select{font:inherit;font-size:14px;border:1px solid #c9cdd4;background:#fff;border-radius:8px;padding:0 9px;min-height:36px;cursor:pointer;color:#1c1a17;white-space:nowrap}
 button:active{background:#e8ebf0}
 button{line-height:1.15}
-#home{display:inline-flex;flex-direction:column;justify-content:center;text-align:center;font-size:14px;line-height:1.15;border:1px solid #c9cdd4;background:#fff;border-radius:8px;padding:0 10px;min-height:36px;color:inherit;text-decoration:none;white-space:nowrap}
-#home:active{background:#e8ebf0}
+#home{display:inline-flex;align-items:center;gap:7px;background:#ffc52e;color:#1c1a17;border-radius:8px;padding:0 8px 0 5px;min-height:40px;font-size:15px;font-weight:700;line-height:1.1;text-decoration:none;white-space:nowrap}
+#home:active{background:#ffd566}
+#home .logo{background:#0d5a4d;border-radius:5px;padding:4px 5px;display:block}
+#home svg{height:20px;width:auto;display:block}
 .en{display:block;font-size:10px;font-weight:400;opacity:.72;line-height:1.15}
 #ttl .en{font-size:12px}
-button.on{background:#1f3a6e;color:#fff;border-color:#1f3a6e}
-button.primary{background:#c8102e;color:#fff;border-color:#c8102e}
+button.on{background:#eda04c;color:#1c1a17;border-color:#eda04c;font-weight:700}
+button.primary{background:#c8152a;color:#fff;border-color:#c8152a}
 .sech button{min-height:28px;font-size:12px;padding:0 8px}
 .play{display:flex;align-items:center;border-radius:8px;padding:0 4px 0 8px;min-height:36px;cursor:pointer;font-size:14px}
-.play.on{background:#e9eefb;font-weight:600}
+.play.on{background:#eda04c;color:#1c1a17;font-weight:700}
 .play span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.play button{border:none;background:none;min-height:30px;padding:0 5px;font-size:13px;color:#556}
+#side .play button{border:none;background:none;min-height:30px;padding:0 5px;font-size:13px;color:inherit}
 #roster{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.chip{border:1px solid #c9cdd4;border-radius:8px;padding:5px 6px;font-size:12px;cursor:pointer;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{color:#1c1a17;border:1px solid #c9cdd4;border-radius:8px;padding:5px 6px;font-size:12px;cursor:pointer;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip b{display:inline-block;min-width:20px}
-.chip.in{background:#c8102e;color:#fff;border-color:#c8102e}
+.chip.in{background:#c8152a;color:#fff;border-color:#c8152a}
 .chip.sel{outline:3px solid #f5b800;outline-offset:-1px}
 .foot{display:flex;gap:6px}
 .foot button{flex:1;font-size:12px}
 main{flex:1;display:flex;flex-direction:column;min-width:0}
-#bar,#steps{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fff;flex-wrap:wrap}
-#bar{border-bottom:1px solid #d9dce1}
-#steps{border-top:1px solid #d9dce1}
+#bar,#steps{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#083f36;color:#fff;flex-wrap:wrap}
 .grp{display:flex;gap:0}
 .grp button{border-radius:0;margin-left:-1px}
 .grp button:first-child{border-radius:8px 0 0 8px;margin-left:0}
@@ -60,22 +66,22 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .sp{flex:1}
 .chk{font-size:14px;display:flex;align-items:center;gap:4px;padding:0 4px}
 .chk input{width:18px;height:18px}
-#stage{flex:1;min-height:0;background:#dfe3e8;padding:6px}
+#stage{flex:1;min-height:0;padding:6px;background:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) center/160px 160px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) center/160px 160px,linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) center/32px 32px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) center/32px 32px,#0d5a4d}
 #svg{width:100%;height:100%;display:block;touch-action:none}
 #chips{display:flex;gap:4px;overflow-x:auto;max-width:50%}
 #chips button{min-width:36px;padding:0 6px}
-.floor{fill:#e9c793}.paint{fill:#dba96a}
+.floor{fill:#eda04c}.paint{fill:#d98a37}
 .cl{fill:none;stroke:#fff;stroke-width:.3}
 .bb{stroke:#333;stroke-width:.4}.rim{fill:none;stroke:#d9480f;stroke-width:.3}
-.ind{fill:#c8102e;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.ind{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .pc{cursor:grab}
 .pc text{pointer-events:none;text-anchor:middle;dominant-baseline:central;font-weight:700}
-.ours circle{fill:#c8102e;stroke:#fff;stroke-width:.22}
+.ours circle{fill:#c8152a;stroke:#fff;stroke-width:.22}
 .opp circle{fill:#1f3a6e;stroke:#fff;stroke-width:.22}
 .pc .num{fill:#fff}
 .pc .nm{fill:#111;stroke:#fff;stroke-width:.4;paint-order:stroke;stroke-linejoin:round;font-weight:600}
 .pc.sel circle{stroke:#f5b800;stroke-width:.5}
-.ballc{fill:#f08a24;stroke:#5a2d06;stroke-width:.14}
+.ballc{fill:#ff7a1a;stroke:#3a1c02;stroke-width:.22}
 .balls{fill:none;stroke:#5a2d06;stroke-width:.1}
 .ln{pointer-events:none}
 .ln .body{fill:none;stroke:#1b1b1b;stroke-width:.34;stroke-linecap:round;stroke-linejoin:round}
@@ -83,8 +89,8 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .ln .body.pen{stroke:#7b2cbf;stroke-width:.42}
 .ln .body.pen.area{fill:rgba(123,44,191,.18)}
 .ln .head{fill:#1b1b1b}
-.ln .body.slide{stroke:#c8102e;stroke-width:.24}
-.ln .head.slide{fill:#c8102e}
+.ln .body.slide{stroke:#c8152a;stroke-width:.24}
+.ln .head.slide{fill:#c8152a}
 .ln .hit{fill:none;stroke:transparent;stroke-width:2.6}
 svg.erase .ln .hit{pointer-events:stroke}
 svg.erase .pc{pointer-events:none}
@@ -101,6 +107,8 @@ dialog textarea{width:100%;height:240px;font:14px/1.5 Menlo,monospace;margin:8px
 dialog .row{display:flex;gap:8px;justify-content:flex-end}
 body.playing #bar,body.playing #side{opacity:.5;pointer-events:none}
 body.playing #home{pointer-events:auto}
+/* phone: one row of tools that slides sideways, with the way home always in sight */
+@media (max-width:700px){#bar,#steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar>*,#steps>*{flex:none}#bar .sp,#steps .sp{display:none}#home{position:sticky;left:0;z-index:2}#chips{max-width:none}#playBtn{position:sticky;right:0}#side{position:absolute;z-index:3;top:calc(52px + env(safe-area-inset-top));bottom:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}#app:not(.showside) #side{display:none}#app.showside #side{display:flex}#app.showside #bar{position:relative;z-index:4}}
 </style>
 </head>
 <body>
@@ -120,10 +128,11 @@ body.playing #home{pointer-events:auto}
       <button id="exp"></button><button id="imp"></button>
       <input type="file" id="impf" hidden accept=".json,application/json">
     </div>
+    <a class="more" href="../humidifier/"><svg viewBox="0 0 340 480" aria-hidden="true"><g transform="translate(10 12)" fill="#083f36"><rect x="8" y="8" width="324" height="40" rx="12"/><rect x="96" y="40" width="148" height="400"/><rect x="8" y="432" width="324" height="40" rx="12"/></g><g fill="#cfd6d2"><rect x="50" y="30" width="20" height="420"/><rect x="270" y="30" width="20" height="420"/></g><g fill="#f6f5ee"><rect x="50" y="30" width="13" height="420"/><rect x="270" y="30" width="13" height="420"/></g><rect x="100" y="110" width="140" height="290" fill="#2459e6"/><rect x="100" y="110" width="140" height="26" fill="#123a9e"/><path d="M128 136V400M156 136V400M184 136V400M212 136V400" stroke="#1c49c4" stroke-width="5"/><g fill="#a9e2ff"><path d="M142 150c9 13 9 22 0 22s-9-9 0-22Z" /><path d="M198 220c9 13 9 22 0 22s-9-9 0-22Z"/></g><path d="M84 52H256L244 118H96Z" fill="#dcebf3"/><path d="M84 52H256L253 66H87Z" fill="#ffffff"/><path d="M78 372H262L248 440H92Z" fill="#dcebf3"/><path d="M78 372H262L259 386H81Z" fill="#ffffff"/><rect x="8" y="8" width="324" height="40" rx="10" fill="#f6f5ee"/><rect x="8" y="33" width="324" height="15" rx="7" fill="#cfd6d2"/><rect x="8" y="432" width="324" height="40" rx="10" fill="#f6f5ee"/><rect x="8" y="457" width="324" height="15" rx="7" fill="#cfd6d2"/><g fill="#ffffff" stroke="#cfd6d2" stroke-width="3"><rect x="38" y="4" width="44" height="50" rx="7"/><rect x="258" y="4" width="44" height="50" rx="7"/><rect x="38" y="426" width="44" height="50" rx="7"/><rect x="258" y="426" width="44" height="50" rx="7"/></g></svg><span id="moreT"></span></a>
   </aside>
   <main>
     <div id="bar">
-      <a id="home" href="../" title="Qiang's DIY Open Tools"></a>
+      <a id="home" href="../" title="Qiang's DIY Open Tools"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 500" aria-hidden="true"><path d="M22 22H112C262 22 345 122 345 250S262 478 112 478H22Z" fill="#eda04c" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M22 165H172V335H22" fill="#0d5a4d" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><circle cx="85" cy="250" r="24" fill="none" stroke="#ff7a4f" stroke-width="16"/><path d="M425 60V440M675 60V440" stroke="#fff" stroke-width="28"/><path d="M470 60H630V440H470Z" fill="#2459e6"/><path d="M455 60H645L630 135H470ZM450 365H650L635 440H465Z" fill="#dcebf3"/><rect x="380" y="10" width="340" height="66" rx="18" fill="#fff"/><rect x="380" y="424" width="340" height="66" rx="18" fill="#fff"/><path d="M768 22H872L930 178L988 22H1092L980 300V478H880V300Z" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 44"/><path d="M880 478V300L768 22H872L930 178L958 103" fill="none" stroke="#fff" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(958 103) rotate(38)"><path d="M0 0L-24 -44H24Z" fill="#f5d6a8"/><path d="M-24 -40H24V-120H-24Z" fill="#ffc52e"/></g></svg></span><span id="homeT"></span></a>
       <button id="toggleSide">☰</button>
       <div class="grp" id="tools">
         <button data-tool="move" title="V"></button>
@@ -211,7 +220,7 @@ const svg=$('#svg'),gV=$('#gV'),gC=$('#gC'),gL=$('#gL'),gT=$('#gT'),gP=$('#gP'),
 
 /* ---------- 中英文 / i18n ---------- */
 const TX={
-zh:{title:'篮球战术板',home:'← 全部工具',us:'我方',teamL:'队名（可不填）',plays:'战术',newP:'＋ 新建',rosterH:'名单（先后点两人换人）',edit:'编辑',exp:'导出备份',imp:'导入',
+zh:{title:'篮球战术板',home:'← 全部工具',more:'毛巾加湿器',us:'我方',teamL:'队名（可不填）',plays:'战术',newP:'＋ 新建',rosterH:'名单（先后点两人换人）',edit:'编辑',exp:'导出备份',imp:'导入',
  move:'移动',cut:'跑位 →',pass:'传球 ⇢',dribble:'运球 ∿',screen:'掩护 ⊣',pen:'画笔 ✎',erase:'擦线',undo:'撤销',clear:'清线',reset:'复位',
  half:'半场',full:'全场',rot:'旋转 ⟳',atkL:'← 攻左篮',atkR:'攻右篮 →',off:'进攻',def:'防守',opp:'对方',fs:'全屏',lang:'EN',
  addStep:'＋ 加一步',delStep:'删除此步',slow:'慢',normal:'正常',fast:'快',playB:'▶ 播放',stopB:'■ 停止',
@@ -220,7 +229,7 @@ zh:{title:'篮球战术板',home:'← 全部工具',us:'我方',teamL:'队名（
  pName:'战术名称',lib:'经典战术库',libI:'发起人（持球人）',libT:'经典战术',libH:'点一个，加入「我的战术」后按播放。都是简化的教学版。',note:'说明',pNote:'这一步的说明文字（留空则删除）',close:'关闭',pOpp:'对方这名球员的球衣号码',pNew:'新战术的名称',cDel:n=>'删除「'+n+'」？',noUndo:'没有可撤销的操作',oneStep:'只剩一步，不能删除',
  needSteps:'先画线，或点「加一步」，再播放',noFs:'这个浏览器不支持全屏',roster5:'名单至少要 5 个人，号码不能重复',
  cImp:'导入会替换现在的全部战术和名单，确定？',imported:n=>'已导入 '+n+' 个战术',badFile:'这个文件不是战术板备份',bak:'战术板备份_'},
-en:{title:'Basketball Play Board',home:'← All tools',us:'Our team',teamL:'Team name (optional)',plays:'Plays',newP:'＋ New',rosterH:'Roster (tap two to swap)',edit:'Edit',exp:'Export',imp:'Import',
+en:{title:'Basketball Play Board',home:'← All tools',more:'Towel humidifier',us:'Our team',teamL:'Team name (optional)',plays:'Plays',newP:'＋ New',rosterH:'Roster (tap two to swap)',edit:'Edit',exp:'Export',imp:'Import',
  move:'Move',cut:'Cut →',pass:'Pass ⇢',dribble:'Dribble ∿',screen:'Screen ⊣',pen:'Pen ✎',erase:'Erase',undo:'Undo',clear:'Clear lines',reset:'Reset',
  half:'Half',full:'Full',rot:'Rotate ⟳',atkL:'← Attack left',atkR:'Attack right →',off:'Offense',def:'Defense',opp:'Opponents',fs:'Fullscreen',lang:'中文',
  addStep:'＋ Add step',delStep:'Delete step',slow:'Slow',normal:'Normal',fast:'Fast',playB:'▶ Play',stopB:'■ Stop',
@@ -242,7 +251,7 @@ function setTxt(e,k){ // 界面元素用；both 模式下中文在上、英文�
   if(e.tagName==='OPTION'){e.textContent=TX.zh[k]+' '+TX.en[k];return;}
   e.textContent=TX.zh[k];const m=document.createElement('small');m.className='en';m.textContent=strip(TX.en[k]);e.appendChild(m);
 }
-const UI={'#ttl':'title','#home':'home','#hPlays':'plays','#newPlay':'newP','#hRoster':'rosterH','#editRoster':'edit','#exp':'exp','#imp':'imp',
+const UI={'#ttl':'title','#homeT':'home','#moreT':'more','#hPlays':'plays','#newPlay':'newP','#hRoster':'rosterH','#editRoster':'edit','#exp':'exp','#imp':'imp',
  '[data-tool=move]':'move','[data-tool=cut]':'cut','[data-tool=pass]':'pass','[data-tool=dribble]':'dribble','[data-tool=screen]':'screen','[data-tool=pen]':'pen','[data-tool=erase]':'erase',
  '#undo':'undo','#clearLines':'clear','#reset':'reset','[data-mode=half]':'half','[data-mode=full]':'full','#rot':'rot','[data-atk=left]':'atkL','[data-atk=right]':'atkR',
  '[data-od="1"]':'off','[data-od="0"]':'def','#defLbl':'opp','#fs':'fs','#addStep':'addStep','#delStep':'delStep',
@@ -789,7 +798,7 @@ $('#delStep').onclick=delStep;
 $('#prev').onclick=()=>gotoStep(fi-1);
 $('#next').onclick=()=>gotoStep(fi+1);
 $('#playBtn').onclick=()=>anim?stopAnim():startAnim();
-$('#toggleSide').onclick=()=>$('#app').classList.toggle('noside');
+$('#toggleSide').onclick=()=>{const c=$('#app').classList;c.toggle('noside');c.toggle('showside');} // phones start with the side panel closed: see the phone rules in the styles;
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();renderAll();});
 $('#fs').onclick=()=>{const d=document,r=d.documentElement;
   if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);
