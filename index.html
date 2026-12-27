@@ -43,6 +43,18 @@ nav [lang=zh] { font-size: 17px; }
 .court { background: #eda04c; color: #1c1a17; }
 .cloth { background: #2459e6; }
 .next { background: #0d5a4d; border: 2px dashed rgba(255,255,255,.7); }
+/* follow: email signup and RSS */
+.follow { width: 100%; max-width: 980px; display: grid; justify-items: center; gap: 14px; }
+.follow h2 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700; }
+.follow h2 span { margin-left: 8px; font-size: 19px; font-weight: 500; display: inline-block; }
+.follow form { width: 100%; max-width: 560px; display: flex; flex-wrap: wrap; gap: 10px; }
+.follow input { flex: 1 1 220px; height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: #fff; color: #1c1a17; color-scheme: light; font: inherit; }
+.follow input::placeholder { color: #5f6b66; opacity: 1; }
+.follow button { flex: 0 0 auto; height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #ffc52e; color: #1c1a17; font: inherit; font-weight: 700; cursor: pointer; }
+.follow button:hover { background: #ffd45f; }
+.follow :is(input, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.follow p { margin: 0; font-size: 15px; text-wrap: balance; }
+@media (max-width: 480px) { .follow button { flex: 1 1 100%; } }
 footer { font-size: 15px; line-height: 1.6; max-width: 640px; text-wrap: balance; }
 footer p { margin: 0; }
 .ball { offset-path: path("M226 400C262 330 222 262 66 240"); offset-rotate: 0deg; offset-distance: 38%; animation: run 3.6s ease-in-out infinite; }
@@ -116,8 +128,17 @@ footer p { margin: 0; }
   <div class="next"><strong>Next tool</strong><span lang="zh">下一个工具</span><span>On the bench</span></div>
 </nav>
 
+<section class="follow" aria-labelledby="follow-title">
+  <h2 id="follow-title">Hear about the next tool <span lang="zh">下一个工具好了告诉我</span></h2>
+  <!-- Kit signup form 10391078. Kit sends a confirmation email first. -->
+  <form action="https://app.kit.com/forms/10391078/subscriptions" method="post">
+    <input type="email" name="email_address" required autocomplete="email" placeholder="you@example.com" aria-label="Your email 你的邮箱">
+    <button type="submit">Subscribe 订阅</button>
+  </form>
+  <p>Only when a new tool is ready. Unsubscribe any time. <span lang="zh">只在有新工具时发，随时可退订。</span> <a href="feed.xml">RSS</a></p>
+</section>
+
 <footer>
-  <p>Hear about the next tool: <a href="feed.xml">RSS</a>. <span lang="zh">用 <a href="feed.xml">RSS</a> 订阅新工具</span></p>
   <p>By <a href="https://qiangfeng.me">Qiang Feng</a>. Open source on <a href="https://github.com/fengqq/opentools">GitHub</a>. Plans CC BY 4.0, code MIT.</p>
   <p>Home projects, not tested or certified. Build at your own risk.</p>
 </footer>
