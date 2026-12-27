@@ -1,0 +1,71 @@
+# Notes for AI assistants working on Open Tools
+
+Read this first. It is for any assistant (Claude, Codex, or another) that Qiang
+asks to maintain this site or his personal website.
+
+## What this is
+
+- **Open Tools**: Qiang Feng's open-source site for DIY tools he builds at home.
+- Local folder on his Mac: `~/Documents/OpenTools`. Public repo: `github.com/fengqq/opentools`
+  (MIT for code, CC BY 4.0 for designs). Address: `https://opentools.qiangfeng.me`
+  (Cloudflare Pages project connected to the repo, no build step, output directory `/`).
+- It is separate from the personal site on purpose. The personal site
+  (`~/Documents/Homepage`, repo `fengqq/fengqqhomepage`, Jekyll al-folio on Cloudflare
+  Pages at qiangfeng.me) only carries a "DIY" tab (`_pages/diy.md`) that links here.
+  Do not build tool pages inside the Homepage repo.
+
+## How Qiang wants changes made
+
+1. Make the change locally.
+2. Show him a preview.
+3. Push only after he says OK. Never push, publish or change DNS unasked.
+
+## Pages
+
+- `index.html`: the portal, a grid with one card per tool. Add a card for each new tool.
+- `humidifier/index.html`: the first tool. Top to bottom: title and chips, a 3D model
+  window (rendered view by default, with a CAD-view switch), a Build it window
+  (13 animated 3D steps), How it works, Parts and cut map, Cloth size,
+  Step-by-step manual (the same 13 steps, each with a picture from `steps/`), Safety.
+- One table drives the piece key and cut map (`PIECES`, `PIPES`); `STEPS` drives both
+  the Build it window and the manual; `BUILD3D` and `BENCH` say what each step shows in 3D.
+- Plain static HTML, CSS and JavaScript. No build step, no frameworks, no outside CDNs.
+
+## What Qiang asked for (keep it this way)
+
+- As few words as possible. Bullets, not paragraphs. No "how to use" essay.
+- Cut map: every pipe vertical, drawn as a whole 10 ft length, with a tape measure
+  beside it and the tape reading at every cut. No wrapped rows, no sideways scroll boxes,
+  no horizontal layout.
+- 3D model above, Build it below, with a gap. Not side by side, no tabs. No human figure.
+- The build is 13 steps. He found 25 too many.
+- No photos of his home or family. 3D views only.
+- Writing: plain words, short sentences, no em dashes.
+
+## Safety wording (important)
+
+These are untested home projects. Never write that a design is safe, tested or
+certified. Say what a feature is "meant to" do or "should" do. Keep every tool's
+Safety section and the "build at your own risk" line. For the humidifier, the open
+bottom bin, the unglued joints, no wall anchor and the long tray screws are Qiang's
+own choices; the page must keep stating those risks.
+
+## The humidifier design
+
+- Source design: Qiang's 3D Builds artifact "Towel evaporative humidifier" in Claude.
+  `model.json` is an export of it and the pictures in `steps/` are captures of its
+  Build it steps. If the design changes, re-export and re-capture.
+- As built: 3/4 in Sch 40 PVC push-fit frame, 14 tees, 4 elbows, no glue; three 1/2 in
+  rods; two Sterilite 12 qt bins; top bin is an open pour-through tray fixed to the rods
+  with 6 screws, with 18 drip holes of 1/16 in; bottom bin has no lid and holds about
+  1 gallon; three cloths 13 x 63 1/2 in; about 40 in tall.
+- Open question: how the cloth passes the six tray screws on his real unit. The page
+  says to snip a small slit, which is an assumption.
+
+## model.json format
+
+```
+{ "up": "z", "units": "mm",
+  "shapes": { "<id>": { "p": base64 Float32 positions, "nrm": base64 Float32 normals, "i": base64 Uint32 indices, "w": 4 } },
+  "bodies": [ { "n": part name, "s": shape id, "m": 4x4 matrix (column major), "c": "#rrggbb" } ] }
+```

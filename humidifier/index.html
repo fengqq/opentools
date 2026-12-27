@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towel evaporative humidifier | Open Tools</title>
+<meta name="description" content="A no-power, no-filter room humidifier you can build from PVC pipe, two storage bins and three strips of cloth. Free plans: 3D model, shopping list, cut map and step-by-step build.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../">Open Tools</a>
+  <nav>
+    <a href="https://github.com/fengqq/opentools">GitHub</a>
+    <a href="https://qiangfeng.me">qiangfeng.me</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Towel evaporative humidifier</h1>
+  <p class="lede">No motor, no filter, no power.</p>
+  <ul class="chips">
+    <li>About $56 in parts</li>
+    <li>About 40 inches tall</li>
+    <li>No glue</li>
+    <li>Small household drill</li>
+    <li>1 hour</li>
+    <li>Off-the-shelf parts</li>
+  </ul>
+
+  <div class="stage split" id="stage">
+    <div class="panel" id="p-model">
+      <div class="ptitle">3D model</div>
+      <div id="viewer2" class="view3d render" hidden><div class="hint">Rendered view. Drag to rotate, pinch or scroll to zoom</div></div>
+      <div id="viewer" class="view3d dark">
+        <div class="viewsw"><button class="pill on" id="mv-cad">3D model</button><button class="pill" id="mv-ren">Rendered</button></div>
+        <div class="controls">
+          <button class="pill" id="spin">Pause</button>
+          <button class="pill" id="reset">Reset view</button>
+        </div>
+        <div class="hint">Drag to rotate, pinch or scroll to zoom</div>
+      </div>
+    </div>
+    <div class="panel" id="p-build">
+      <div class="ptitle">Build it</div>
+      <div class="shot" id="shot">
+        <div id="buildview" class="view3d dark"><div class="hint">Orange: the parts for this step. Drag to rotate.</div></div>
+        <button class="nav prev" id="st-prev" aria-label="Previous step">&#8249;</button>
+        <button class="nav next" id="st-next" aria-label="Next step">&#8250;</button>
+      </div>
+      <div class="stepbody">
+        <div class="count" id="st-count"></div>
+        <h3 id="st-title"></h3>
+        <div class="parts" id="st-parts"></div>
+        <div class="text" id="st-text"></div>
+        <div class="dots" id="st-dots"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <a href="#how">How it works</a>
+    <a href="#build">Parts and cut map</a>
+    <a href="#menu">Step-by-step manual</a>
+    <a href="#safety">Safety</a>
+  </div>
+
+  <h2 id="how">How it works</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Pour.</strong> Water runs through small holes in the top tray.</li>
+      <li><strong>Wick.</strong> The cloths soak. Extra water collects in the bottom bin.</li>
+      <li><strong>Evaporate.</strong> About 34 sq ft of wet cloth dries into the room.</li>
+    </ul>
+  </div>
+
+  <h2 id="build">Parts and cut map</h2>
+  <p class="small">Home Depot and Walmart. Prices: Texas, December 2026.</p>
+
+  <h3>Shopping list (one unit)</h3>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        <tr><td>3/4 in Schedule 40 PVC pipe, 10 ft</td><td class="num">3</td><td class="num">$6.46</td><td class="num">$19.38</td></tr>
+        <tr><td>1/2 in Schedule 40 PVC pipe, 10 ft (for the rods)</td><td class="num">1</td><td class="num">$5.38</td><td class="num">$5.38</td></tr>
+        <tr><td>3/4 in PVC tee, slip</td><td class="num">14</td><td class="num">$0.98</td><td class="num">$13.72</td></tr>
+        <tr><td>3/4 in PVC 90 degree elbow, slip</td><td class="num">4</td><td class="num">$0.88</td><td class="num">$3.52</td></tr>
+        <tr><td>Stainless #8 x 1 1/4 in pan head sheet metal screws, 25-pack (12 used)</td><td class="num">1</td><td class="num">$7.98</td><td class="num">$7.98</td></tr>
+        <tr><td>Sterilite 12 qt storage bin (rim about 15 3/4 x 11 in)</td><td class="num">2</td><td class="num">$2.96</td><td class="num">$5.92</td></tr>
+        <tr><td><strong>Parts total, before tax</strong></td><td></td><td></td><td class="num"><strong>$55.90</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Also: 3 cotton cloths, 13 x 63 1/2 in. A 10 ft pipe fits in most SUVs with the seats folded.</p>
+  </div>
+
+  <h3>Tools</h3>
+  <div class="card">
+    <ul>
+      <li>Ratcheting PVC pipe cutter (for pipe up to 1 in)</li>
+      <li>Tape measure and a marker</li>
+      <li>Drill (a small household one is enough) with 1/16 in, 1/8 in and 3/16 in bits</li>
+    </ul>
+  </div>
+
+  <h3>Pieces to cut</h3>
+  <div class="card scroll">
+    <table id="key">
+      <thead><tr><th>No.</th><th>Piece</th><th class="num">Length</th><th class="num">Qty</th><th>Pipe</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h3>Cut map</h3>
+  <p class="small">Each pipe is 10 ft. Hook the tape at 0, mark every red reading, then cut.</p>
+  <div class="card cutmap" id="cutmap"></div>
+
+  <h3 id="cloth">Cloth size</h3>
+  <div class="card"><svg viewBox="0 0 640 381" role="img" aria-label="Cloth size: three pieces, each 13 in wide and 63 1/2 in long" style="width:100%;max-width:640px;height:auto;display:block"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2327"/></marker></defs><rect x="120" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="114" y1="192.75" x2="191" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="211" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="205" y1="192.75" x2="282" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="302" y="34" width="65" height="317.5" rx="3" fill="#4f66a6" stroke="#35477a"/><line x1="296" y1="192.75" x2="373" y2="192.75" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="120" y1="22" x2="185" y2="22" stroke="#1d2327" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="152.5" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2327">13 in</text><line x1="98" y1="34" x2="98" y2="351.5" stroke="#1d2327" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text transform="translate(90,192.75) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2327">63 1/2 in long</text><text x="399" y="52" font-size="15" font-weight="700" fill="#1d2327">3 pieces, all the same</text><text x="399" y="74" font-size="13" fill="#5d676e">13 in wide x 63 1/2 in long</text><text x="399" y="184.75" font-size="13" font-weight="700" fill="#1d2327">Middle: goes over the rod</text><text x="399" y="202.75" font-size="13" fill="#5d676e">31 3/4 in hangs on each side</text><text x="399" y="329.5" font-size="13" font-weight="700" fill="#1d2327">Both ends</text><text x="399" y="346.5" font-size="13" fill="#5d676e">reach into the bottom bin</text></svg></div>
+
+  <h2 id="menu">Step-by-step manual</h2>
+  <ol class="steps manual" id="menu-list"></ol>
+
+  <h2 id="safety">Safety</h2>
+  <div class="note">
+    <ul>
+      <li><strong>Open water at floor level.</strong> Keep small children and pets away, or do not build it.</li>
+      <li><strong>It can tip or pull apart.</strong> No glue, no wall anchor. About 10 lb of pull on the top rail tips it (estimate, not tested).</li>
+      <li><strong>Sharp screw tips</strong> under the rods, between the cloths. #8 x 3/4 in tray screws should end inside the rod.</li>
+      <li><strong>Standing water.</strong> Change it often. Clean at any musty smell.</li>
+      <li><strong>Keep away from electricity.</strong> Expect a few drips.</li>
+      <li><strong>Humidity above 50%</strong> causes its own problems. Use a gauge.</li>
+      <li><strong>Eye protection</strong> when cutting and drilling.</li>
+    </ul>
+    <p>Built once. Not tested or certified. Build and use at your own risk.</p>
+  </div>
+
+  <h2>License and source</h2>
+  <p class="small">Qiang Feng with Claude, December 2026. Design: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Source: <a href="https://github.com/fengqq/opentools">GitHub</a>.</p>
+</main>
+
+<footer class="site">Open Tools by <a href="https://qiangfeng.me">Qiang Feng</a>. Free to copy, change and share with credit.</footer>
+
+
+<script>
+const PIECES = {
+  1: { name: 'Main post', len: 29.5, qty: 4, pipe: '3/4 in', color: '#2f5fa8' },
+  2: { name: 'Base or top rail', len: 15.875, qty: 4, pipe: '3/4 in', color: '#2a8a6a' },
+  3: { name: 'Side rail (drilled)', len: 10.5625, qty: 2, pipe: '3/4 in', color: '#b6562a' },
+  4: { name: 'Front or back foot', len: 8, qty: 4, pipe: '3/4 in', color: '#7a4fa3' },
+  5: { name: 'Upper post', len: 6.75, qty: 4, pipe: '3/4 in', color: '#b8892b' },
+  6: { name: 'Side foot', len: 5, qty: 2, pipe: '3/4 in', color: '#3d8fa6' },
+  7: { name: 'Short link', len: 1.875, qty: 4, pipe: '3/4 in', color: '#a8456b' },
+  8: { name: 'Corner link', len: 1.75, qty: 4, pipe: '3/4 in', color: '#5f6b73' },
+  9: { name: 'Cloth rod (drilled)', len: 17.875, qty: 3, pipe: '1/2 in', color: '#44576b' },
+};
+const PIPES = [
+  { name: '3/4 in pipe 1', cuts: [1, 1, 1, 3, 3] },
+  { name: '3/4 in pipe 2', cuts: [1, 2, 2, 2, 2, 6, 6, 7, 7, 7, 7] },
+  { name: '3/4 in pipe 3', cuts: [4, 4, 4, 4, 5, 5, 5, 5, 8, 8, 8, 8] },
+  { name: '1/2 in pipe', cuts: [9, 9, 9] },
+];
+const STOCK = 120; // a 10 ft pipe, in inches
+const STEPS = [{"title": "Mark and cut the pipes", "img": "02", "text": ["Follow the cut map.", "3/4 in pipes: pieces #1 to #8.", "1/2 in pipe: three #9 rods."]}, {"title": "Drill the two rails (#3)", "img": "06", "text": ["3 holes in each rail: the middle, and 3 in to each side.", "1/8 in bit.", "One side only. Do not drill through."]}, {"title": "Drill the three rods (#9)", "img": "08", "text": ["Each end: 3/16 in bit, 7/16 in from the end.", "Tray holes: 1/8 in bit, 4 in to each side of the middle.", "Drill all four straight through."]}, {"title": "Drill the tray floor", "img": "11", "text": ["Bin upside down. Three lines: the middle, and 3 in to each side.", "6 screw holes: 3/16 in bit, 4 in to each side of the middle.", "18 drip holes: 1/16 in bit, 2 in apart."]}, {"title": "Push the base together", "img": "14", "text": ["No glue: push and twist until each pipe stops.", "Two #2 pipes, a tee on each end.", "Join the sides: #7, tee, #7."]}, {"title": "Add the corner tees and six feet", "img": "15", "text": ["#8 into each open end, then a tee, opening up.", "#4 foot into each corner tee.", "#6 foot into each side tee."]}, {"title": "Set the bottom bin on the base", "img": "16", "text": ["Bin with no lid, centered on the base."]}, {"title": "Stand the posts and side rails", "img": "17", "text": ["#1 post into each corner tee.", "Tee on each end of both #3 rails, holes up.", "Press a rail onto each pair of posts."]}, {"title": "Screw down the three rods", "img": "18", "text": ["Lay each #9 across the rails, tray holes up.", "One screw through each end."]}, {"title": "Add the upper posts and hang three cloths", "img": "19", "text": ["#5 post into each rail tee.", "One cloth over each rod, ends in the bottom bin.", "Snip a small slit over each tray hole."]}, {"title": "Screw the tray onto the rods", "img": "20", "text": ["Tray on the cloths, lines over the rods.", "Six screws through the tray into the rods. Snug, not tight.", "Screw tips stick out under the rods: mind your fingers."]}, {"title": "Press on the two top rails", "img": "21", "text": ["Elbow on each end of the last two #2 pipes.", "One onto the front posts, one onto the back."]}, {"title": "Add water", "img": "23", "text": ["1 gallon in the bottom bin.", "Pour water along the top tray until the cloths are soaked."]}, {"title": "Built", "img": "", "text": ["Done."]}];
+const $ = (id) => document.getElementById(id);
+// Which model parts each build step shows in 3D. solo: only these. add: joins what is already built. hi: tint only.
+const P34 = /^(cross_(front|back)|mid_|base_|foot_stub_|side_stub_|post_|rail_(left|right)|top_(front|back))/;
+const RODS = /^rod_\d$/, RAILS = /^rail_(left|right)$/, TRAY = /^drip_bin$/;
+const BUILD3D = [
+  { solo: [P34, RODS] }, { solo: [RAILS] }, { solo: [RODS] }, { solo: [TRAY] },
+  { add: [/^(cross_(front|back)|cross_tee_|mid_|side_tee_)/] },
+  { add: [/^(base_|foot_(fl|fr|bl|br)$|foot_stub_|side_stub_)/] },
+  { add: [/^catch_bin$/] },
+  { add: [/^(post_(fl|fr|bl|br)$|rail_tee_|rail_(left|right)$)/] },
+  { add: [/^rod_/] },
+  { add: [/^(post_top_|towel_)/] },
+  { add: [/^(drip_bin|tray_screw_)/] },
+  { add: [/^top_/] },
+  { hi: [/^(towel_|drip_bin|catch_bin)/] }, { hi: [] },
+];
+let buildView = null;
+// Workbench steps (1 to 12): the piece on a bench with the tool at work. Sizes in mm from the middle of the piece.
+const IN = 25.4, D34 = 26.7, D12 = 21.3, c9 = PIECES[9].color, c1 = PIECES[1].color, c3 = PIECES[3].color;
+const BIN6 = [[-102, -76], [102, -76], [-102, 0], [102, 0], [-102, 76], [102, 76]];
+const DRIPS = []; for (const y of [-76, 0, 76]) for (const x of [-127, -76, -25, 25, 76, 127]) DRIPS.push([x, y]);
+const BENCH = [
+  { kind: 'cut', len: 1560, dia: D34, cut: 749, tags: [{ x: -405, text: '#1 · 29 1/2 in', color: c1 }] },
+  { kind: 'drill', len: 268, dia: D34, marks: [[-76], [0], [76]], tags: [{ x: 0, text: '#3 · 1/8 in bit, one side only', color: c3, up: 64 }] },
+  { kind: 'drill', len: 454, dia: D12, marks: [[-216], [-102], [102], [216]], tags: [{ x: 0, text: '#9 · drill through', color: c9, up: 64 }] },
+  { kind: 'drill', bin: 'drip_bin', marks: BIN6.concat(DRIPS), tags: [{ x: 0, y: 150, text: 'Top tray · 6 screw holes, 18 drip holes', color: '#3a3a3d', up: 20 }] },
+];
+// Which numbered piece (or other part) each model part is.
+function pieceOf(n) {
+  if (/^post_(fl|fr|bl|br)$/.test(n)) return 1;
+  if (/^(cross|top)_(front|back)$/.test(n)) return 2;
+  if (/^rail_(left|right)$/.test(n)) return 3;
+  if (/^foot_stub_/.test(n)) return 4;
+  if (/^post_top_/.test(n)) return 5;
+  if (/^side_stub_/.test(n)) return 6;
+  if (/^mid_/.test(n)) return 7;
+  if (/^base_/.test(n)) return 8;
+  if (/^rod_\d$/.test(n)) return 9;
+  return 0;
+}
+function otherOf(n) {
+  if (/^(cross_tee_|side_tee_|rail_tee_|foot_(fl|fr|bl|br)$)/.test(n)) return 'Tee';
+  if (/^top_(fl|fr|bl|br)$/.test(n)) return 'Elbow';
+  if (/screw/.test(n)) return 'Screw';
+  if (n === 'catch_bin') return 'Bottom bin';
+  if (n === 'drip_bin') return 'Top tray';
+  if (/^towel_/.test(n)) return 'Cloth';
+  return '';
+}
+
+function frac(x) {
+  const n = Math.round(x * 16), w = Math.floor(n / 16);
+  let r = n % 16, d = 16;
+  while (r && r % 2 === 0) { r /= 2; d /= 2; }
+  return (w ? w : '') + (w && r ? ' ' : '') + (r ? r + '/' + d : '') + (!w && !r ? '0' : '');
+}
+
+// ---- Piece key ----
+const tb = document.querySelector('#key tbody');
+for (const [n, p] of Object.entries(PIECES)) {
+  tb.insertAdjacentHTML('beforeend',
+    `<tr><td><span class="num-badge" style="background:${p.color}">#${n}</span></td><td>${p.name}</td>` +
+    `<td class="num">${frac(p.len)} in</td><td class="num">${p.qty}</td><td>${p.pipe}</td></tr>`);
+}
+
+// ---- Cut map. No inner scrolling: on a wide screen each pipe lies across the page;
+// on a narrow screen it runs down the page, so scrolling the page follows the tape. ----
+const cutHost = $('cutmap');
+let cutMode = '';
+function segsOf(pipe) { let x = 0; return pipe.cuts.map((n) => { const s = { n, a: x, b: x + PIECES[n].len }; x = s.b; return s; }); }
+function keyHTML() {
+  let k = '<div class="cutkey"><div class="small"><b>Piece sizes</b></div>';
+  for (const [n, p] of Object.entries(PIECES)) k += `<div class="k"><span class="num-badge" style="background:${p.color}">#${n}</span><span><b>${frac(p.len)} in</b><br><span class="small">${p.name}, ${p.qty} pcs</span></span></div>`;
+  return k + '</div>';
+}
+function drawAcross(w) {
+  const PADL = 20, PADR = 26, PPI = (w - PADL - PADR) / STOCK;
+  const LAB = 70, PIPE = 38, GAP = 5, TAPE = 30, yP = LAB, yT = LAB + PIPE + GAP, H = yT + TAPE + 6;
+  const X = (i) => PADL + i * PPI;
+  let out = '';
+  for (const pipe of PIPES) {
+    const segs = segsOf(pipe), used = segs[segs.length - 1].b; let g = '';
+    g += `<rect x="${X(0)}" y="${yP}" width="${STOCK * PPI}" height="${PIPE}" rx="5" fill="#eceae3" stroke="#bdbab0"/>`;
+    for (const s of segs) {
+      const px = (s.b - s.a) * PPI, p = PIECES[s.n];
+      g += `<rect x="${X(s.a)}" y="${yP}" width="${px}" height="${PIPE}" fill="${p.color}" stroke="#fff" stroke-width="1"/>`;
+      const t = px >= 95 ? `#${s.n} · ${frac(p.len)} in` : px >= 24 ? `#${s.n}` : '';
+      if (t) g += `<text x="${X(s.a) + px / 2}" y="${yP + PIPE / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${t}</text>`;
+    }
+    if ((STOCK - used) * PPI > 80) g += `<text x="${X(used) + (STOCK - used) * PPI / 2}" y="${yP + PIPE / 2 + 5}" text-anchor="middle" font-size="13" fill="#5d676e">spare ${frac(STOCK - used)} in</text>`;
+    g += `<rect x="${X(0) - 10}" y="${yT}" width="${STOCK * PPI + 16}" height="${TAPE}" rx="3" fill="#f6c81e" stroke="#b8920a"/><rect x="${X(0) - 12}" y="${yT - 4}" width="4" height="${TAPE + 8}" fill="#8a8f94"/>`;
+    for (let i = 0; i <= STOCK; i++) {
+      const big = i % 12 === 0, mid = i % 6 === 0;
+      g += `<line x1="${X(i)}" y1="${yT}" x2="${X(i)}" y2="${yT + (big ? 14 : mid ? 10 : 6)}" stroke="#1d2327" stroke-width="${big ? 1.6 : 0.8}"/>`;
+      if (i > 0 && mid) g += `<text x="${X(i)}" y="${yT + 25}" text-anchor="middle" font-size="${big ? 11 : 9.5}" font-weight="${big ? 700 : 400}" fill="${big ? '#b01515' : '#1d2327'}">${i}</text>`;
+    }
+    segs.forEach((s, k) => {
+      // the reading is written upright along the cut line, so close cuts cannot overlap
+      const cx = X(s.b), txt = `${frac(s.b)}"`;
+      g += `<line x1="${cx}" y1="${yP - 6}" x2="${cx}" y2="${yT + TAPE}" stroke="#d11a1a" stroke-width="1.6"/>`;
+      g += `<text transform="translate(${cx + 4},${yP - 9}) rotate(-90)" font-size="11.5" font-weight="700" fill="#b01515">${txt}</text>`;
+    });
+    out += `<div class="pipe"><div class="pipe-head"><strong>${pipe.name}</strong><span class="small">whole 10 ft pipe (120 in), ${frac(STOCK - used)} in spare</span></div><svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${pipe.name} with tape measure">${g}</svg></div>`;
+  }
+  return out;
+}
+function drawDown(w, compact) {
+  const PPI = 10, TOP = 14, TAPE = 44, PIPE = 50, xT = 4, xP = xT + TAPE + 6, xL = xP + PIPE + 8;
+  const Y = (i) => TOP + i * PPI;
+  let out = '';
+  for (const pipe of PIPES) {
+    const segs = segsOf(pipe), used = segs[segs.length - 1].b;
+    const end = STOCK; // always draw the whole 10 ft pipe
+    const H = Y(end) + 30; let g = '';
+    g += `<rect x="${xT}" y="${Y(0) - 8}" width="${TAPE}" height="${end * PPI + 14}" rx="3" fill="#f6c81e" stroke="#b8920a"/><rect x="${xT - 3}" y="${Y(0) - 10}" width="${TAPE + 6}" height="4" fill="#8a8f94"/>`;
+    for (let i = 0; i <= end; i++) {
+      const big = i % 12 === 0;
+      g += `<line x1="${xT + TAPE}" y1="${Y(i)}" x2="${xT + TAPE - (big ? 16 : 10)}" y2="${Y(i)}" stroke="#1d2327" stroke-width="${big ? 1.6 : 0.9}"/>`;
+      if (i < end) g += `<line x1="${xT + TAPE}" y1="${Y(i + 0.5)}" x2="${xT + TAPE - 5}" y2="${Y(i + 0.5)}" stroke="#1d2327" stroke-width="0.6"/>`;
+      if (i > 0) g += `<text x="${xT + TAPE - 19}" y="${Y(i) + 3.5}" text-anchor="end" font-size="${big ? 11 : 9}" font-weight="${big ? 700 : 400}" fill="${big ? '#b01515' : '#1d2327'}">${i}</text>`;
+    }
+    g += `<rect x="${xP}" y="${Y(0)}" width="${PIPE}" height="${end * PPI}" rx="5" fill="#eceae3" stroke="#bdbab0"/>`;
+    for (const s of segs) {
+      const px = (s.b - s.a) * PPI, p = PIECES[s.n];
+      g += `<rect x="${xP}" y="${Y(s.a)}" width="${PIPE}" height="${px}" fill="${p.color}" stroke="#fff" stroke-width="1"/>`;
+      if (px >= 15) g += `<text x="${xP + PIPE / 2}" y="${Y(s.a) + px / 2 + 4.5}" text-anchor="middle" font-size="${px >= 24 ? 14 : 11}" font-weight="700" fill="#fff">#${s.n}</text>`;
+      if (px >= 44) g += `<text x="${xL}" y="${Y(s.a) + px / 2 + 4}" font-size="12" fill="#5d676e">${compact ? '' : p.name + ', '}${frac(p.len)} in long</text>`;
+      g += `<line x1="${xT}" y1="${Y(s.b)}" x2="${xL - 2}" y2="${Y(s.b)}" stroke="#d11a1a" stroke-width="1.8"/>`;
+      g += `<text x="${xL}" y="${Y(s.b) + 4}" font-size="12.5" font-weight="700" fill="#b01515">cut at ${frac(s.b)}"</text>`;
+    }
+    if (STOCK - used > 4) g += `<text x="${xL}" y="${Y((used + STOCK) / 2) + 4}" font-size="12" fill="#5d676e">spare ${frac(STOCK - used)} in</text>`;
+    g += `<text x="${xL}" y="${Y(STOCK) + 4}" font-size="12" fill="#5d676e">end, 120" (10 ft)</text>`;
+    out += `<div class="pipe"><div class="pipe-head"><strong>${pipe.name}</strong><span class="small">whole 10 ft pipe</span></div><svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" role="img" aria-label="${pipe.name} with tape measure">${g}</svg></div>`;
+  }
+  return out;
+}
+function drawCutMap() {
+  const w = Math.floor(cutHost.clientWidth - 42);
+  if (w < 100) return;
+  const wide = w >= 640, mode = (wide ? 'a' : 'd') + w;
+  if (mode === cutMode) return;
+  cutMode = mode;
+  // every pipe is vertical and drawn as a whole 10 ft length; on a wide screen the four stand side by side
+  cutHost.innerHTML = (wide ? '<div class="pipes-row">' + drawDown(Math.floor((w - 36) / 4), true) + '</div>' : drawDown(w, false)) +
+    '<div class="legend"><span><i style="background:#d11a1a"></i>cut here, at this tape reading</span><span><i style="background:#f6c81e"></i>tape measure, inches</span></div>';
+}
+drawCutMap();
+new ResizeObserver(drawCutMap).observe(cutHost);
+
+// ---- Tabs ----
+const tabs = [...document.querySelectorAll('#stage .tabs button')];
+function showTab(name) {
+  for (const b of tabs) b.classList.toggle('on', b.dataset.tab === name);
+  // both panels always show, side by side or stacked
+  if (name === 'build') requestAnimationFrame(() => requestAnimationFrame(draw3d));
+}
+tabs.forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+
+// ---- Build it, one step at a time ----
+let stepNo = 0;
+const dots = $('st-dots');
+STEPS.forEach((_, i) => { const d = document.createElement('button'); d.setAttribute('aria-label', 'Step ' + (i + 1)); d.onclick = () => showStep(i); dots.appendChild(d); });
+function showStep(i) {
+  stepNo = Math.max(0, Math.min(STEPS.length - 1, i));
+  const s = STEPS[stepNo], last = stepNo === STEPS.length - 1, n = STEPS.length - 1;
+  $('st-count').textContent = last ? 'Done' : `Step ${stepNo + 1} of ${n}`;
+  $('st-title').textContent = s.title;
+  $('st-text').innerHTML = '<ul>' + s.text.map((p) => '<li>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('') + '</ul>';
+  $('st-prev').disabled = stepNo === 0;
+  $('st-next').disabled = last;
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === stepNo));
+  draw3d();
+}
+function draw3d() {
+  if (!buildView) return;
+  const names = buildView.names, pick = (res) => names.filter((n) => res.some((r) => r.test(n)));
+  const b = BUILD3D[stepNo], bench = BENCH[stepNo];
+  let vis, hi;
+  if (b.solo) { vis = new Set(pick(b.solo)); hi = b.plain ? new Set(vis) : new Set(vis); }
+  else {
+    vis = new Set();
+    for (let k = 0; k <= stepNo; k++) if (BUILD3D[k].add) pick(BUILD3D[k].add).forEach((n) => vis.add(n));
+    if (!b.add) names.forEach((n) => vis.add(n));
+    hi = new Set(pick(b.add || b.hi));
+  }
+  // parts row under the title
+  const count = {};
+  for (const n of hi) { const k = pieceOf(n), o = otherOf(n); if (k) count['#' + k] = (count['#' + k] || 0) + 1; else if (o) count[o] = (count[o] || 0) + 1; }
+  $('st-parts').innerHTML = b.plain ? '' : Object.entries(count).map(([k, c]) => {
+    if (k[0] === '#') { const p = PIECES[k.slice(1)]; return `<span class="part"><b style="background:${p.color}">${k}</b>${c} x ${p.name}, ${frac(p.len)} in</span>`; }
+    return `<span class="part"><b style="background:#55585c">${c}</b>${k}${c > 1 ? 's' : ''}</span>`;
+  }).join('');
+  buildView.fx(null);
+  if (bench) {                       // a tool at work on one piece
+    const tags = buildView.bench(bench);
+    buildView.labels(tags.map((t) => ({ pos: t.pos, text: t.text, color: t.color })));
+    return;
+  }
+  buildView.bench(null);
+  if (b.add || b.plain) buildView.play(vis, b.plain ? vis : hi); else buildView.show(vis, hi);
+  buildView.frame(vis);
+  if (b.plain) buildView.show(vis, new Set()), buildView.play(vis, vis), buildView.show(vis, new Set());
+  const tags = [];
+  if (!b.plain) for (const n of hi) {
+    const k = pieceOf(n), o = otherOf(n);
+    if (k) tags.push({ name: n, text: '#' + k, color: PIECES[k].color });
+    else if (o && o !== 'Tee' && o !== 'Elbow' && o !== 'Screw') tags.push({ name: n, text: o, color: '#3a3a3d' });
+  }
+  buildView.labels(tags);
+  if (stepNo === 12) buildView.fx('drip', 'drip_bin', 'catch_bin');
+}
+$('st-prev').onclick = () => showStep(stepNo - 1);
+$('st-next').onclick = () => showStep(stepNo + 1);
+let tx = null;
+$('p-build').addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+$('p-build').addEventListener('touchend', (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) showStep(stepNo + (dx < 0 ? 1 : -1)); }, { passive: true });
+document.addEventListener('keydown', (e) => { if ($('p-build').hidden) return; if (e.key === 'ArrowRight') showStep(stepNo + 1); if (e.key === 'ArrowLeft') showStep(stepNo - 1); });
+showStep(0);
+// the written manual, from the same steps, each with its small picture
+$('menu-list').innerHTML = STEPS.slice(0, -1).map((st, i) => '<li><img loading="lazy" src="steps/' + st.img + '.jpg" alt="' + st.title + '" width="874" height="672"><div><h3>' + st.title + '</h3><ul>' + st.text.map((p) => '<li>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('') + '</ul></div></li>').join('');
+const q = new URLSearchParams(location.search);
+if (q.get('tab')) showTab(q.get('tab'));
+if (q.get('step')) showStep(parseInt(q.get('step'), 10) - 1);
+
+// ---- 3D view (called once the viewer code has loaded) ----
+window.initPage = async function (mountViewer, modelSrc) {
+  const model = typeof modelSrc === 'string' ? await (await fetch(modelSrc)).json() : modelSrc;
+  const hero = await mountViewer($('viewer'), model, { spin: true, dark: true, edges: true });
+  const shown = await mountViewer($('viewer2'), model, { spin: true, render: true });
+  // the switch and the Pause / Reset buttons sit over whichever view is showing
+  const sw = document.querySelector('#viewer .viewsw'), ctl = document.querySelector('#viewer .controls');
+  const pickView = (ren) => {
+    $('viewer').hidden = ren; $('viewer2').hidden = !ren;
+    (ren ? $('viewer2') : $('viewer')).append(sw, ctl);
+    $('mv-cad').classList.toggle('on', !ren); $('mv-ren').classList.toggle('on', ren);
+    requestAnimationFrame(() => (ren ? shown : hero).reset());
+  };
+  $('mv-cad').onclick = () => pickView(false);
+  $('mv-ren').onclick = () => pickView(true);
+  const cur = () => ($('viewer').hidden ? shown : hero);
+  buildView = await mountViewer($('buildview'), model, { spin: false, dark: true });
+  draw3d();
+  const spin = $('spin');
+  spin.onclick = () => { const on = !cur().spinning; hero.spin(on); shown.spin(on); spin.textContent = on ? 'Pause' : 'Spin'; };
+  $('reset').onclick = () => cur().reset();
+  if (new URLSearchParams(location.search).get('view') !== 'cad') pickView(true);   // rendered by default
+  $('viewer').addEventListener('pointerdown', (e) => { if (e.target.tagName === 'CANVAS') spin.textContent = 'Spin'; });
+};
+window.initPageFailed = function () {
+  for (const id of ['viewer', 'buildview']) $(id).insertAdjacentHTML('beforeend', '<p style="padding:20px;color:#fff">The 3D model could not be loaded in this browser. The written steps are further down.</p>');
+};
+</script>
+<script type="module">
+import { mountViewer } from '../assets/viewer.js';
+window.initPage(mountViewer, 'model.json').catch(window.initPageFailed);
+</script>
+</body>
+</html>
