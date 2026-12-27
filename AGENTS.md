@@ -29,6 +29,8 @@ asks to maintain this site or his personal website.
   Its styles are in the page, not in `assets/site.css`. The font is `assets/fonts/outfit.woff2`.
   `assets/icon.svg` (the D) is the browser icon; `assets/share.png` is the 1200 x 630 picture
   shown when the link is shared. Redraw it if the letters change.
+- `feed.xml`: the RSS feed, linked from the portal footer. For each new tool, add one `<item>` at the top
+  and update `lastBuildDate`. Never change an old `guid`. An email signup through Kit comes later.
 - `humidifier/index.html`: the first tool. Top to bottom: title and chips, a 3D model
   window (rendered view by default, with a CAD-view switch), a Build it window
   (13 animated 3D steps), How it works, Parts and cut map, Cloth size,

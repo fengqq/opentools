@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Qiang's DIY Open Tools</title>
+  <link>https://opentools.qiangfeng.me/</link>
+  <atom:link href="https://opentools.qiangfeng.me/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>New tools by Qiang Feng. Free and open source. 新工具通知。</description>
+  <language>en</language>
+  <lastBuildDate>Sun, 27 Dec 2026 15:07:07 +0000</lastBuildDate>
+  <!-- One item per new tool, newest first. Never change a guid: readers would show the tool as new again. -->
+  <item>
+    <title>Basketball play board 篮球战术板</title>
+    <link>https://opentools.qiangfeng.me/playboard/</link>
+    <guid isPermaLink="true">https://opentools.qiangfeng.me/playboard/</guid>
+    <pubDate>Sun, 27 Dec 2026 15:07:07 +0000</pubDate>
+    <description>Draw and play basketball plays. Free, works offline. 画战术，看战术动起来。免费，可离线使用。</description>
+  </item>
+  <item>
+    <title>Towel humidifier 毛巾加湿器</title>
+    <link>https://opentools.qiangfeng.me/humidifier/</link>
+    <guid isPermaLink="true">https://opentools.qiangfeng.me/humidifier/</guid>
+    <pubDate>Sun, 27 Dec 2026 14:11:08 +0000</pubDate>
+    <description>Free plans with a 3D build guide. A home project, not tested or certified. Build at your own risk. 免费图纸和 3D 搭建步骤。家庭自制项目，未经测试或认证，风险自负。</description>
+  </item>
+</channel>
+</rss>
